@@ -4,7 +4,7 @@
 
 👉 **[Descargar para Windows](https://github.com/Vguetz/OpenGamma/releases/latest)** · [Página](https://vguetz.github.io/OpenGamma/) · [Donar](https://ko-fi.com/lucasgomez38167)
 
-![OpenGamma](site/assets/app.png)
+![OpenGamma](site/app.png)
 
 ## Qué hace
 
