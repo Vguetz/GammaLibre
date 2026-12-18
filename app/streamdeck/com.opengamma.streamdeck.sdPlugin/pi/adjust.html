@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { font: 13px system-ui; color: #ddd; background: #2d2d2d; margin: 0; padding: 12px; }
+  label { display: block; margin-bottom: 6px; color: #aaa; }
+  select { width: 100%; padding: 6px; background: #3d3d3d; color: #eee; border: 1px solid #555; border-radius: 4px; }
+</style>
+<label for="k">Qué valor mueve</label>
+<select id="k">
+  <option value="gamma">Gamma</option>
+  <option value="brightness">Brillo</option>
+  <option value="contrast">Contraste</option>
+  <option value="exposure">Exposición</option>
+  <option value="shadows">Sombras</option>
+  <option value="vibrance">Vibrance / saturación</option>
+  <option value="temperature">Temperatura</option>
+</select>
+<script>
+let ws, ctx;
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  ctx = uuid;
+  const k = (JSON.parse(actionInfo).payload.settings || {}).key || "gamma";
+  document.getElementById("k").value = k;
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+}
+document.getElementById("k").onchange = (e) => ws.send(JSON.stringify({ event: "setSettings", context: ctx, payload: { key: e.target.value } }));
+</script>

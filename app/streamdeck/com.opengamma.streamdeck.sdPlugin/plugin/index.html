@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8" />
+<script>
+// Plugin de Stream Deck para OpenGamma: habla con la app por http://127.0.0.1:54330 (sólo tu PC).
+const API = "http://127.0.0.1:54330";
+const STEP = { gamma: 0.05, brightness: 1, contrast: 1, exposure: 0.1, shadows: 5, vibrance: 2, temperature: 100 };
+const NORMAL = { gamma: 1, brightness: 0, contrast: 0, exposure: 0, shadows: 0, vibrance: 50, temperature: 6500 };
+const LABEL = { gamma: "Gamma", brightness: "Brillo", contrast: "Contraste", exposure: "Exposición", shadows: "Sombras", vibrance: "Vibrance", temperature: "Temperatura" };
+let ws;
+const settingsOf = {};
+
+const call = (method, path) => fetch(API + path, { method }).then((r) => r.json());
+const send = (event, context, payload) => ws.send(JSON.stringify({ event, context, payload }));
+const fail = (ctx) => send("showAlert", ctx);
+const fmt = (key, v) => (key === "gamma" ? v.toFixed(2) : key === "exposure" ? v.toFixed(1) : key === "temperature" ? Math.round(v) + "K" : Math.round(v) + (key === "vibrance" ? "%" : ""));
+
+async function adjust(ctx, key, delta) {
+  try {
+    const r = await call("POST", `/adjust?key=${key}&delta=${delta}`);
+    send("setFeedback", ctx, { title: LABEL[key], value: fmt(key, r.value), indicator: { value: 50 } });
+    send("setTitle", ctx, { title: `${LABEL[key]}\n${fmt(key, r.value)}` });
+  } catch { fail(ctx); }
+}
+
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent) {
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+  ws.onmessage = async (msg) => {
+    const { event, action, context, payload } = JSON.parse(msg.data);
+    if (payload && payload.settings) settingsOf[context] = payload.settings;
+    const s = settingsOf[context] || {};
+    const key = s.key || "gamma";
+    try {
+      if (event === "willAppear" && action.endsWith(".preset")) send("setTitle", context, { title: s.preset || "Preset" });
+      if (event === "willAppear" && action.endsWith(".adjust")) send("setFeedback", context, { title: LABEL[key], value: "" });
+      if (event === "didReceiveSettings" && action.endsWith(".preset")) send("setTitle", context, { title: s.preset || "Preset" });
+      if (event === "keyDown") {
+        if (action.endsWith(".preset")) {
+          if (!s.preset) return fail(context);
+          await call("POST", "/preset?name=" + encodeURIComponent(s.preset));
+          send("showOk", context);
+        } else if (action.endsWith(".night")) {
+          await call("POST", "/action?name=night");
+        } else if (action.endsWith(".reset")) {
+          await call("POST", "/action?name=reset");
+          send("showOk", context);
+        } else if (action.endsWith(".adjust")) {
+          await adjust(context, key, STEP[key]);
+        }
+      }
+      if (event === "dialRotate") await adjust(context, key, STEP[key] * payload.ticks);
+      if (event === "dialDown" || event === "touchTap") {
+        const st = await call("GET", "/state");
+        await adjust(context, key, NORMAL[key] - st.settings[key]);
+      }
+      if (event === "sendToPlugin" && payload.get === "presets") {
+        const st = await call("GET", "/state");
+        ws.send(JSON.stringify({ event: "sendToPropertyInspector", context, action, payload: { presets: st.presets } }));
+      }
+    } catch {
+      fail(context); // OpenGamma no está abierta
+    }
+  };
+}
+</script>

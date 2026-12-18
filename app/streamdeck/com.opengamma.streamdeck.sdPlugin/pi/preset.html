@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { font: 13px system-ui; color: #ddd; background: #2d2d2d; margin: 0; padding: 12px; }
+  label { display: block; margin-bottom: 6px; color: #aaa; }
+  select { width: 100%; padding: 6px; background: #3d3d3d; color: #eee; border: 1px solid #555; border-radius: 4px; }
+  p { color: #888; font-size: 12px; }
+</style>
+<label for="p">Preset de OpenGamma</label>
+<select id="p"><option value="">Cargando…</option></select>
+<p id="hint"></p>
+<script>
+let ws, ctx, current = "";
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  ctx = uuid;
+  current = (JSON.parse(actionInfo).payload.settings || {}).preset || "";
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ event: registerEvent, uuid }));
+    ws.send(JSON.stringify({ event: "sendToPlugin", context: uuid, action: JSON.parse(actionInfo).action, payload: { get: "presets" } }));
+    setTimeout(() => { if (document.getElementById("p").options.length <= 1) document.getElementById("hint").textContent = "Abrí OpenGamma para ver tus presets."; }, 2500);
+  };
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.event !== "sendToPropertyInspector" || !d.payload.presets) return;
+    const sel = document.getElementById("p");
+    sel.innerHTML = d.payload.presets.map((n) => `<option ${n === current ? "selected" : ""}>${n.replace(/</g, "&lt;")}</option>`).join("");
+    if (!current && d.payload.presets.length) save(sel.value);
+  };
+}
+function save(v) {
+  current = v;
+  ws.send(JSON.stringify({ event: "setSettings", context: ctx, payload: { preset: v } }));
+}
+document.getElementById("p").onchange = (e) => save(e.target.value);
+</script>

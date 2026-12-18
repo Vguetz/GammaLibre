@@ -1,0 +1,97 @@
+name: Publicar versión
+
+# Dos formas de publicar:
+#  1. Actions → "Publicar versión" → Run workflow → escribís la versión (ej. 2.1.0). Sube la versión, crea el tag y compila.
+#  2. Empujar un tag a mano: git tag v2.1.0 && git push origin v2.1.0
+# La app instalada ve la versión nueva sola (latest.json) y ofrece actualizar.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión nueva (ej. 2.1.0)"
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: v${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          v="${{ inputs.version }}"
+          v="${v#v}"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Versión inválida: $v"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Subir la versión en los 3 archivos
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          jq --arg v "$v" '.version = $v' app/src-tauri/tauri.conf.json > t && mv t app/src-tauri/tauri.conf.json
+          jq --arg v "$v" '.version = $v' app/package.json > t && mv t app/package.json
+          sed -i "0,/^version = \".*\"/s//version = \"$v\"/" app/src-tauri/Cargo.toml
+      - name: Commit y tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Versión ${{ steps.v.outputs.version }}"
+          git tag "v${{ steps.v.outputs.version }}"
+          git push origin HEAD --tags
+
+  build:
+    needs: [bump]
+    if: always() && (needs.bump.result == 'success' || github.event_name == 'push')
+    runs-on: windows-latest
+    env:
+      TAG: ${{ needs.bump.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump.outputs.tag || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri -> target
+
+      - name: Dependencias
+        working-directory: app
+        run: npm ci
+
+      - name: Compilar, firmar y publicar
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+          # Valores públicos (la seguridad la dan las reglas de Supabase, no estas claves)
+          VITE_SUPABASE_URL: https://hfindnbqrzfcspcjfnvk.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_F7Az-f7rhpBxGX879gRe8w_Mcn-jb9m
+        with:
+          projectPath: app
+          tagName: ${{ env.TAG }}
+          releaseName: OpenGamma ${{ env.TAG }}
+          releaseBody: |
+            Descargá **OpenGamma_*_x64-setup.exe** e instalalo. Si ya lo tenés, la app te avisa sola y se actualiza.
+            Gratis y de código abierto. Si te sirve, podés apoyarlo: https://ko-fi.com/lucasgomez38167
+          releaseDraft: false
+          prerelease: false
+          updaterJsonPreferNsis: true

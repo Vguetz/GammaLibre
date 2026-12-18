@@ -1,0 +1,19 @@
+# versión vieja (WPF) y herramientas locales: no van al repo
+/src/
+/publish/
+/tools/
+bin/
+obj/
+*.user
+.vs/
+
+# claves y variables locales (nunca al repo)
+.env
+.env*.local
+*.key
+
+# builds
+node_modules/
+dist/
+target/
+.DS_Store

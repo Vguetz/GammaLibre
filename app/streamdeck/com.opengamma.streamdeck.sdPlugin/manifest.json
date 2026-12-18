@@ -1,0 +1,47 @@
+{
+  "SDKVersion": 2,
+  "Name": "OpenGamma",
+  "Author": "OpenGamma",
+  "Version": "1.0.0.0",
+  "UUID": "com.opengamma.streamdeck",
+  "Description": "Presets, modo noche y ajustes en vivo de OpenGamma (gratis).",
+  "Icon": "imgs/plugin",
+  "Category": "OpenGamma",
+  "CategoryIcon": "imgs/plugin",
+  "CodePath": "plugin/index.html",
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Software": { "MinimumVersion": "6.0" },
+  "Actions": [
+    {
+      "UUID": "com.opengamma.streamdeck.preset",
+      "Name": "Aplicar preset",
+      "Tooltip": "Aplica un preset de OpenGamma",
+      "Icon": "imgs/action",
+      "PropertyInspectorPath": "pi/preset.html",
+      "States": [{ "Image": "imgs/action", "TitleAlignment": "bottom" }]
+    },
+    {
+      "UUID": "com.opengamma.streamdeck.night",
+      "Name": "Modo noche",
+      "Tooltip": "Prende o apaga el modo noche",
+      "Icon": "imgs/action",
+      "States": [{ "Image": "imgs/action", "Title": "Noche", "TitleAlignment": "bottom" }]
+    },
+    {
+      "UUID": "com.opengamma.streamdeck.reset",
+      "Name": "Restablecer colores",
+      "Icon": "imgs/action",
+      "States": [{ "Image": "imgs/action", "Title": "Normal", "TitleAlignment": "bottom" }]
+    },
+    {
+      "UUID": "com.opengamma.streamdeck.adjust",
+      "Name": "Ajustar valor",
+      "Tooltip": "Perilla: gira para mover gamma, brillo, vibrance… Tecla: sube un paso.",
+      "Icon": "imgs/action",
+      "Controllers": ["Encoder", "Keypad"],
+      "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Ajustar", "Push": "Volver a lo normal" } },
+      "PropertyInspectorPath": "pi/adjust.html",
+      "States": [{ "Image": "imgs/action", "TitleAlignment": "bottom" }]
+    }
+  ]
+}
