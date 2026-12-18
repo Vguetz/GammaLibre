@@ -3,173 +3,199 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenGamma — gamma, brillo y color para jugar. Gratis.</title>
-  <meta name="description" content="OpenGamma ajusta gamma, brillo, contraste, vibrance y color de tu pantalla mientras jugás. Presets por juego, galería de la comunidad. Gratis y de código abierto para Windows." />
-  <meta property="og:title" content="OpenGamma — ver en lo oscuro no debería costar plata" />
-  <meta property="og:description" content="Gamma, brillo, vibrance y presets por juego. Gratis y de código abierto." />
+  <title>OpenGamma — ver en lo oscuro, gratis</title>
+  <meta name="description" content="OpenGamma ajusta la gamma, el brillo, el contraste y la vibrance de tu pantalla mientras jugás. Gratis y de código abierto para Windows." />
+  <meta property="og:title" content="OpenGamma — ver en lo oscuro, gratis" />
+  <meta property="og:description" content="Gamma, brillo, vibrance y presets por juego. Gratis y de código abierto para Windows." />
   <meta property="og:image" content="assets/app.png" />
-  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="theme-color" content="#2a2e29" />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="flyer.css" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="2.2" /></filter>
+  </svg>
 
-  <header class="nav">
-    <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="22" height="22" />OpenGamma</a>
-    <nav>
-      <a href="#funciones">Funciones</a>
-      <a href="#gratis">Gratis de verdad</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="https://github.com/Vguetz/OpenGamma" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-    <a class="btn btn-sm dl-link" href="https://github.com/Vguetz/OpenGamma/releases/latest">Descargar</a>
-  </header>
+  <main class="door">
+    <article class="sheet" id="sheet">
+      <span class="staple" aria-hidden="true"></span>
+      <span class="tape tape-l" aria-hidden="true"></span>
+      <span class="tape tape-r" aria-hidden="true"></span>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <p class="kicker reveal"><span class="dot"></span>Gratis · Código abierto · Windows 10 y 11</p>
-      <h1 class="reveal">Ver en lo oscuro<br /><span class="dim">no debería costar plata.</span></h1>
-      <p class="lead reveal">Gamma, brillo, contraste, vibrance y color de tu pantalla, ajustados mientras jugás. Presets por juego, atajos y una galería hecha por la comunidad.</p>
-      <div class="cta reveal">
-        <a class="btn btn-primary dl-link" href="https://github.com/Vguetz/OpenGamma/releases/latest">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Descargar para Windows
+      <header class="top">
+        <a class="brand" href="#" aria-label="OpenGamma">
+          <img src="assets/logo.svg" alt="" width="34" height="34" />
+          <span>OpenGamma</span>
         </a>
-        <a class="btn" href="https://github.com/Vguetz/OpenGamma" target="_blank" rel="noopener">Ver el código</a>
-      </div>
-      <p class="meta mono reveal"><span id="ver">última versión</span> · se actualiza sola</p>
-
-      <!-- antes / después -->
-      <figure class="compare reveal" id="compare" aria-label="Comparación antes y después">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3140"/><stop offset="1" stop-color="#0e1016"/></linearGradient>
-              <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141519"/><stop offset="1" stop-color="#07070a"/></linearGradient>
-              <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0b0e"/><stop offset="1" stop-color="#1a1c22"/></linearGradient>
-              <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#08090c"/><stop offset="1" stop-color="#17191f"/></linearGradient>
-              <radialGradient id="lamp" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="1200" height="560" fill="url(#sky)"/>
-            <polygon points="0,0 470,170 470,390 0,560" fill="url(#wallL)"/>
-            <polygon points="1200,0 730,170 730,390 1200,560" fill="url(#wallR)"/>
-            <polygon points="0,560 470,390 730,390 1200,560" fill="url(#floor)"/>
-            <rect x="470" y="170" width="260" height="220" fill="#191b21"/>
-            <rect x="560" y="230" width="80" height="160" fill="#0c0d10"/>
-            <ellipse cx="600" cy="178" rx="160" ry="120" fill="url(#lamp)"/>
-            <rect x="585" y="168" width="30" height="5" rx="2" fill="#ffd9a0"/>
-            <!-- caja y barril -->
-            <rect x="250" y="390" width="120" height="96" fill="#121317"/><rect x="250" y="390" width="120" height="8" fill="#1a1b20"/>
-            <rect x="842" y="372" width="70" height="104" rx="10" fill="#111216"/>
-            <!-- enemigo escondido en la sombra -->
-            <g fill="#121216">
-              <circle cx="812" cy="300" r="15"/>
-              <path d="M792 318h40l8 62h-12l-4 46h-10l-2-40h-2l-2 40h-10l-4-46h-12z"/>
-              <rect x="826" y="334" width="46" height="7" rx="2"/>
-            </g>
-            <circle cx="808" cy="298" r="2.2" fill="#2a2a30"/>
-            <!-- pasillo de la izquierda -->
-            <g fill="#101115"><circle cx="400" cy="318" r="11"/><path d="M386 331h28l6 44h-9l-3 32h-7l-1-28h-1l-1 28h-7l-3-32h-9z"/></g>
-          </svg>
+        <nav class="links">
+          <a href="#reglas" data-i18n="nav.rules">Reglamento</a>
+          <a href="#erratas" data-i18n="nav.errata">Fe de erratas</a>
+          <a href="https://github.com/Vguetz/OpenGamma" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <div class="scene after" aria-hidden="true"></div>
-        <div class="handle" role="slider" tabindex="0" aria-label="Mover comparación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
-        <figcaption><span>Sin OpenGamma</span><span>Con "Ver en lo oscuro"</span></figcaption>
-      </figure>
-      <p class="hint mono reveal">↔ arrastrá · ¿cuántos ves?</p>
-    </section>
+      </header>
 
-    <!-- CURVA -->
-    <section class="curve-sec">
-      <div class="curve-copy reveal">
-        <p class="eyebrow mono">01 — presets</p>
-        <h2>Un clic y la pantalla<br />cambia en el momento.</h2>
-        <p>Cada preset es una curva: cuánto sube cada nivel de gris, cuánto rojo, verde y azul. Elegí uno, arrastrá los puntos o pegá el código que alguien compartió en Discord.</p>
-        <ul class="preset-names mono" id="presetNames">
-          <li data-i="0">Normal</li><li data-i="1">Ver en lo oscuro</li><li data-i="2">Competitivo</li><li data-i="3">Cálido</li><li data-i="4">Alto contraste</li>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>
+            <span class="h-a" data-i18n="hero.a">Ver en lo oscuro.</span>
+            <span class="h-b"><span data-i18n="hero.b">Gratis.</span>
+              <span class="zero" aria-hidden="true">$0
+                <svg viewBox="0 0 220 120" preserveAspectRatio="none"><path class="ring" d="M30 64c4-34 64-52 118-44 46 7 66 32 52 58-15 28-78 38-127 30C29 101 6 82 22 58c10-15 40-27 70-30" /></svg>
+              </span>
+            </span>
+          </h1>
+          <p class="note marker" data-i18n="hero.note">posta, sin versión Pro</p>
+          <p class="typed" data-i18n="hero.sub">OpenGamma ajusta la gamma, el brillo, el contraste y la vibrance de tu pantalla mientras jugás. Para Windows 10 y 11.</p>
+
+          <div class="cta">
+            <a class="dl dl-link" href="https://github.com/Vguetz/OpenGamma/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12m0 0-5-5m5 5 5-5M4.5 20h15" /></svg>
+              <span data-i18n="cta.dl">Descargar para Windows</span>
+            </a>
+            <p class="typed small"><span class="ver">v2.0.0 · 3,9 MB</span> · <span data-i18n="cta.meta">se actualiza sola</span></p>
+            <a class="code-link" href="https://github.com/Vguetz/OpenGamma" target="_blank" rel="noopener" data-i18n="cta.code">Ver el código en GitHub</a>
+          </div>
+        </div>
+
+        <figure class="xerox" aria-labelledby="demo-cap">
+          <p class="marker ask" data-i18n="demo.ask">¿Cuántos ves?</p>
+          <div class="frame">
+            <svg class="scene" viewBox="0 0 800 450" role="img" aria-labelledby="demo-cap">
+              <defs>
+                <filter id="gamma" color-interpolation-filters="sRGB">
+                  <feColorMatrix type="saturate" values="0" />
+                  <feComponentTransfer>
+                    <feFuncR id="fr" type="gamma" amplitude="1" exponent="1" offset="0" />
+                    <feFuncG id="fg" type="gamma" amplitude="1" exponent="1" offset="0" />
+                    <feFuncB id="fb" type="gamma" amplitude="1" exponent="1" offset="0" />
+                  </feComponentTransfer>
+                  <feComponentTransfer><feFuncR type="linear" slope="1.08" intercept="-0.02"/><feFuncG type="linear" slope="1.08" intercept="-0.02"/><feFuncB type="linear" slope="1.08" intercept="-0.02"/></feComponentTransfer>
+                </filter>
+                <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#040404"/></linearGradient>
+                <radialGradient id="lamp" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#9a9a9a" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g filter="url(#gamma)">
+                <rect width="800" height="450" fill="#060606"/>
+                <!-- pared izquierda con un pasillo lateral -->
+                <polygon points="0,0 250,92 250,330 0,450" fill="#0b0b0b"/>
+                <polygon points="120,150 196,176 196,346 120,372" fill="#040404"/>
+                <!-- fondo: portón descentrado -->
+                <rect x="250" y="92" width="330" height="238" fill="#0e0e0e"/>
+                <rect x="430" y="168" width="96" height="162" fill="#050505"/>
+                <rect x="250" y="92" width="330" height="20" fill="#121212"/>
+                <!-- pared derecha con columna -->
+                <polygon points="800,0 580,92 580,330 800,450" fill="#090909"/>
+                <rect x="652" y="40" width="44" height="360" fill="#0c0c0c"/>
+                <!-- piso -->
+                <polygon points="0,450 250,330 580,330 800,450" fill="url(#fl)"/>
+                <ellipse cx="330" cy="96" rx="150" ry="110" fill="url(#lamp)" opacity=".5"/>
+                <rect x="318" y="94" width="26" height="4" fill="#d0d0d0"/>
+                <!-- cajas -->
+                <rect x="280" y="276" width="82" height="62" fill="#111"/><rect x="300" y="236" width="56" height="42" fill="#0f0f0f"/>
+                <rect x="560" y="318" width="70" height="70" fill="#0d0d0d"/>
+                <g fill="#191919">
+                  <!-- agachado detrás de las cajas, asomando cabeza y fusil -->
+                  <path d="M318 222c0-9 7-15 15-15s14 6 14 14c0 4-2 8-5 10l26 3 30-4 1 5-30 6-30 1c-4 8-10 12-17 12-3 0-4-3-4-6z"/>
+                  <!-- espiando desde el marco del portón -->
+                  <path d="M514 196c0-8 6-13 13-13 4 0 7 2 9 5l0 60-10 0c-3 18-2 40-1 70h-10c-2-26-4-50-4-70 2-18 0-36 3-52zM520 232l-44 6v6l44-4z"/>
+                  <!-- de pie al costado de la columna -->
+                  <path d="M640 208c0-9 7-15 14-15s13 6 13 14-6 14-13 14c-1 0-1 0-1 0l12 6 6 52-9 2-3 40-4 70h-9l-2-62-3 62h-9l-2-70-4-40c-3-20-2-40 4-56l10-6c-5-2-9-6-9-11z"/>
+                </g>
+              </g>
+              <g class="marks" fill="none">
+                <path class="mk" d="M300 196c12-20 60-22 78 0 16 20 8 54-18 66-24 10-58 4-66-20-6-18 0-34 8-44" />
+                <path class="mk" d="M488 174c14-14 50-12 60 8 10 22 4 56-12 74-14 16-42 18-54 0-12-20-10-60 4-80" />
+                <path class="mk" d="M620 180c16-20 54-18 68 6 14 26 10 90-10 130-14 26-44 30-60 6-16-26-16-108 2-142" />
+              </g>
+            </svg>
+            <span class="speckle" aria-hidden="true"></span>
+          </div>
+
+          <div class="controls">
+            <label class="tape-range">
+              <span class="sr" data-i18n="demo.slider">Gamma</span>
+              <input id="g" type="range" min="1" max="2.4" step="0.01" value="1" />
+            </label>
+            <div class="ticks" role="radiogroup" aria-label="Presets">
+              <button type="button" role="radio" data-g="1" aria-checked="true"><i></i><span data-i18n="p.normal">Normal</span></button>
+              <button type="button" role="radio" data-g="2.2" aria-checked="false"><i></i><span data-i18n="p.dark">Ver en lo oscuro</span></button>
+              <button type="button" role="radio" data-g="1.6" aria-checked="false"><i></i><span data-i18n="p.comp">Competitivo</span></button>
+            </div>
+          </div>
+          <div class="readout" aria-live="polite">
+            <div><b id="rg">1.00</b><span>gamma</span></div>
+            <div><b id="rf">0/3</b><span data-i18n="demo.found">a la vista</span></div>
+          </div>
+          <figcaption id="demo-cap" class="typed small" data-i18n="demo.cap">Escena de ejemplo, fotocopiada. Mové la cinta o tocá un preset: la app hace esto en tu juego.</figcaption>
+        </figure>
+      </section>
+
+      <hr class="cut" />
+
+      <section class="what">
+        <h2 data-i18n="what.h">Qué trae</h2>
+        <ul class="checklist">
+          <li><b data-i18n="w1.b">Perfiles por juego.</b> <span data-i18n="w1.t">Abrís el juego y se aplica su preset. Alt+Tab y vuelve tu escritorio.</span></li>
+          <li><b data-i18n="w2.b">Vibrance de NVIDIA.</b> <span data-i18n="w2.t">La misma del panel de NVIDIA, por juego. En AMD e Intel, saturación por software.</span></li>
+          <li><b data-i18n="w3.b">Sombras, luces y curvas.</b> <span data-i18n="w3.t">Levantás las sombras sin quemar el cielo.</span></li>
+          <li><b data-i18n="w4.b">Presets de la comunidad.</b> <span data-i18n="w4.t">Por juego, con foto de antes y después. Los probás antes de guardarlos.</span></li>
+          <li><b data-i18n="w5.b">Atajos, mouse y Stream Deck.</b> <span data-i18n="w5.t">Cambiás de preset sin salir del juego.</span></li>
+          <li><b data-i18n="w6.b">Luz azul y filtros.</b> <span data-i18n="w6.t">Filtro nocturno con horario, blanco y negro y modos para daltonismo.</span></li>
+          <li><b data-i18n="w7.b">Archivos .cube.</b> <span data-i18n="w7.t">Exportás tu preset para que OBS muestre lo mismo que ves vos.</span></li>
+          <li><b data-i18n="w8.b">Se actualiza sola.</b> <span data-i18n="w8.t">Cuando sale una versión nueva, te avisa.</span></li>
         </ul>
-      </div>
-      <div class="curve-wrap reveal">
-        <canvas id="curve" width="640" height="440" aria-hidden="true"></canvas>
-        <div class="ramp"><span class="mono">salida</span><i id="ramp"></i></div>
-      </div>
-    </section>
+        <figure class="pinned">
+          <span class="tape tape-pin" aria-hidden="true"></span>
+          <div class="crop"><img src="assets/app.png" alt="La app OpenGamma: curva de color, presets y controles" loading="lazy" width="1136" height="769" /></div>
+          <figcaption class="marker" data-i18n="what.app">así es la app</figcaption>
+        </figure>
+      </section>
 
-    <!-- FUNCIONES -->
-    <section class="features" id="funciones">
-      <p class="eyebrow mono reveal">02 — todo lo que trae</p>
-      <h2 class="reveal">Todo incluido. Nada bloqueado.</h2>
-      <div class="flist">
-        <div class="f reveal"><b>Perfiles por juego</b><span>Abrís CS2 y se aplica su preset. Alt+Tab y vuelve tu escritorio normal.</span></div>
-        <div class="f reveal"><b>Vibrance de NVIDIA</b><span>La misma saturación del panel de NVIDIA, por juego y sin perder FPS. En otras placas, saturación por software.</span></div>
-        <div class="f reveal"><b>Exposición, sombras y luces</b><span>Levantá las sombras sin quemar el cielo. Con curva editable por canal.</span></div>
-        <div class="f reveal"><b>Galería de la comunidad</b><span>Presets por juego con foto de antes y después. Probalos en tu pantalla antes de guardarlos.</span></div>
-        <div class="f reveal"><b>Luz azul</b><span>Un interruptor y un slider. Si querés, se prende solo cuando se pone el sol.</span></div>
-        <div class="f reveal"><b>Filtros</b><span>Blanco y negro y modos para daltonismo (protan, deutan, tritan).</span></div>
-        <div class="f reveal"><b>Archivos .cube</b><span>Importá LUTs de DaVinci o Adobe. Exportá tu preset para que OBS muestre lo mismo que ves vos.</span></div>
-        <div class="f reveal"><b>Atajos, mouse y Stream Deck</b><span>Cambiá de preset con el teclado, los botones laterales del mouse o una perilla del Stream Deck.</span></div>
-        <div class="f reveal"><b>Brillo real del monitor</b><span>Brillo, contraste y nitidez del propio monitor (DDC/CI), sin tocar los botones.</span></div>
-        <div class="f reveal"><b>Se actualiza sola</b><span>Cuando sale una versión nueva, la app te avisa y se instala con un clic.</span></div>
-      </div>
-    </section>
+      <hr class="rule" />
 
-    <!-- APP -->
-    <section class="shot reveal">
-      <img src="assets/app.png" alt="La ventana de OpenGamma: curva de color, presets y controles de luz" loading="lazy" />
-    </section>
+      <section class="rules" id="reglas">
+        <h2 data-i18n="rules.h">Reglamento</h2>
+        <ol>
+          <li class="hl"><span data-i18n="r1">Es gratis, sin versión Pro ni período de prueba.</span></li>
+          <li data-i18n="r2">Se usa sin crear ninguna cuenta.</li>
+          <li data-i18n="r3">El código está en GitHub: cualquiera lo puede revisar.</li>
+          <li data-i18n="r4">No se mete en tus juegos: usa funciones de Windows y de NVIDIA.</li>
+          <li data-i18n="r5">Al salir, tu pantalla vuelve a como estaba.</li>
+          <li><span data-i18n="r6">Si te sirve, invitá un café.</span> <a class="kofi" href="https://ko-fi.com/lucasgomez38167" target="_blank" rel="noopener" data-i18n="r6.a">Donar en Ko-fi</a></li>
+        </ol>
+      </section>
 
-    <!-- GRATIS -->
-    <section class="free" id="gratis">
-      <p class="eyebrow mono reveal">03 — gratis de verdad</p>
-      <h2 class="reveal">Sin prueba, sin cuenta,<br /><span class="dim">sin "versión Pro".</span></h2>
-      <div class="table reveal">
-        <div class="tr th"><span></span><span>OpenGamma</span><span>Apps pagas</span></div>
-        <div class="tr"><span>Precio</span><b class="mono">$0</b><span class="mono">pago único o suscripción</span></div>
-        <div class="tr"><span>Código abierto</span><b>Sí, en GitHub</b><span>No</span></div>
-        <div class="tr"><span>Presets de la comunidad</span><b>Sí</b><span>Depende</span></div>
-        <div class="tr"><span>Se inyecta en los juegos</span><b>No</b><span>Depende</span></div>
-        <div class="tr"><span>Necesita cuenta</span><b>No</b><span>Muchas veces</span></div>
-      </div>
-      <div class="donate reveal">
-        <div>
-          <b>Si te sirve, podés apoyarlo.</b>
-          <span>OpenGamma es y va a seguir siendo gratis. Las donaciones pagan el tiempo de hacerla mejor.</span>
-        </div>
-        <a class="btn" href="https://ko-fi.com/lucasgomez38167" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          Donar
-        </a>
-      </div>
-    </section>
+      <section class="steps">
+        <h2 data-i18n="steps.h">Cómo se instala</h2>
+        <div class="step"><b>1</b><p data-i18n="s1">Descargá el instalador.</p></div>
+        <div class="step"><b>2</b><p data-i18n="s2">Si Windows avisa, tocá «Más información» y después «Ejecutar de todas formas».</p></div>
+        <div class="step"><span class="tape tape-step" aria-hidden="true"></span><b>3</b><p data-i18n="s3">Elegí un preset y volvé a tu partida.</p></div>
+      </section>
 
-    <!-- FAQ -->
-    <section class="faq" id="preguntas">
-      <p class="eyebrow mono reveal">04 — preguntas</p>
-      <h2 class="reveal">Antes de instalar</h2>
-      <details class="reveal"><summary>¿Me pueden banear por usarla?</summary><p>OpenGamma no se mete en ningún juego: cambia la gamma con la función de Windows, la vibrance con la librería oficial de NVIDIA y los filtros con la lupa de Windows. Es lo mismo que hace el panel de tu placa de video. Igual, cada juego tiene sus reglas: si una competencia prohíbe cambiar la imagen, respetala.</p></details>
-      <details class="reveal"><summary>Windows dice "Windows protegió su PC"</summary><p>Aparece porque el instalador todavía no tiene una firma digital paga. Tocá <b>Más información → Ejecutar de todas formas</b>. Si preferís, revisá o compilá el código vos en GitHub.</p></details>
-      <details class="reveal"><summary>¿Funciona con AMD o Intel?</summary><p>Sí. Gamma, brillo, contraste, curvas, luz azul y filtros andan en cualquier placa. La vibrance nativa es de NVIDIA; en AMD e Intel se usa una saturación por software.</p></details>
-      <details class="reveal"><summary>¿Y con HDR?</summary><p>Con HDR, Windows ignora la gamma clásica. OpenGamma lo detecta y aplica exposición, brillo, contraste, color, saturación y filtros por otro camino.</p></details>
-      <details class="reveal"><summary>¿Cómo vuelvo a la normalidad?</summary><p>"Restablecer colores" en la app o en el ícono de la bandeja. Al salir, la pantalla vuelve siempre a sus colores originales.</p></details>
-    </section>
+      <hr class="rule" />
 
-    <section class="last reveal">
-      <h2>Probala. Es gratis.</h2>
-      <a class="btn btn-primary dl-link" href="https://github.com/Vguetz/OpenGamma/releases/latest">Descargar para Windows</a>
-    </section>
+      <section class="errata" id="erratas">
+        <h2><span data-i18n="err.h">Fe de erratas</span> <span class="stamp" data-i18n="err.stamp">Leer antes</span></h2>
+        <p data-i18n="e1">El instalador todavía no tiene firma digital paga. Por eso Windows muestra «Windows protegió su PC».</p>
+        <p data-i18n="e2">Con HDR activado, Windows ignora la gamma. OpenGamma aplica exposición, color y filtros por otro camino.</p>
+        <p data-i18n="e3">La vibrance nativa es solo de NVIDIA. En AMD e Intel se usa una saturación por software.</p>
+        <p data-i18n="e4">Cada juego tiene sus reglas. Si un torneo prohíbe cambiar la imagen, respetalo.</p>
+      </section>
+
+      <footer class="tabs-wrap">
+        <p class="marker tear-note" data-i18n="tabs.note">arrancá uno</p>
+        <div class="tabs" id="tabs"></div>
+        <p class="legal typed small" data-i18n="legal">Licencia MIT. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.</p>
+      </footer>
+    </article>
   </main>
 
-  <footer class="foot">
-    <span><img src="assets/logo.svg" alt="" width="16" height="16" /> OpenGamma · licencia MIT</span>
-    <span>No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.</span>
-    <a href="https://github.com/Vguetz/OpenGamma" target="_blank" rel="noopener">GitHub</a>
-  </footer>
-
-  <script src="main.js"></script>
+  <script src="flyer.js"></script>
 </body>
 </html>

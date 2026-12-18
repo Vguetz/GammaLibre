@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: OpenGamma (landing)",
+  "extensions": {
+    "scope": "Public download landing only (site/). The desktop Tauri app in app/ has its own monochrome system and is out of scope.",
+    "colorMeta": {
+      "fluoro-lime-paper": { "role": "primary", "displayName": "Fluoro Lime Paper", "canonical": "#d8ff3a", "cssVar": "--paper", "tonalRamp": ["#2e3a00", "#4a5c00", "#6a8200", "#8fae00", "#b4d900", "#d8ff3a", "#e8ff8a", "#f6ffd0"] },
+      "lime-paper-shade": { "role": "primary", "displayName": "Lime Paper Shade", "canonical": "#c6ec2a", "cssVar": "--paper-shade", "tonalRamp": ["#2a3500", "#445400", "#627800", "#86a300", "#a8cc10", "#c6ec2a", "#dcf77c", "#f1fcc8"] },
+      "highlighter-magenta": { "role": "secondary", "displayName": "Highlighter Magenta", "canonical": "#c4004e", "cssVar": "--marker", "tonalRamp": ["#3d0016", "#62002a", "#8a003a", "#c4004e", "#e0336f", "#f06e97", "#f8a9c1", "#fde0ea"] },
+      "toner-black": { "role": "neutral", "displayName": "Toner Black", "canonical": "#121310", "cssVar": "--ink", "tonalRamp": ["#0a0b09", "#121310", "#23251f", "#3a3d34", "#56594e", "#77796e", "#a3a59b", "#d6d7d0"] },
+      "typewriter-olive": { "role": "neutral", "displayName": "Typewriter Olive", "canonical": "#2c3121", "cssVar": "--ink-soft", "tonalRamp": ["#15180f", "#2c3121", "#424934", "#5b634a", "#777f63", "#979e84", "#bcc1ac", "#e2e5d8"] },
+      "painted-door": { "role": "neutral", "displayName": "Painted Door", "canonical": "#2a2e29", "cssVar": "--door", "tonalRamp": ["#111310", "#1d201c", "#2a2e29", "#3a4038", "#525850", "#71776f", "#9ba097", "#cdd0c9"] },
+      "door-lamp-glow": { "role": "neutral", "displayName": "Door Lamp Glow", "canonical": "#3a4038", "tonalRamp": ["#141613", "#20231f", "#2c312b", "#3a4038", "#525a4f", "#71796d", "#9ca394", "#cfd3ca"] },
+      "masking-tape": { "role": "neutral", "displayName": "Masking Tape", "canonical": "rgba(236, 228, 196, 0.78)", "cssVar": "--tape", "tonalRamp": ["#4a4636", "#6b6650", "#8d876c", "#afa98b", "#cfc8a9", "#ece4c4", "#f4efda", "#fbf8ee"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (condensed promise)", "purpose": "The promise line of the hero, with the marker-circled $0. Archivo 900 at width 70%, uppercase, roughened, toner ghost." },
+      "display-wide": { "displayName": "Display Wide", "purpose": "Hero line above the promise, Archivo 900 at width 125% (100% under 760px)." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads, Archivo 900 expanded, uppercase, roughened." },
+      "numeral": { "displayName": "Numeral", "purpose": "Install step numbers, ultra-condensed." },
+      "readout": { "displayName": "Readout", "purpose": "Live gamma and found-count numbers under the demo, tabular." },
+      "title": { "displayName": "Title", "purpose": "House-rules lines." },
+      "body": { "displayName": "Body", "purpose": "Checklist and running copy, max 60ch." },
+      "typed": { "displayName": "Typed", "purpose": "Courier Prime details: subhead, captions, errata, version line, legal. Typewriter olive." },
+      "label": { "displayName": "Label", "purpose": "Courier Prime 700 for nav links, preset names, tear-tab text, readout captions." },
+      "marker": { "displayName": "Marker", "purpose": "Short handwritten magenta notes, always rotated a few degrees." },
+      "button": { "displayName": "Button", "purpose": "Download block label, Archivo 900 at width 85%, uppercase." }
+    },
+    "shadows": [
+      { "name": "sheet-on-door", "value": "0 2px 2px rgba(0,0,0,0.25), 0 26px 60px -18px rgba(0,0,0,0.65), 0 60px 120px -40px rgba(0,0,0,0.5)", "purpose": "The flyer sheet resting on the door. Sheet only." },
+      { "name": "ink-block-lift", "value": "0 14px 26px -12px rgba(0,0,0,0.55)", "purpose": "Download block at rest." },
+      { "name": "ink-block-lift-hover", "value": "0 20px 30px -12px rgba(0,0,0,0.55)", "purpose": "Download block on hover." },
+      { "name": "pasted-photocopy", "value": "0 10px 24px -12px rgba(0,0,0,0.55)", "purpose": "Demo scene frame pasted on the sheet." },
+      { "name": "tape-contact", "value": "0 1px 2px rgba(0,0,0,0.18)", "purpose": "Tape strips and the slider track." },
+      { "name": "staple-contact", "value": "0 1px 1px rgba(0,0,0,0.4)", "purpose": "The single staple." },
+      { "name": "toner-ghost", "value": "1.5px 1px 0 rgba(18,19,16,0.22), -0.5px 0 0 rgba(18,19,16,0.12)", "purpose": "text-shadow misregistration on large print (h1, h2, step numerals, readouts)." }
+    ],
+    "motion": [
+      { "name": "ease-land", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The single easing for every land, lift, draw, tick and tear (--land)." },
+      { "name": "sheet-land", "value": "1.1s", "purpose": "Sheet drops in from -36px and -2.4deg to -0.6deg on load." },
+      { "name": "ring-draw", "value": "0.9s, 0.7s delay", "purpose": "Marker ring around $0 draws itself via stroke-dashoffset." },
+      { "name": "marker-circle", "value": "0.7s", "purpose": "Circles around hidden figures draw as gamma crosses thresholds 1.55 / 1.8 / 2.05." },
+      { "name": "button-lift", "value": "0.45s", "purpose": "Download block lift and arrow drop." },
+      { "name": "tick", "value": "0.35s", "purpose": "Marker tick scales in; Ko-fi loop tilt." },
+      { "name": "preset-glide", "value": "700ms, ease-out quart (JS)", "purpose": "Slider glides to a preset value." },
+      { "name": "tab-tear", "value": "0.9s", "purpose": "Tear-off tab rotates to 206deg, rises 240px, fades." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "All animations and transitions jump to end state; tabs do not tear; presets set instantly." }
+    ],
+    "breakpoints": [
+      { "name": "two-col-collapse", "value": "960px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "nav-collapse", "value": "720px" }
+    ],
+    "textures": [
+      { "name": "door-grain", "purpose": "Vertical brush-grain fractal noise (white, 7% alpha) plus an overhead radial lamp on the door." },
+      { "name": "photocopy-grain", "purpose": "Fractal noise multiplied over the whole sheet at 32% opacity." },
+      { "name": "copier-edge", "purpose": "Faint olive gradients darkening the sheet's top-left edge." },
+      { "name": "rough-filter", "purpose": "SVG #rough feTurbulence + feDisplacementMap (scale 2.2) on large type, heavy rules and stamps." },
+      { "name": "scene-speckle", "purpose": "White speckle, screen blend at 50%, over the dark demo scene." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download Block",
+      "kind": "button",
+      "refersTo": "button-download",
+      "description": "The primary action: a toner-black printed block with lime reversed type and a stroked down-arrow.",
+      "html": "<a class=\"ds-dl\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5v12m0 0-5-5m5 5 5-5M4.5 20h15\"/></svg><span>Descargar para Windows</span></a>",
+      "css": ".ds-dl { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; background: var(--ink, #121310); color: var(--paper, #d8ff3a); padding: 20px 28px 20px 24px; font: 900 clamp(20px, 2.2vw, 27px) Archivo, system-ui, sans-serif; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.01em; box-shadow: 0 14px 26px -12px rgba(0,0,0,0.55); transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-dl svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-dl:hover { transform: translateY(-2px) rotate(-0.6deg); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.55); } .ds-dl:hover svg { transform: translateY(3px); } .ds-dl:active { transform: translateY(1px); } .ds-dl:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Typed Link",
+      "kind": "button",
+      "refersTo": "label",
+      "description": "Secondary action and nav link: Courier Prime 700 with a thick underline, magenta on hover.",
+      "html": "<a class=\"ds-typed-link\" href=\"#\">Ver el código en GitHub</a>",
+      "css": ".ds-typed-link { font: 700 15px 'Courier Prime', monospace; color: var(--ink, #121310); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-typed-link:hover { color: var(--marker, #c4004e); } .ds-typed-link:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Stamp",
+      "kind": "nav",
+      "refersTo": "lang-switch",
+      "description": "ES/EN switch drawn as a rotated toner-bordered stamp; active side filled toner.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Idioma / Language\"><button type=\"button\" aria-pressed=\"true\">ES</button><button type=\"button\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang { display: inline-flex; border: 3px solid var(--ink, #121310); transform: rotate(2deg); background: var(--paper, #d8ff3a); } .ds-lang button { font: 900 15px Archivo, system-ui, sans-serif; font-stretch: 90%; padding: 6px 11px; background: transparent; color: var(--ink, #121310); border: 0; cursor: pointer; } .ds-lang button[aria-pressed='true'] { background: var(--ink, #121310); color: var(--paper, #d8ff3a); } .ds-lang button:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Preset Tick-boxes",
+      "kind": "chip",
+      "refersTo": "tick-box",
+      "description": "Preset choices as printed boxes ticked in magenta marker (radiogroup).",
+      "html": "<div class=\"ds-ticks\" role=\"radiogroup\" aria-label=\"Presets\"><button type=\"button\" role=\"radio\" aria-checked=\"true\"><i></i><span>Normal</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\"><i></i><span>Ver en lo oscuro</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\"><i></i><span>Competitivo</span></button></div>",
+      "css": ".ds-ticks { display: flex; flex-wrap: wrap; gap: 10px 24px; } .ds-ticks button { display: inline-flex; align-items: center; gap: 14px; background: none; border: 0; cursor: pointer; font: 700 16px 'Courier Prime', monospace; color: var(--ink, #121310); padding: 4px 0; } .ds-ticks i { position: relative; width: 22px; height: 22px; border: 3px solid var(--ink, #121310); flex: none; } .ds-ticks i::after { content: ''; position: absolute; left: 3px; top: -9px; width: 10px; height: 20px; border: solid var(--marker, #c4004e); border-width: 0 5px 5px 0; transform: rotate(40deg) scale(0); transform-origin: 60% 80%; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-ticks [aria-checked='true'] i::after { transform: rotate(40deg) scale(1); } .ds-ticks button:hover span { text-decoration: underline; text-decoration-thickness: 2px; } .ds-ticks button:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tape Slider",
+      "kind": "input",
+      "refersTo": "tape-slider",
+      "description": "Range input drawn as a torn masking-tape strip with a tilted toner bar thumb.",
+      "html": "<label class=\"ds-tape-range\"><span style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)\">Gamma</span><input type=\"range\" min=\"1\" max=\"2.4\" step=\"0.01\" value=\"1.6\"></label>",
+      "css": ".ds-tape-range { display: block; position: relative; height: 44px; width: 320px; } .ds-tape-range input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: ew-resize; } .ds-tape-range input::-webkit-slider-runnable-track { height: 30px; background: var(--tape, rgba(236,228,196,0.78)); box-shadow: 0 1px 2px rgba(0,0,0,0.2); clip-path: polygon(0 8%, 2% 0, 4% 10%, 6% 2%, 100% 0, 98% 92%, 100% 100%, 3% 100%, 1% 90%); } .ds-tape-range input::-moz-range-track { height: 30px; background: var(--tape, rgba(236,228,196,0.78)); } .ds-tape-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 44px; margin-top: -7px; background: var(--ink, #121310); border: 0; transform: rotate(4deg); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-tape-range input:active::-webkit-slider-thumb { transform: rotate(-2deg) scaleY(1.08); } .ds-tape-range input::-moz-range-thumb { width: 18px; height: 44px; background: var(--ink, #121310); border: 0; border-radius: 0; } .ds-tape-range input:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tear-off Tabs",
+      "kind": "custom",
+      "refersTo": "tear-tab",
+      "description": "Signature flyer fringe: vertical download tabs between dashed cuts; hover lifts the paper, click tears the tab away.",
+      "html": "<div class=\"ds-tabs\"><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a></div>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(4, 64px); border-top: 3px dashed var(--ink, #121310); background: var(--paper, #d8ff3a); } .ds-tab { display: flex; align-items: center; justify-content: center; min-height: 200px; padding: 18px 4px; border-right: 3px dashed var(--ink, #121310); background: var(--paper, #d8ff3a); color: var(--ink, #121310); text-decoration: none; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 14px 'Courier Prime', monospace; letter-spacing: 0.02em; white-space: nowrap; transition: background 0.2s, transform 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-tab b { font: 900 16px Archivo, system-ui, sans-serif; font-stretch: 85%; text-transform: uppercase; margin-bottom: 10px; } .ds-tab:hover { background: var(--paper-shade, #c6ec2a); transform: rotate(180deg) translateY(4px); } .ds-tab:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: -3px; }"
+    },
+    {
+      "name": "Rubber Stamp",
+      "kind": "custom",
+      "refersTo": "rubber-stamp",
+      "description": "Magenta stamp beside a heading to flag what must be read first.",
+      "html": "<span class=\"ds-stamp\">Leer antes</span>",
+      "css": ".ds-stamp { display: inline-block; padding: 4px 12px; transform: rotate(-7deg); font: 900 18px Archivo, system-ui, sans-serif; font-stretch: 85%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--marker, #c4004e); border: 3px solid var(--marker, #c4004e); border-radius: 4px; opacity: 0.88; background: var(--paper, #d8ff3a); }"
+    },
+    {
+      "name": "Marker Loop Link",
+      "kind": "button",
+      "refersTo": "marker-link",
+      "description": "Handwritten link wrapped in a hand-drawn magenta oval (Ko-fi).",
+      "html": "<a class=\"ds-kofi\" href=\"#\">Donar en Ko-fi</a>",
+      "css": ".ds-kofi { font-family: 'Permanent Marker', cursive; font-size: 20px; color: var(--marker, #c4004e); text-decoration: none; display: inline-block; padding: 2px 6px; border: 3px solid var(--marker, #c4004e); border-radius: 40% 46% 42% 48% / 60% 50% 56% 48%; transform: rotate(-3deg); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-kofi:hover { transform: rotate(-6deg) scale(1.06); } .ds-kofi:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ticked Checklist",
+      "kind": "card",
+      "refersTo": "body",
+      "description": "Feature list as printed boxes already ticked in marker, bold lead phrase plus plain explanation.",
+      "html": "<ul class=\"ds-check\"><li><b>Perfiles por juego.</b> Abrís el juego y se aplica su preset.</li><li><b>Vibrance de NVIDIA.</b> La misma del panel de NVIDIA, por juego.</li></ul>",
+      "css": ".ds-check { list-style: none; display: grid; gap: 14px; padding: 0; margin: 0; font: 400 17px/1.45 Archivo, system-ui, sans-serif; color: var(--ink, #121310); } .ds-check li { position: relative; padding-left: 40px; max-width: 60ch; } .ds-check li::before { content: ''; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border: 3px solid var(--ink, #121310); } .ds-check li::after { content: ''; position: absolute; left: 7px; top: -6px; width: 10px; height: 20px; border: solid var(--marker, #c4004e); border-width: 0 5px 5px 0; transform: rotate(40deg); } .ds-check b { font-weight: 800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cibercafé Door Flyer",
+    "overview": "The whole landing is one physical object: a sheet of fluorescent-lime copy paper, photocopied in toner black, stapled and masking-taped to a dark painted door. Every element is either printed on the sheet (xeroxed grotesk, typewritten details, ruled lines), written on it by hand (highlighter-magenta marker notes, circles, ticks), or stuck onto it (tape, staple, a pinned photocopy of the app). Nothing floats in an abstract UI layer; controls are drawn on paper and behave like paper.\n\nDensity is high and confident, like a flyer that has to be read from across the room: giant condensed/expanded headlines, huge numerals, heavy 3–6px ink rules, and short typed paragraphs. The sheet sits slightly rotated (-0.6deg) with photocopier grain and a toner-ghost misregistration on large print. It refuses the dark gaming landing: no near-black page, no neon glow, no cards, no screenshot hero. Darkness only appears where it is the subject: the door behind the sheet and the too-dark photocopied scene the gamma slider lifts.",
+    "keyCharacteristics": [
+      "One drenched lime sheet over a dark door; the sheet is the page.",
+      "Three hands: xeroxed Archivo (print), Courier Prime (typed), Permanent Marker (handwritten).",
+      "Magenta is the marker pen; it only annotates, circles, ticks and stamps.",
+      "Controls are drawn objects: tick-boxes, a tape-strip slider, tear-off tabs.",
+      "Physical motion: the sheet lands, marker strokes draw themselves, tabs tear off."
+    ],
+    "rules": [
+      { "name": "The Two-Ink Rule", "body": "The sheet carries only toner black and marker magenta. Any new color must be a physical material stuck onto the sheet (tape, staple, a photocopy), never a new ink.", "section": "colors" },
+      { "name": "The Marker Only Annotates Rule", "body": "Magenta never fills a block or carries body copy. It circles, ticks, underlines, stamps or scribbles a short note. The primary action is toner black, not magenta.", "section": "colors" },
+      { "name": "The Darkness Is The Subject Rule", "body": "Dark surfaces exist only as the door behind the sheet and the photocopied scene that demonstrates the product. The page itself is never dark.", "section": "colors" },
+      { "name": "The Stretch Axis Rule", "body": "Hierarchy is set by Archivo's width axis as much as by size: expanded (125%) for horizontal heads, condensed (62–85%) for tall numerals, the promise line and buttons. Don't build hierarchy with mid weights; large print is always 900.", "section": "typography" },
+      { "name": "The Three Hands Rule", "body": "Every piece of text is print (Archivo), typed (Courier Prime) or handwritten (Permanent Marker). Handwriting stays short (a phrase, never a paragraph) and always in magenta, always slightly rotated (-4deg to +4deg).", "section": "typography" },
+      { "name": "The Toner Ghost Rule", "body": "Large print (h1, h2, step numerals, readouts) carries a faint misregistered toner shadow and the `#rough` displacement filter so edges look photocopied. Small text stays crisp.", "section": "typography" },
+      { "name": "The Real Objects Rule", "body": "A drop shadow means the thing is physically on top of the paper. Printed elements (rules, checklists, type, boxes) never get drop shadows; the only shadow on print is the toner ghost on large type.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the page a single fluoro-lime sheet (#d8ff3a) on the painted door (#2a2e29); new sections are new zones of the same sheet, divided by a dashed cut or a roughened 6px rule.",
+      "**Do** set large type in Archivo 900 and move hierarchy along the width axis (125% for heads, 62–85% for numerals, the promise line and buttons).",
+      "**Do** use magenta (#c4004e) only as marker: circles, ticks, short rotated handwritten notes, stamps, hover and focus.",
+      "**Do** make controls physical: tick-boxes for choices, tape for ranges, tabs for repeated calls to download.",
+      "**Do** use the landing easing `cubic-bezier(0.16, 1, 0.3, 1)` for every land, draw, tick and tear, and drop each to its end state under `prefers-reduced-motion`.",
+      "**Do** straighten the sheet (no rotation, no landing animation) under 760px."
+    ],
+    "donts": [
+      "**Don't** turn the page dark, add neon glow, or use a screenshot as the hero; darkness lives only in the door and the demo scene.",
+      "**Don't** introduce rounded cards, pills or soft UI containers; printed forms are square with toner borders.",
+      "**Don't** fill a button or block with magenta, or set body copy in marker.",
+      "**Don't** add drop shadows to printed elements; only objects stuck on the paper (sheet, tape, staple, pasted frames, the ink block) cast them. The toner ghost on large print is misregistration, not elevation.",
+      "**Don't** load fonts from a CDN; Archivo, Courier Prime and Permanent Marker are self-hosted in `site/fonts/`.",
+      "**Don't** apply this system to the desktop app in `app/`, which has its own monochrome system."
+    ]
+  }
+}
