@@ -46,6 +46,7 @@
     ],
     "createUpdaterArtifacts": true,
     "publisher": "OpenGamma",
+    "copyright": "Copyright © 2026 Vguetz. GPL-3.0-or-later.",
     "windows": {
       "nsis": {
         "installMode": "currentUser"

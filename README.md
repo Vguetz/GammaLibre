@@ -55,7 +55,17 @@ Las apps instaladas la detectan solas.
 
 ## Licencia
 
-[MIT](LICENSE). No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.
+Copyright © 2026 Vguetz.
+
+OpenGamma es software libre: podés usarlo, estudiarlo, modificarlo y redistribuirlo bajo los términos de la [GNU General Public License v3](LICENSE) (o, si preferís, cualquier versión posterior). Cualquier copia o versión modificada que se distribuya tiene que publicarse también bajo GPL v3, con su código fuente completo.
+
+Las versiones 2.0.0 y 2.1.0 se publicaron bajo licencia MIT; desde la siguiente versión, el código es GPL v3.
+
+No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.
+
+### Nombre y logo
+
+La licencia cubre el código, no la marca. El nombre "OpenGamma" y el logo identifican la versión oficial: si publicás una versión modificada, usá otro nombre y otro logo, y no la presentes como la oficial. Podés decir que está basada en OpenGamma.
 
 ## Traducciones
 

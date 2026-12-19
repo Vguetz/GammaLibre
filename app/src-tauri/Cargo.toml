@@ -1,5 +1,6 @@
 [package]
 name = "opengamma"
+license = "GPL-3.0-or-later"
 version = "2.1.0"
 edition = "2021"
 

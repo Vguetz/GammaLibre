@@ -73,7 +73,7 @@ const T = {
       "Al salir, la pantalla vuelve a como estaba.",
     ],
     footDonate: "OpenGamma es gratis. Si te sirve, podés apoyarlo.",
-    license: "Licencia MIT. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.",
+    license: "Software libre bajo licencia GPL v3. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.",
   },
   en: {
     title: "OpenGamma — gamma, brightness and vibrance for gaming",
@@ -122,7 +122,7 @@ const T = {
       "When you quit, your screen goes back to how it was.",
     ],
     footDonate: "OpenGamma is free. If it helps you, you can support it.",
-    license: "MIT license. Not affiliated with NVIDIA, AMD, Valve or any game.",
+    license: "Free software under the GPL v3 license. Not affiliated with NVIDIA, AMD, Valve or any game.",
   },
 } as const;
 
