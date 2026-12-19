@@ -1,0 +1,273 @@
+Mausrad
+Maus zurück
+Maus vor
+Farben zurücksetzen
+Nachtmodus
+Farbe
+Community
+Spiele
+1 Community-Preset für {game}
+{n} Community-Presets für {game}
+Ansehen
+{text}. Öffne OpenGamma → Community, um sie auszuprobieren.
+Neue Version verfügbar: {v}
+Aktualisieren
+Update wird heruntergeladen…
+Einstellungen
+OpenGamma ist kostenlos. Wenn es dir hilft, kannst du es unterstützen.
+Spenden
+Minimieren
+Maximieren
+In den Infobereich schließen
+Läuft im Infobereich weiter
+Dein Monitor
+Benutzerdefiniert
+Blaulicht {p} %
+Voller Bereich
+Windows-Bereich
+Beliebt
+Neu
+Meistgenutzt
+„{name}“ ist jetzt in deinen Presets
+Abstimmen fehlgeschlagen:
+Nach Spiel, Name oder Autor suchen
+Alle
+Community konnte nicht geladen werden
+Erneut versuchen
+Keine Treffer für diese Suche
+Hier gibt es noch keine Presets
+Du kannst als Erster eins veröffentlichen.
+auf deinem Bildschirm
+Allgemein
+„{name}“ veröffentlicht
+Preset gelöscht
+Danke, wir sehen es uns an
+Erst testen, dann speichern
+Tippe auf ein beliebiges Preset und es wird sofort auf deinen Bildschirm angewendet. Gefällt es dir, speicherst du es; wenn nicht, kommst du mit einem Klick zu deinem zurück.
+Preset veröffentlichen
+Stimme zurückziehen
+Abstimmen
+offiziell
+Gamma
+Kontrast
+Helligkeit
+Schwarz
+Temp
+K
+Vibrance
+Belichtung
+Filter
+In meinen Presets speichern
+Zurück zu meinem
+Nochmal testen
+Teilen-Code kopieren
+Code kopiert
+Dein Preset löschen?
+Dieses Preset melden?
+Nein
+Ja
+Löschen
+Melden
+Abmelden
+Angemeldet
+Warte auf Discord…
+Mit Discord anmelden
+Meine aktuelle Einstellung
+Gib ihm einen Namen
+Veröffentlichen fehlgeschlagen:
+Veröffentlichen
+Abbrechen
+Welches Preset
+Name
+Z. B.: Gegner auf Dust sehen
+Spiel
+Spielprozess
+um es beim Start vorzuschlagen
+Z. B.: cs2 (die .exe ohne Endung)
+Aufnahme vorher / nachher
+optional
+Vorher
+Nachher
+Entfernen
+Wechsle ins Spiel… {s}
+Bildschirm aufnehmen
+Das Fenster verschwindet für ein paar Sekunden: Hol das Spiel nach vorne. Dein Hauptmonitor wird aufgenommen und wir berechnen, wie es mit dem Preset aussieht.
+Beschreibung
+Wofür es ist, auf welchem Monitor du es getestet hast…
+Veröffentlichen als
+Zum Veröffentlichen melde dich oben mit Discord an. So hat jedes Preset einen Autor und Spam wird gebremst.
+Mit Preset
+Original
+Sitzung konnte nicht erstellt werden
+Melde dich mit Discord an, um Aufnahmen hochzuladen
+Aufnahme konnte nicht hochgeladen werden:
+Du
+Anmeldung konnte nicht gestartet werden
+Fertig
+Du kannst jetzt zu OpenGamma zurückkehren.
+Anmeldung fehlgeschlagen
+Geh zurück zu OpenGamma und versuche es erneut.
+Melde dich mit Discord an, um in der Cloud zu speichern
+Melde dich mit Discord an
+Aktives Profil: {game} → {preset}
+Preset:
+OpenGamma öffnen
+♥ Spenden
+Normal
+Im Dunkeln sehen
+Kompetitiv
+Hoher Kontrast
+Warm
+Kalt
+Nachtlesen
+Kontrast
+Farben zurückgesetzt
+Blaulichtfilter an
+Blaulichtfilter aus
+Blaulichtfilter an (Zeitplan)
+Blaulichtfilter aus (Zeitplan)
+Normale Farben wiederhergestellt
+Keiner
+Schwarzweiß: der ganze Bildschirm in Graustufen.
+Protan
+Für Menschen, die Rot verwechseln (Protanopie): trennt Rot von Grün.
+Deutan
+Für Menschen, die Grün verwechseln (Deuteranopie, die häufigste): trennt Grün von Rot.
+Tritan
+Für Menschen, die Blau und Gelb verwechseln (Tritanopie).
+Kurve
+Vergleichen
+Leertaste
+Eingang
+Ausgang
+Originalfarben werden angezeigt
+Gerade Kurve
+Alle gerade
+Klick: Punkt hinzufügen · Ziehen: verschieben · Doppelklick: löschen
+Ausgang
+Windows hat so extreme Werte nicht akzeptiert.
+Windows blockiert so starke Werte.
+HDR ist aktiv.
+Mit HDR ignoriert Windows das Gamma: Belichtung, Helligkeit, Kontrast, Farbe, Sättigung und Filter werden angewendet. Gamma, Schatten, Lichter und Kurven nicht.
+Zurücksetzen
+Licht
+Belichtung
+ EV
+Gamma
+Helligkeit
+Schatten
+Lichter
+Schwarzwert anheben
+Temperatur
+Tönung
+Rot
+Grün
+Blau
+Jede Grafikkarte
+Sättigung
+Vibrance
+Filter
+Stärke
+Doppelklick auf einen Regler setzt ihn auf den Normalwert zurück.
+Preset
+.cube-LUT
+Ähnlichkeit mit der Original-LUT: {p} %
+Code kopiert: Füg ihn auf Discord, Reddit oder sonst wo ein
+Preset-Code
+OG1-…-Code einfügen
+Code einfügen
+LUT aus DaVinci Resolve, Adobe usw. importieren
+.cube importieren
+Für den LUT-Filter in OBS: Der Stream sieht aus wie dein Bildschirm
+.cube exportieren
+Presets
+OG1-…
+Testen
+Du siehst es schon auf deinem Bildschirm
+Verwerfen
+Speichern
+Aktuelles speichern
+„{name}“ nutzt jetzt die aktuellen Werte
+Mit aktuellen Werten überschreiben
+.cube exportieren (OBS)
+Blaulicht
+Warmer Filter zur Schonung der Augen
+Bildschirm
+Abdunkeln
+Automatischer Blaulichtfilter
+Manuell
+Sonnenuntergang
+Zeitplan
+Heute an um
+und aus um
+An deinem Standort gibt es heute keinen Sonnenuntergang.
+Standort ändern
+Breitengrad
+Längengrad
+Von
+Bis
+Gib den Namen des Spiels ein oder wähle seine .exe
+Wähle die .exe des Spiels
+Programme
+Wenn das Spiel in den Vordergrund kommt, wird sein Preset angewendet. Beim Verlassen oder mit Alt+Tab kommt das Übliche zurück.
+Automatischer Wechsel
+Erkennt das geöffnete Spiel
+Name der .exe, z. B.: cs2
+.exe suchen
+Hinzufügen
+Du hast noch keine Spiele hinzugefügt.
+.exe
+im Spiel
+Drücke Tasten oder eine Maustaste…
+Hier klicken und Tasten drücken
+Blaulicht umschalten
+Ein Kürzel wird schon von einem anderen Programm verwendet
+Tastenkürzel
+Funktionieren überall, auch im Spiel.
+Du hast noch keine Tastenkürzel.
+Ein anderes Programm nutzt diese Kombination schon
+belegt
+Fertig. Starte den PC neu, damit es wirkt
+Die Administratorberechtigung wurde abgebrochen
+Freischalten
+Monitorhelligkeit
+Monitorkontrast
+Schärfe
+Der Monitor hat die Änderung nicht akzeptiert
+Monitor (echte Geräteeinstellungen)
+Frage deine Monitore ab…
+Deine Monitore antworten nicht über DDC/CI. Bei manchen ist es im Menü ausgeschaltet (such in den Monitoreinstellungen nach „DDC/CI“).
+Cloud
+Speichere deine Presets, Spielprofile und Tastenkürzel in deinem Konto (
+) und hol sie dir auf einem anderen PC zurück.
+Zuletzt gespeichert:
+Melde dich mit Discord an, um deine Presets, Profile und Tastenkürzel in der Cloud zu speichern.
+In der Cloud gespeichert
+Du hast noch nichts in der Cloud gespeichert
+Aus der Cloud geholt (gespeichert am {date})
+Holen
+Sprache
+Automatisch nutzt die Sprache von Windows.
+Automatisch
+Ändern fehlgeschlagen:
+Mit Windows starten
+Startet versteckt im Infobereich und wendet deine Farben an
+Windows begrenzt, wie weit sich das Gamma verstellen lässt. Das hebt die Grenze auf. Fragt nach Administratorrechten und einem Neustart.
+Aktiv
+Stream Deck
+Installiere das OpenGamma-Plugin (Ordner
+streamdeck
+), um Presets und den Nachtmodus zu wechseln und Gamma, Helligkeit oder Vibrance mit Tasten und Drehreglern zu ändern.
+OpenGamma 2.0
+Kostenlos, nichts gesperrt und keine Injektion in Spiele. Nutzt die Gamma-Rampe von Windows und läuft daher mit jeder Grafikkarte.
+Der Code muss mit OG1- beginnen
+Der Code ist unvollständig oder falsch kopiert
+Geteiltes Preset
+Auf Normalwert zurücksetzen
+Auswählen
+Kräftigere Farben, ohne die Helligkeit zu ändern.
+Ein gelblicheres Weiß, angenehm für lange Sessions.
+Ein bläulicheres, klareres Weiß.
+Warm und etwas dunkler zum Lesen in der Nacht.
+Hebt die Schatten an, damit du Gegner in dunklen Bereichen siehst, ohne den Rest auszuwaschen.
+Mehr Gamma und Kontrast mit einem etwas kühleren Weiß, damit alles besser lesbar ist.

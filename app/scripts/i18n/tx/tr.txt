@@ -1,0 +1,273 @@
+Tekerlek
+Fare geri
+Fare ileri
+Renkleri sıfırla
+Gece modu
+Renk
+Topluluk
+Oyunlar
+{game} için 1 topluluk preseti
+{game} için {n} topluluk preseti
+Gör
+{text}. Denemek için OpenGamma → Topluluk'u aç.
+Yeni bir sürüm var: {v}
+Güncelle
+Güncelleme indiriliyor…
+Ayarlar
+OpenGamma ücretsiz. İşine yarıyorsa destek olabilirsin.
+Bağış yap
+Küçült
+Büyüt
+Sistem tepsisine kapat
+Sistem tepsisinde çalışmaya devam ediyor
+Monitörün
+Özel
+Mavi ışık %{p}
+Tam aralık
+Windows aralığı
+Popüler
+Yeni
+En çok kullanılan
+"{name}" artık presetlerinde
+Oy verilemedi:
+Oyun, ad veya yazara göre ara
+Tümü
+Topluluk yüklenemedi
+Tekrar dene
+Bu aramayla sonuç yok
+Burada henüz preset yok
+İlk paylaşan sen olabilirsin.
+ekranında
+Genel
+"{name}" yayınlandı
+Preset silindi
+Teşekkürler, inceleyeceğiz
+Kaydetmeden önce dene
+Herhangi bir presete dokun, anında ekranına uygulanır. Beğenirsen kaydet; beğenmezsen tek tıkla kendine dön.
+Preset yayınla
+Oyu geri al
+Oy ver
+resmî
+gama
+kontrast
+parlaklık
+siyahlar
+sıcaklık
+K
+vibrance
+pozlama
+filtre
+Presetlerime kaydet
+Benimkine dön
+Tekrar dene
+Paylaşım kodunu kopyala
+Kod kopyalandı
+Presetin silinsin mi?
+Bu preset bildirilsin mi?
+Hayır
+Evet
+Sil
+Bildir
+Çıkış yap
+Giriş yapıldı
+Discord bekleniyor…
+Discord ile giriş yap
+Şu an kullandığım
+Bir ad ver
+Yayınlanamadı:
+Yayınla
+İptal
+Hangi preset
+Ad
+Örn.: Dust'ta düşmanları gör
+Oyun
+Oyun işlemi
+oyun açıldığında önermek için
+Örn.: cs2 (.exe adı, uzantısız)
+Önce / sonra görüntüsü
+isteğe bağlı
+Önce
+Sonra
+Kaldır
+Oyuna geç… {s}
+Ekranı yakala
+Pencere birkaç saniye gizlenir: oyunu öne getir. Ana monitörün yakalanır ve presetle nasıl görüneceği hesaplanır.
+Açıklama
+Ne işe yarar, hangi monitörde denedin…
+Şu adla yayınla
+Yayınlamak için yukarıdan Discord ile giriş yap. Böylece her presetin bir yazarı olur ve spam azalır.
+Presetle
+Orijinal
+Oturum oluşturulamadı
+Görüntü yüklemek için Discord ile giriş yap
+Görüntü yüklenemedi:
+Sen
+Giriş başlatılamadı
+Tamam
+Artık OpenGamma'ya dönebilirsin.
+Giriş yapılamadı
+OpenGamma'ya dön ve tekrar dene.
+Buluta kaydetmek için Discord ile giriş yap
+Discord ile giriş yap
+Aktif profil: {game} → {preset}
+Preset:
+OpenGamma'yı aç
+♥ Bağış yap
+Normal
+Karanlıkta gör
+Rekabetçi
+Yüksek kontrast
+Sıcak
+Soğuk
+Gece okuma
+Kontrast
+Renkler sıfırlandı
+Mavi ışık açık
+Mavi ışık kapalı
+Mavi ışık açık (zamanlama)
+Mavi ışık kapalı (zamanlama)
+Normal renkler geri geldi
+Yok
+Siyah beyaz: tüm ekran gri tonlarında.
+Protan
+Kırmızıyı karıştıranlar için (protanopi): kırmızıları yeşillerden ayırır.
+Deutan
+Yeşili karıştıranlar için (döteranopi, en yaygını): yeşilleri kırmızılardan ayırır.
+Tritan
+Mavi ve sarıyı karıştıranlar için (tritanopi).
+Eğri
+Karşılaştır
+Boşluk
+giriş
+çıkış
+Orijinal renkler gösteriliyor
+Düz eğri
+Hepsi düz
+Tık: nokta ekle · sürükle: taşı · çift tık: sil
+Çıkış
+Windows bu kadar uç değerleri kabul etmedi.
+Windows bu kadar güçlü değerleri engelliyor.
+HDR açık.
+HDR açıkken Windows gamayı yok sayar: pozlama, parlaklık, kontrast, renk, doygunluk ve filtreler uygulanır. Gama, gölgeler, parlak alanlar ve eğriler uygulanmaz.
+Sıfırla
+Işık
+Pozlama
+ EV
+Gama
+Parlaklık
+Gölgeler
+Parlak alanlar
+Siyahları kaldır
+Sıcaklık
+Ton
+Kırmızı
+Yeşil
+Mavi
+Her ekran kartı
+Doygunluk
+Vibrance
+Filtreler
+Yoğunluk
+Bir ayara çift tıklamak onu normal değerine döndürür.
+Preset
+.cube LUT
+Orijinal LUT'a benzerlik: %{p}
+Kod kopyalandı: Discord'a, Reddit'e ya da istediğin yere yapıştır
+Preset kodu
+Bir OG1-… kodu yapıştır
+Kod yapıştır
+DaVinci Resolve, Adobe vb. bir LUT içe aktar
+.cube içe aktar
+OBS'nin LUT filtresi için: yayın ekranın gibi görünür
+.cube dışa aktar
+Presetler
+OG1-…
+Dene
+Zaten ekranında görüyorsun
+Vazgeç
+Kaydet
+Şu ankini kaydet
+"{name}" artık mevcut değerleri kullanıyor
+Mevcut değerlerle güncelle
+.cube dışa aktar (OBS)
+Mavi ışık
+Gözlerini dinlendiren sıcak filtre
+Ekran
+Karart
+Otomatik mavi ışık
+Elle
+Gün batımı
+Zamanlama
+Bugün açılma saati
+kapanma saati
+Bugün bulunduğun yerde gün batımı yok.
+Konumu değiştir
+Enlem
+Boylam
+Başlangıç
+Bitiş
+Oyunun adını yaz ya da .exe dosyasını seç
+Oyunun .exe dosyasını seç
+Çalıştırılabilir dosyalar
+Oyun öne geçtiğinde preseti uygulanır. Çıkınca ya da Alt+Tab ile her zamanki ayarın geri gelir.
+Otomatik geçiş
+Açık olan oyunu algılar
+.exe adı, örn.: cs2
+.exe dosyasını bul
+Ekle
+Henüz hiç oyun eklemedin.
+.exe
+oyunda
+Tuşlara ya da bir fare düğmesine bas…
+Buraya tıkla ve tuşlara bas
+Mavi ışığı aç/kapat
+Bir kısayolu başka bir program kullanıyor
+Kısayollar
+Her yerde çalışır, oyunun içinde de.
+Henüz kısayolun yok.
+Bu kombinasyonu başka bir program kullanıyor
+kullanımda
+Tamam. Etkili olması için bilgisayarı yeniden başlat
+Yönetici izni iptal edildi
+Kilidi aç
+Monitör parlaklığı
+Monitör kontrastı
+Keskinlik
+Monitör değişikliği kabul etmedi
+Monitör (cihazın gerçek ayarları)
+Monitörlerine soruluyor…
+Monitörlerin DDC/CI ile yanıt vermiyor. Bazılarında bu özellik menüden kapalıdır (monitör ayarlarında "DDC/CI" ara).
+Bulut
+Presetlerini, oyun profillerini ve kısayollarını hesabına kaydet (
+) ve başka bir bilgisayarda geri al.
+Son kayıt:
+Presetlerini, profillerini ve kısayollarını buluta kaydetmek için Discord ile giriş yap.
+Buluta kaydedildi
+Henüz buluta hiçbir şey kaydetmedin
+Buluttan getirildi ({date} tarihinde kaydedilmiş)
+Getir
+Dil
+Otomatik, Windows dilini kullanır.
+Otomatik
+Değiştirilemedi:
+Windows ile başlat
+Sistem tepsisinde gizli açılır ve renklerini uygular
+Windows gamanın ne kadar değişebileceğini sınırlar. Bu, sınırı kaldırır. Yönetici izni ve bir kez yeniden başlatma ister.
+Açık
+Stream Deck
+OpenGamma eklentisini kur (klasör
+streamdeck
+) ve tuşlar ile düğmelerle preset ve gece modunu değiştir, gama, parlaklık ya da vibrance ayarla.
+OpenGamma 2.0
+Ücretsiz, kilitli özellik yok ve oyunlara enjekte olmaz. Windows gama rampasını kullanır, yani her ekran kartıyla çalışır.
+Kod OG1- ile başlamalı
+Kod eksik ya da yanlış kopyalanmış
+Paylaşılan preset
+Normal değere dön
+Seç
+Parlaklığa dokunmadan daha belirgin renkler.
+Daha sarı bir beyaz, uzun oturumlar için rahat.
+Daha mavimsi ve net bir beyaz.
+Gece okumak için sıcak ve biraz daha koyu.
+Gölgeleri kaldırır, karanlık bölgelerde düşmanları görürsün ama geri kalanı soluklaşmaz.
+Daha fazla gama ve kontrast, her şey daha iyi okunsun diye biraz daha soğuk bir beyazla.

@@ -1,0 +1,273 @@
+Scrollwiel
+Muis terug
+Muis vooruit
+Kleuren herstellen
+Nachtmodus
+Kleur
+Community
+Games
+1 communitypreset voor {game}
+{n} communitypresets voor {game}
+Bekijken
+{text}. Open OpenGamma → Community om ze te proberen.
+Er is een nieuwe versie: {v}
+Bijwerken
+Update downloaden…
+Instellingen
+OpenGamma is gratis. Heb je er iets aan, dan kun je het steunen.
+Doneren
+Minimaliseren
+Maximaliseren
+Sluiten naar systeemvak
+Blijft actief in het systeemvak
+Je monitor
+Aangepast
+Blauw licht {p}%
+Volledig bereik
+Windows-bereik
+Populair
+Nieuw
+Meest gebruikt
+"{name}" staat nu bij je presets
+Stemmen mislukt:
+Zoek op game, naam of maker
+Alle
+Kon de community niet laden
+Opnieuw proberen
+Niets gevonden
+Nog geen presets hier
+Jij kunt de eerste zijn die er een publiceert.
+op je scherm
+Algemeen
+"{name}" gepubliceerd
+Preset verwijderd
+Bedankt, we bekijken het
+Probeer voordat je opslaat
+Tik op een preset en hij wordt meteen op je scherm toegepast. Bevalt hij, sla hem op; zo niet, dan ga je met één klik terug naar de jouwe.
+Een preset publiceren
+Stem intrekken
+Stemmen
+officieel
+gamma
+contrast
+helderheid
+zwart
+temp
+K
+vibrance
+belichting
+filter
+Opslaan bij mijn presets
+Terug naar de mijne
+Opnieuw proberen
+Deelcode kopiëren
+Code gekopieerd
+Je preset verwijderen?
+Deze preset melden?
+Nee
+Ja
+Verwijderen
+Melden
+Uitloggen
+Ingelogd
+Wachten op Discord…
+Inloggen met Discord
+Wat ik nu heb
+Geef het een naam
+Publiceren mislukt:
+Publiceren
+Annuleren
+Welke preset
+Naam
+Bijv.: Vijanden zien op Dust
+Game
+Gameproces
+om hem voor te stellen als ze de game openen
+Bijv.: cs2 (de .exe, zonder extensie)
+Opname voor / na
+optioneel
+Voor
+Na
+Verwijderen
+Ga naar de game… {s}
+Scherm vastleggen
+Het venster verdwijnt een paar seconden: zet de game op de voorgrond. Je hoofdmonitor wordt vastgelegd en we berekenen hoe het eruitziet met de preset.
+Beschrijving
+Waar hij voor is, op welke monitor je hem testte…
+Publiceren als
+Log hierboven in met Discord om te publiceren. Zo heeft elke preset een maker en wordt spam afgeremd.
+Met de preset
+Origineel
+Kon de sessie niet maken
+Log in met Discord om opnames te uploaden
+Kon de opname niet uploaden:
+Jij
+Kon het inloggen niet starten
+Klaar
+Je kunt terug naar OpenGamma.
+Inloggen mislukt
+Ga terug naar OpenGamma en probeer het opnieuw.
+Log in met Discord om in de cloud op te slaan
+Log in met Discord
+Actief profiel: {game} → {preset}
+Preset:
+OpenGamma openen
+♥ Doneren
+Normaal
+Zien in het donker
+Competitief
+Hoog contrast
+Warm
+Koel
+Nachtlezen
+Contrast
+Kleuren hersteld
+Blauw licht aan
+Blauw licht uit
+Blauw licht aan (schema)
+Blauw licht uit (schema)
+Normale kleuren hersteld
+Geen
+Zwart-wit: het hele scherm in grijstinten.
+Protan
+Voor wie rood verwart (protanopie): scheidt rood van groen.
+Deutan
+Voor wie groen verwart (deuteranopie, de meest voorkomende): scheidt groen van rood.
+Tritan
+Voor wie blauw en geel verwart (tritanopie).
+Curve
+Vergelijken
+Spatie
+invoer
+uitvoer
+Je ziet de originele kleuren
+Rechte curve
+Alles recht
+Klik: punt toevoegen · slepen: verplaatsen · dubbelklik: verwijderen
+Uitvoer
+Windows accepteerde zulke extreme waarden niet.
+Windows blokkeert zulke sterke waarden.
+HDR staat aan.
+Met HDR negeert Windows de gamma: belichting, helderheid, contrast, kleur, verzadiging en filters werken wel. Gamma, schaduwen, hooglichten en curves niet.
+Herstellen
+Licht
+Belichting
+ EV
+Gamma
+Helderheid
+Schaduwen
+Hooglichten
+Zwart optillen
+Temperatuur
+Tint
+Rood
+Groen
+Blauw
+Elke videokaart
+Verzadiging
+Vibrance
+Filters
+Intensiteit
+Dubbelklik op een regelaar om hem terug te zetten naar de normale waarde.
+Preset
+.cube-LUT
+Gelijkenis met de originele LUT: {p}%
+Code gekopieerd: plak hem op Discord, Reddit of waar je maar wilt
+Presetcode
+Plak een OG1-…-code
+Code plakken
+Importeer een LUT uit DaVinci Resolve, Adobe, enz.
+.cube importeren
+Voor het LUT-filter van OBS: de stream ziet eruit als je scherm
+.cube exporteren
+Presets
+OG1-…
+Proberen
+Je ziet het al op je scherm
+Weggooien
+Opslaan
+Huidige opslaan
+"{name}" gebruikt nu de huidige waarden
+Bijwerken met huidige
+.cube exporteren (OBS)
+Blauw licht
+Warm filter om je ogen te sparen
+Scherm
+Dimmen
+Automatisch blauw licht
+Handmatig
+Zonsondergang
+Schema
+Vandaag gaat het aan om
+en uit om
+Er is vandaag geen zonsondergang op je locatie.
+Locatie wijzigen
+Breedtegraad
+Lengtegraad
+Van
+Tot
+Typ de naam van de game of kies de .exe
+Kies de .exe van de game
+Programma's
+Komt de game op de voorgrond, dan wordt zijn preset toegepast. Bij afsluiten of Alt+Tab komt je gewone instelling terug.
+Automatisch wisselen
+Herkent de game die je open hebt
+Naam van de .exe, bijv.: cs2
+.exe zoeken
+Toevoegen
+Je hebt nog geen games toegevoegd.
+.exe
+in game
+Druk op toetsen of een muisknop…
+Klik hier en druk op de toetsen
+Blauw licht aan/uit
+Een sneltoets wordt al door een ander programma gebruikt
+Sneltoetsen
+Werken overal, ook in de game.
+Je hebt nog geen sneltoetsen.
+Een ander programma gebruikt deze combinatie al
+in gebruik
+Klaar. Start de pc opnieuw op om het te activeren
+Beheerdersrechten geannuleerd
+Ontgrendelen
+Helderheid monitor
+Contrast monitor
+Scherpte
+De monitor accepteerde de wijziging niet
+Monitor (echte instellingen van het scherm)
+Je monitors worden bevraagd…
+Je monitors reageren niet via DDC/CI. Bij sommige staat het uit in het menu (zoek naar "DDC/CI" in de monitorinstellingen).
+Cloud
+Bewaar je presets, gameprofielen en sneltoetsen in je account (
+) en haal ze terug op een andere pc.
+Laatst opgeslagen:
+Log in met Discord om je presets, profielen en sneltoetsen in de cloud op te slaan.
+Opgeslagen in de cloud
+Je hebt nog niets in de cloud opgeslagen
+Uit de cloud gehaald (opgeslagen op {date})
+Ophalen
+Taal
+Automatisch gebruikt de taal van Windows.
+Automatisch
+Wijzigen mislukt:
+Starten met Windows
+Start verborgen in het systeemvak en past je kleuren toe
+Windows beperkt hoe ver de gamma kan gaan. Dit haalt die grens weg. Vraagt om beheerdersrechten en één herstart.
+Aan
+Stream Deck
+Installeer de OpenGamma-plug-in (map
+streamdeck
+) om presets en de nachtmodus te wisselen en gamma, helderheid of vibrance met toetsen en draaiknoppen te regelen.
+OpenGamma 2.0
+Gratis, niets afgesloten en geen injectie in games. Gebruikt de gammaramp van Windows, dus werkt met elke videokaart.
+De code moet beginnen met OG1-
+De code is onvolledig of verkeerd gekopieerd
+Gedeelde preset
+Terug naar normale waarde
+Kiezen
+Sterkere kleuren zonder de helderheid aan te raken.
+Een geler wit, prettig voor lange sessies.
+Een blauwer, scherper wit.
+Warm en iets donkerder om 's nachts te lezen.
+Tilt de schaduwen op zodat je vijanden in donkere hoeken ziet zonder de rest te vervagen.
+Meer gamma en contrast, met een iets koeler wit zodat alles beter leesbaar is.

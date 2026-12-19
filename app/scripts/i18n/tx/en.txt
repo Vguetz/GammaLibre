@@ -1,0 +1,273 @@
+Wheel
+Mouse back
+Mouse forward
+Reset colors
+Night mode
+Color
+Community
+Games
+1 community preset for {game}
+{n} community presets for {game}
+View
+{text}. Open OpenGamma → Community to try them.
+A new version is available: {v}
+Update
+Downloading the update…
+Settings
+OpenGamma is free. If it helps you, you can support it.
+Donate
+Minimize
+Maximize
+Close to tray
+Still running in the tray
+Your monitor
+Custom
+Blue light {p}%
+Full range
+Windows range
+Popular
+New
+Most used
+"{name}" is now in your presets
+Couldn't vote:
+Search by game, name or author
+All
+Couldn't load the community
+Retry
+Nothing matches that search
+No presets here yet
+You can be the first to publish one.
+on your screen
+General
+"{name}" published
+Preset deleted
+Thanks, we'll review it
+Try before you save
+Tap any preset and it's applied to your screen instantly. If you like it, save it; if not, go back to yours with one click.
+Publish a preset
+Remove vote
+Vote
+official
+gamma
+contrast
+brightness
+blacks
+temp
+K
+vibrance
+exposure
+filter
+Save to my presets
+Back to mine
+Try again
+Copy share code
+Code copied
+Delete your preset?
+Report this preset?
+No
+Yes
+Delete
+Report
+Sign out
+Signed in
+Waiting for Discord…
+Sign in with Discord
+What I have now
+Give it a name
+Couldn't publish:
+Publish
+Cancel
+Which preset
+Name
+E.g.: Spot enemies on Dust
+Game
+Game process
+to suggest it when they open it
+E.g.: cs2 (the .exe, without the extension)
+Before / after capture
+optional
+Before
+After
+Remove
+Switch to the game… {s}
+Capture screen
+The window hides for a few seconds: bring the game to the front. Your main monitor is captured and we work out how it looks with the preset.
+Description
+What it's for, which monitor you tested it on…
+Publish as
+To publish, sign in with Discord above. That way every preset has an author and spam is kept down.
+With the preset
+Original
+Couldn't create the session
+Sign in with Discord to upload captures
+Couldn't upload the capture:
+You
+Couldn't start the sign-in
+Done
+You can go back to OpenGamma now.
+Couldn't sign in
+Go back to OpenGamma and try again.
+Sign in with Discord to save to the cloud
+Sign in with Discord
+Active profile: {game} → {preset}
+Preset:
+Open OpenGamma
+♥ Donate
+Normal
+See in the dark
+Competitive
+High contrast
+Warm
+Cool
+Night reading
+Contrast
+Colors reset
+Blue light on
+Blue light off
+Blue light on (schedule)
+Blue light off (schedule)
+Normal colors restored
+None
+Black and white: the whole screen in grayscale.
+Protan
+For people who confuse red (protanopia): separates reds from greens.
+Deutan
+For people who confuse green (deuteranopia, the most common): separates greens from reds.
+Tritan
+For people who confuse blue and yellow (tritanopia).
+Curve
+Compare
+Space
+input
+output
+Viewing the original colors
+Straight curve
+All straight
+Click: add point · drag: move · double-click: delete
+Output
+Windows didn't accept such extreme values.
+Windows blocks values this strong.
+HDR is on.
+With HDR, Windows ignores gamma: exposure, brightness, contrast, color, saturation and filters apply. Gamma, shadows, highlights and curves don't.
+Reset
+Light
+Exposure
+ EV
+Gamma
+Brightness
+Shadows
+Highlights
+Lift blacks
+Temperature
+Tint
+Red
+Green
+Blue
+Any GPU
+Saturation
+Vibrance
+Filters
+Intensity
+Double-click a control to return it to its normal value.
+Preset
+.cube LUT
+Similarity to the original LUT: {p}%
+Code copied: paste it on Discord, Reddit or anywhere you like
+Preset code
+Paste an OG1-… code
+Paste code
+Import a LUT from DaVinci Resolve, Adobe, etc.
+Import .cube
+For OBS's LUT filter: the stream looks like your screen
+Export .cube
+Presets
+OG1-…
+Try
+You're already seeing it on your screen
+Discard
+Save
+Save current
+"{name}" now uses the current values
+Update with current
+Export .cube (OBS)
+Blue light
+Warm filter to rest your eyes
+Screen
+Dim
+Automatic blue light
+Manual
+Sunset
+Schedule
+Today it turns on at
+and off at
+There's no sunset at your location today.
+Change location
+Latitude
+Longitude
+From
+To
+Type the game's name or pick its .exe
+Pick the game's .exe
+Executables
+When the game comes to the foreground its preset is applied. When you leave or Alt+Tab, your usual settings come back.
+Automatic switching
+Detects the game you have open
+.exe name, e.g.: cs2
+Browse for the .exe
+Add
+You haven't added any games yet.
+.exe
+in game
+Press keys or a mouse button…
+Click here and press the keys
+Toggle blue light
+Another program already uses one of the hotkeys
+Hotkeys
+They work anywhere, in-game too.
+You don't have any hotkeys yet.
+Another program already uses this combination
+in use
+Done. Restart your PC for it to take effect
+Administrator permission was cancelled
+Unlock
+Monitor brightness
+Monitor contrast
+Sharpness
+The monitor didn't accept the change
+Monitor (the display's real settings)
+Asking your monitors…
+Your monitors don't respond over DDC/CI. Some have it turned off in their menu (look for "DDC/CI" in the monitor's settings).
+Cloud
+Save your presets, game profiles and hotkeys to your account (
+) and get them back on another PC.
+Last saved:
+Sign in with Discord to save your presets, profiles and hotkeys to the cloud.
+Saved to the cloud
+You haven't saved anything to the cloud yet
+Restored from the cloud (saved on {date})
+Restore
+Language
+Automatic uses your Windows language.
+Automatic
+Couldn't change it:
+Start with Windows
+Starts hidden in the tray and applies your colors
+Windows limits how far gamma can move. This removes the limit. Asks for administrator permission and one restart.
+On
+Stream Deck
+Install the OpenGamma plugin (folder
+streamdeck
+) to switch presets, toggle night mode and move gamma, brightness or vibrance with keys and dials.
+OpenGamma 2.0
+Free, nothing locked and no injecting into games. It uses the Windows gamma ramp, so it works with any graphics card.
+The code has to start with OG1-
+The code is incomplete or was copied wrong
+Shared preset
+Back to normal value
+Choose
+Punchier colors without touching brightness.
+A yellower white, comfortable for long sessions.
+A bluer, crisper white.
+Warm and a little darker for reading at night.
+Lifts the shadows so you can spot enemies in dark areas without washing out the rest.
+More gamma and contrast, with a slightly cooler white so everything reads better.

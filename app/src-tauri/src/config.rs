@@ -77,6 +77,8 @@ pub struct AppConfig {
     pub night_to: f64,
     pub lat: Option<f64>,
     pub lon: Option<f64>,
+    /// Textos de la bandeja ya traducidos (los manda la interfaz). Clave: el texto en español.
+    pub labels: std::collections::HashMap<String, String>,
 }
 
 fn preset(name: &str, f: impl FnOnce(&mut ColorSettings)) -> Preset {
@@ -119,6 +121,7 @@ impl Default for AppConfig {
             night_to: 7.0 * 60.0,
             lat: None,
             lon: None,
+            labels: Default::default(),
         }
     }
 }

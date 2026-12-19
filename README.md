@@ -56,3 +56,10 @@ Las apps instaladas la detectan solas.
 ## Licencia
 
 [MIT](LICENSE). No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.
+
+## Traducciones
+
+La app está en 17 idiomas. El texto en español es la clave (`t("...")` en el código) y cada idioma vive en `app/src/locales/<idioma>.json`.
+
+- Para corregir una traducción, editá `app/scripts/i18n/tx/<idioma>.txt` (una línea por texto, en el mismo orden que `keys.json`) y corré `python app/scripts/i18n/build.py`.
+- Si agregás textos nuevos a la interfaz, envolvelos con `t("...")`, sumalos al final de `keys.json` y agregá la línea en cada `tx/*.txt`.

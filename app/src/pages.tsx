@@ -1,3 +1,4 @@
+import { LANGS, langSetting, setLang, t, type Lang } from "./i18n";
 import { open, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -18,11 +19,11 @@ const WARM_TRACK = "linear-gradient(90deg, #f4f1ec, #ffd9a8 45%, #ffad5c 75%, #f
 const VIB_TRACK = "linear-gradient(90deg, #8a8a8a, #b9a6a0 50%, #ff4d6d 70%, #ffb020 85%, #2fe07a)";
 const TINT_TRACK = "linear-gradient(90deg, #4fd27a, #cfe9d6 40%, #f1eef0 50%, #ecc9ea 60%, #e05ad6)";
 const FILTERS: { value: Filter; label: string; help: string }[] = [
-  { value: "none", label: "Ninguno", help: "" },
-  { value: "gray", label: "B y N", help: "Blanco y negro: toda la pantalla en grises." },
-  { value: "protan", label: "Protan", help: "Para quien confunde el rojo (protanopía): separa rojos de verdes." },
-  { value: "deutan", label: "Deutan", help: "Para quien confunde el verde (deuteranopía, la más común): separa verdes de rojos." },
-  { value: "tritan", label: "Tritan", help: "Para quien confunde azul y amarillo (tritanopía)." },
+  { value: "none", label: t("Ninguno"), help: "" },
+  { value: "gray", label: "B y N", help: t("Blanco y negro: toda la pantalla en grises.") },
+  { value: "protan", label: t("Protan"), help: t("Para quien confunde el rojo (protanopía): separa rojos de verdes.") },
+  { value: "deutan", label: t("Deutan"), help: t("Para quien confunde el verde (deuteranopía, la más común): separa verdes de rojos.") },
+  { value: "tritan", label: t("Tritan"), help: t("Para quien confunde azul y amarillo (tritanopía).") },
 ];
 const TEMP_TRACK = "linear-gradient(90deg, #ff9a4a, #ffd2a1 35%, #f6f3ee 50%, #cfe0ff 70%, #9cc2ff)";
 
@@ -85,7 +86,7 @@ export function ColorPage() {
   }, []);
 
   const monitorOptions = [
-    { value: null as string | null, label: snap.monitors.length > 1 ? "Todos" : "Tu monitor" },
+    { value: null as string | null, label: snap.monitors.length > 1 ? t("Todos") : t("Tu monitor") },
     ...(snap.monitors.length > 1
       ? snap.monitors.map((m, i) => ({ value: m.device as string | null, label: `${i + 1}${m.primary ? " ★" : ""}` }))
       : []),
@@ -106,8 +107,8 @@ export function ColorPage() {
             small
             value={editing}
             options={[
-              { value: null as CurveKey | null, label: "Ver" },
-              { value: "curve" as CurveKey | null, label: "Curva" },
+              { value: null as CurveKey | null, label: t("Ver") },
+              { value: "curve" as CurveKey | null, label: t("Curva") },
               { value: "curveR" as CurveKey | null, label: "R" },
               { value: "curveG" as CurveKey | null, label: "G" },
               { value: "curveB" as CurveKey | null, label: "B" },
@@ -123,8 +124,8 @@ export function ColorPage() {
             onPointerLeave={() => hold(false)}
           >
             <Icon d={ICONS.eye} size={14} />
-            <span>{holding ? "Original" : "Comparar"}</span>
-            <kbd>Espacio</kbd>
+            <span>{holding ? t("Original") : t("Comparar")}</span>
+            <kbd>{t("Espacio")}</kbd>
           </motion.button>
         </motion.div>
 
@@ -133,13 +134,12 @@ export function ColorPage() {
           {editing && !holding && (
             <CurveEditor which={editing} points={eff[editing] as Pt[]} onChange={(p) => setEff({ ...eff, [editing]: p })} />
           )}
-          <div className="axis axis-x"><span>0</span><span>entrada</span><span>255</span></div>
-          <div className="axis axis-y"><span>salida</span></div>
+          <div className="axis axis-x"><span>0</span><span>{t("entrada")}</span><span>255</span></div>
+          <div className="axis axis-y"><span>{t("salida")}</span></div>
           <AnimatePresence>
             {holding && (
               <motion.div className="curve-flag" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={spring}>
-                Viendo los colores originales
-              </motion.div>
+                {t("Viendo los colores originales")}</motion.div>
             )}
           </AnimatePresence>
         </motion.div>
@@ -149,25 +149,23 @@ export function ColorPage() {
             <motion.div className="curve-tools" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring}>
               <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => setEff({ ...eff, [editing]: [] })}>
                 <Icon d={ICONS.reset} size={12} />
-                Curva recta
-              </motion.button>
+                {t("Curva recta")}</motion.button>
               {(["curve", "curveR", "curveG", "curveB"] as CurveKey[]).some((k) => eff[k]?.length) && (
                 <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => setEff({ ...eff, curve: [], curveR: [], curveG: [], curveB: [] })}>
-                  Todas rectas
-                </motion.button>
+                  {t("Todas rectas")}</motion.button>
               )}
-              <span className="hint">Clic: agregar punto · arrastrar: mover · doble clic: borrar</span>
+              <span className="hint">{t("Clic: agregar punto · arrastrar: mover · doble clic: borrar")}</span>
             </motion.div>
           )}
         </AnimatePresence>
 
         <motion.div className="ramps" {...stagger(2)}>
           <div className="ramp-row">
-            <span>Original</span>
+            <span>{t("Original")}</span>
             <i style={{ background: rampGradient(DEFAULTS, null, 0, 16) }} />
           </div>
           <div className="ramp-row">
-            <span>Salida</span>
+            <span>{t("Salida")}</span>
             <i style={{ background: rampGradient(shown, holding ? null : nightK, holding ? 0 : snap.config.dim, 16) }} />
           </div>
         </motion.div>
@@ -183,7 +181,7 @@ export function ColorPage() {
             <motion.div className="banner" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
               <div className="banner-in">
                 <Icon d={ICONS.warn} size={15} />
-                <span>{snap.unlocked ? "Windows no aceptó valores tan extremos." : "Windows bloquea valores tan fuertes."}</span>
+                <span>{snap.unlocked ? t("Windows no aceptó valores tan extremos.") : t("Windows bloquea valores tan fuertes.")}</span>
                 {!snap.unlocked && <UnlockButton small />}
               </div>
             </motion.div>
@@ -194,7 +192,7 @@ export function ColorPage() {
           {hdrOn && (
             <motion.div className="banner" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring}>
               <div className="banner-in">
-                <span><b>HDR activado.</b> Con HDR, Windows ignora la gamma: se aplican exposición, brillo, contraste, color, saturación y filtros. Gamma, sombras, luces y curvas no.</span>
+                <span><b>{t("HDR activado.")}</b> {t("Con HDR, Windows ignora la gamma: se aplican exposición, brillo, contraste, color, saturación y filtros. Gamma, sombras, luces y curvas no.")}</span>
               </div>
             </motion.div>
           )}
@@ -207,37 +205,35 @@ export function ColorPage() {
             aside={
               <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void api.action("reset")}>
                 <Icon d={ICONS.reset} size={12} />
-                Restablecer
-              </motion.button>
+                {t("Restablecer")}</motion.button>
             }
           >
-            Luz
-          </Label>
-          <Slider label="Exposición" value={eff.exposure} min={-2} max={2} def={0} format={(v) => (v > 0.005 ? "+" : "") + v.toFixed(2) + " EV"} onChange={set("exposure")} bipolar />
-          <Slider label="Gamma" value={eff.gamma} min={0.3} max={3} def={1} format={(v) => v.toFixed(2)} onChange={set("gamma")} bipolar />
-          <Slider label="Brillo" value={eff.brightness} min={-50} max={50} def={0} format={signed} onChange={set("brightness")} bipolar />
-          <Slider label="Contraste" value={eff.contrast} min={-50} max={50} def={0} format={signed} onChange={set("contrast")} bipolar />
-          <Slider label="Sombras" value={eff.shadows} min={-100} max={100} def={0} format={signed} onChange={set("shadows")} bipolar />
-          <Slider label="Luces" value={eff.highlights} min={-100} max={100} def={0} format={signed} onChange={set("highlights")} bipolar />
-          <Slider label="Levantar negros" value={eff.blackLift} min={0} max={30} def={0} format={pct} onChange={set("blackLift")} />
+            {t("Luz")}</Label>
+          <Slider label={t("Exposición")} value={eff.exposure} min={-2} max={2} def={0} format={(v) => (v > 0.005 ? "+" : "") + v.toFixed(2) + t(" EV")} onChange={set("exposure")} bipolar />
+          <Slider label={t("Gamma")} value={eff.gamma} min={0.3} max={3} def={1} format={(v) => v.toFixed(2)} onChange={set("gamma")} bipolar />
+          <Slider label={t("Brillo")} value={eff.brightness} min={-50} max={50} def={0} format={signed} onChange={set("brightness")} bipolar />
+          <Slider label={t("Contraste")} value={eff.contrast} min={-50} max={50} def={0} format={signed} onChange={set("contrast")} bipolar />
+          <Slider label={t("Sombras")} value={eff.shadows} min={-100} max={100} def={0} format={signed} onChange={set("shadows")} bipolar />
+          <Slider label={t("Luces")} value={eff.highlights} min={-100} max={100} def={0} format={signed} onChange={set("highlights")} bipolar />
+          <Slider label={t("Levantar negros")} value={eff.blackLift} min={0} max={30} def={0} format={pct} onChange={set("blackLift")} />
         </motion.div>
 
         <motion.div className="group" {...stagger(2)}>
-          <Label>Color</Label>
-          <Slider label="Temperatura" value={eff.temperature} min={1000} max={10000} def={6500} format={(v) => `${Math.round(v / 50) * 50}K`} onChange={set("temperature")} track={TEMP_TRACK} />
-          <Slider label="Tinte" value={eff.tint} min={-50} max={50} def={0} format={(v) => (Math.round(v) === 0 ? "0" : Math.round(v) > 0 ? `+${Math.round(v)} magenta` : `${Math.round(v)} verde`)} onChange={set("tint")} track={TINT_TRACK} />
-          <Slider label="Rojo" value={eff.red} min={50} max={150} def={100} format={pct} onChange={set("red")} bipolar tint="#ff5c5c" />
-          <Slider label="Verde" value={eff.green} min={50} max={150} def={100} format={pct} onChange={set("green")} bipolar tint="#3fe08a" />
-          <Slider label="Azul" value={eff.blue} min={50} max={150} def={100} format={pct} onChange={set("blue")} bipolar tint="#4b95ff" />
+          <Label>{t("Color")}</Label>
+          <Slider label={t("Temperatura")} value={eff.temperature} min={1000} max={10000} def={6500} format={(v) => `${Math.round(v / 50) * 50}K`} onChange={set("temperature")} track={TEMP_TRACK} />
+          <Slider label={t("Tinte")} value={eff.tint} min={-50} max={50} def={0} format={(v) => (Math.round(v) === 0 ? "0" : Math.round(v) > 0 ? `+${Math.round(v)} magenta` : `${Math.round(v)} verde`)} onChange={set("tint")} track={TINT_TRACK} />
+          <Slider label={t("Rojo")} value={eff.red} min={50} max={150} def={100} format={pct} onChange={set("red")} bipolar tint="#ff5c5c" />
+          <Slider label={t("Verde")} value={eff.green} min={50} max={150} def={100} format={pct} onChange={set("green")} bipolar tint="#3fe08a" />
+          <Slider label={t("Azul")} value={eff.blue} min={50} max={150} def={100} format={pct} onChange={set("blue")} bipolar tint="#4b95ff" />
         </motion.div>
 
         <motion.div className="group" {...stagger(3)}>
-          <Label aside={<span className="vendor">{snap.vibranceSupported ? "NVIDIA" : "Cualquier placa"}</span>}>Saturación</Label>
-          <Slider label={snap.vibranceSupported ? "Vibrance" : "Saturación"} value={eff.vibrance ?? 50} min={0} max={100} def={50} format={(v) => `${Math.round(v)}%`} onChange={set("vibrance")} track={VIB_TRACK} />
+          <Label aside={<span className="vendor">{snap.vibranceSupported ? "NVIDIA" : t("Cualquier placa")}</span>}>{t("Saturación")}</Label>
+          <Slider label={snap.vibranceSupported ? t("Vibrance") : t("Saturación")} value={eff.vibrance ?? 50} min={0} max={100} def={50} format={(v) => `${Math.round(v)}%`} onChange={set("vibrance")} track={VIB_TRACK} />
         </motion.div>
 
         <motion.div className="group" {...stagger(4)}>
-          <Label>Filtros</Label>
+          <Label>{t("Filtros")}</Label>
           <Seg
             small
             value={eff.filter}
@@ -248,13 +244,13 @@ export function ColorPage() {
             {eff.filter !== "none" && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring}>
                 <p className="tip">{FILTERS.find((f) => f.value === eff.filter)?.help}</p>
-                <Slider label="Intensidad" value={eff.filterStrength} min={0} max={100} def={100} format={pct} onChange={set("filterStrength")} />
+                <Slider label={t("Intensidad")} value={eff.filterStrength} min={0} max={100} def={100} format={pct} onChange={set("filterStrength")} />
               </motion.div>
             )}
           </AnimatePresence>
         </motion.div>
 
-        <p className="tip">Doble clic en un control lo vuelve a su valor normal.</p>
+        <p className="tip">{t("Doble clic en un control lo vuelve a su valor normal.")}</p>
       </aside>
     </div>
   );
@@ -284,7 +280,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
   };
   const keepPreview = async () => {
     if (!incoming) return;
-    let n = incoming.name.trim() || "Preset";
+    let n = incoming.name.trim() || t("Preset");
     while (snap.config.presets.some((p) => p.name.toLowerCase() === n.toLowerCase())) n += " 2";
     setSnap(await api.savePreset(n));
     before.current = null;
@@ -293,18 +289,18 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
   };
 
   const importCube = async () => {
-    const path = await open({ multiple: false, filters: [{ name: "LUT .cube", extensions: ["cube"] }] });
+    const path = await open({ multiple: false, filters: [{ name: t("LUT .cube"), extensions: ["cube"] }] });
     if (typeof path !== "string") return;
     try {
       const r = await api.importCube(path);
       const file = path.split(/[\\/]/).pop()!.replace(/\.cube$/i, "");
-      preview(r.title || file, r.settings, `Parecido con la LUT original: ${r.score}%`);
+      preview(r.title || file, r.settings, t("Parecido con la LUT original: {p}%", { p: r.score }));
     } catch (e) {
       toast(String(e));
     }
   };
   const exportCube = async (name: string, settings: ColorSettings) => {
-    const path = await saveDialog({ defaultPath: `${name}.cube`, filters: [{ name: "LUT .cube", extensions: ["cube"] }] });
+    const path = await saveDialog({ defaultPath: `${name}.cube`, filters: [{ name: t("LUT .cube"), extensions: ["cube"] }] });
     if (!path) return;
     try {
       await api.exportCube(settings, name, path);
@@ -315,14 +311,14 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
   };
   const copyCode = async (name: string, settings: ColorSettings) => {
     await navigator.clipboard.writeText(await encodeShare(name, settings));
-    toast("Código copiado: pegalo en Discord, Reddit o donde quieras");
+    toast(t("Código copiado: pegalo en Discord, Reddit o donde quieras"));
   };
   const paste = async (text: string) => {
     try {
       const r = await decodeShare(text);
       setPasting(false);
       setCode("");
-      preview(r.name, r.settings, "Código de preset");
+      preview(r.name, r.settings, t("Código de preset"));
     } catch (e) {
       toast(e instanceof Error ? e.message : String(e));
     }
@@ -353,23 +349,19 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
       <Label
         aside={
           <div className="preset-tools">
-            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => setPasting((v) => !v)} title="Pegar un código OG1-…">
+            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => setPasting((v) => !v)} title={t("Pegar un código OG1-…")}>
               <Icon d={ICONS.paste} size={12} />
-              Pegar código
-            </motion.button>
-            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void importCube()} title="Importar una LUT de DaVinci Resolve, Adobe, etc.">
+              {t("Pegar código")}</motion.button>
+            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void importCube()} title={t("Importar una LUT de DaVinci Resolve, Adobe, etc.")}>
               <Icon d={ICONS.upload} size={12} />
-              Importar .cube
-            </motion.button>
-            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void exportCube(snap.selectedPreset ?? "OpenGamma", withDefaults(eff))} title="Para el filtro LUT de OBS: el stream se ve como tu pantalla">
+              {t("Importar .cube")}</motion.button>
+            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void exportCube(snap.selectedPreset ?? "OpenGamma", withDefaults(eff))} title={t("Para el filtro LUT de OBS: el stream se ve como tu pantalla")}>
               <Icon d={ICONS.download} size={12} />
-              Exportar .cube
-            </motion.button>
+              {t("Exportar .cube")}</motion.button>
           </div>
         }
       >
-        Presets
-      </Label>
+        {t("Presets")}</Label>
 
       <AnimatePresence initial={false}>
         {pasting && (
@@ -384,8 +376,8 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
               void paste(code);
             }}
           >
-            <input autoFocus className="field mono" placeholder="OG1-…" value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setPasting(false)} />
-            <motion.button type="submit" className="btn" whileTap={{ scale: 0.95 }} disabled={!code.trim()}>Probar</motion.button>
+            <input autoFocus className="field mono" placeholder={t("OG1-…")} value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setPasting(false)} />
+            <motion.button type="submit" className="btn" whileTap={{ scale: 0.95 }} disabled={!code.trim()}>{t("Probar")}</motion.button>
           </motion.form>
         )}
         {incoming && (
@@ -393,10 +385,10 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
             <span className="preset-swatch" style={{ background: rampGradient(incoming.settings, null, 0, 12) }} />
             <div className="incoming-text">
               <input className="incoming-name" value={incoming.name} onChange={(e) => setIncoming({ ...incoming, name: e.target.value })} />
-              <span>{incoming.note ? incoming.note + " · " : ""}Ya lo estás viendo en tu pantalla</span>
+              <span>{incoming.note ? incoming.note + " · " : ""}{t("Ya lo estás viendo en tu pantalla")}</span>
             </div>
-            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={cancelPreview}>Descartar</motion.button>
-            <motion.button className="btn btn-primary" whileTap={{ scale: 0.95 }} onClick={() => void keepPreview()}>Guardar</motion.button>
+            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={cancelPreview}>{t("Descartar")}</motion.button>
+            <motion.button className="btn btn-primary" whileTap={{ scale: 0.95 }} onClick={() => void keepPreview()}>{t("Guardar")}</motion.button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -421,7 +413,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
             >
               <span className="preset-swatch" style={{ background: rampGradient(p.settings, null, 0, 12) }} />
               <span className="preset-name">
-                {p.name}
+                {t(p.name)}
               </span>
               {on && <motion.i layoutId="preset-mark" className="preset-mark" transition={spring} />}
             </motion.button>
@@ -445,13 +437,13 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
               >
                 <input
                   autoFocus
-                  placeholder="Nombre"
+                  placeholder={t("Nombre")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   onKeyDown={(e) => e.key === "Escape" && setNaming(false)}
                   onBlur={() => !name.trim() && setNaming(false)}
                 />
-                <button type="submit" className="preset-ok" aria-label="Guardar">
+                <button type="submit" className="preset-ok" aria-label={t("Guardar")}>
                   <Icon d={ICONS.check} size={13} />
                 </button>
               </motion.form>
@@ -468,7 +460,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
                 <span className="preset-swatch preset-swatch-new">
                   <Icon d={ICONS.plus} size={14} />
                 </span>
-                <span className="preset-name">Guardar actual</span>
+                <span className="preset-name">{t("Guardar actual")}</span>
               </motion.button>
             )}
           </AnimatePresence>
@@ -490,11 +482,11 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
               className="menu-item"
               onClick={async () => {
                 setSnap(await api.savePreset(menu.name));
-                toast(`"${menu.name}" ahora usa los valores actuales`);
+                toast(t("\"{name}\" ahora usa los valores actuales", { name: menu.name }));
                 setMenu(null);
               }}
             >
-              <span>Actualizar con lo actual</span>
+              <span>{t("Actualizar con lo actual")}</span>
             </button>
             <button
               className="menu-item"
@@ -504,7 +496,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
                 setMenu(null);
               }}
             >
-              <span>Copiar código para compartir</span>
+              <span>{t("Copiar código para compartir")}</span>
             </button>
             <button
               className="menu-item"
@@ -514,7 +506,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
                 setMenu(null);
               }}
             >
-              <span>Exportar .cube (OBS)</span>
+              <span>{t("Exportar .cube (OBS)")}</span>
             </button>
             <button
               className="menu-item danger"
@@ -524,7 +516,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
                 setMenu(null);
               }}
             >
-              <span>Borrar</span>
+              <span>{t("Borrar")}</span>
             </button>
           </motion.div>
         )}
@@ -546,10 +538,10 @@ function BlueLight({ i }: { i: number }) {
   };
   return (
     <motion.div className="group" {...stagger(i)}>
-      <Toggle on={c.nightMode} onChange={(v) => send(v, c.nightTemperature)} title="Luz azul" desc="Filtro cálido para descansar la vista" />
+      <Toggle on={c.nightMode} onChange={(v) => send(v, c.nightTemperature)} title={t("Luz azul")} desc={t("Filtro cálido para descansar la vista")} />
       <motion.div animate={{ opacity: c.nightMode ? 1 : 0.35 }} transition={spring}>
         <Slider
-          label="Intensidad"
+          label={t("Intensidad")}
           value={bluePct(c.nightTemperature)}
           min={0}
           max={100}
@@ -569,9 +561,9 @@ function DimGroup({ i }: { i: number }) {
   const c = snap.config;
   return (
     <motion.div className="group" {...stagger(i)}>
-      <Label>Pantalla</Label>
+      <Label>{t("Pantalla")}</Label>
       <Slider
-        label="Atenuar"
+        label={t("Atenuar")}
         value={c.dim}
         min={0}
         max={80}
@@ -609,14 +601,14 @@ function Schedule() {
 
   return (
     <motion.div className="group" {...stagger(3)}>
-      <Label>Luz azul automática</Label>
+      <Label>{t("Luz azul automática")}</Label>
       <Seg
         small
         value={c.nightSchedule}
         options={[
-          { value: "off" as const, label: "Manual" },
-          { value: "sun" as const, label: "Atardecer" },
-          { value: "custom" as const, label: "Horario" },
+          { value: "off" as const, label: t("Manual") },
+          { value: "sun" as const, label: t("Atardecer") },
+          { value: "custom" as const, label: t("Horario") },
         ]}
         onChange={(m) => send(m)}
       />
@@ -625,22 +617,22 @@ function Schedule() {
           <motion.div key="sun" className="sched" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
             <p className="tip">
               {info.sunset != null && info.sunrise != null
-                ? <>Hoy se prende a las <b>{hhmm(info.sunset)}</b> y se apaga a las <b>{hhmm(info.sunrise)}</b>.</>
-                : "Hoy no hay puesta de sol en tu ubicación."}{" "}
-              <button className="link" onClick={() => setWhere((v) => !v)}>{where ? "Listo" : "Cambiar ubicación"}</button>
+                ? <>{t("Hoy se prende a las")}{" "}<b>{hhmm(info.sunset)}</b> {t("y se apaga a las")}{" "}<b>{hhmm(info.sunrise)}</b>.</>
+                : t("Hoy no hay puesta de sol en tu ubicación.")}{" "}
+              <button className="link" onClick={() => setWhere((v) => !v)}>{where ? t("Listo") : t("Cambiar ubicación")}</button>
             </p>
             {where && (
               <div className="sched-row">
-                <label>Latitud<input className="field mono" type="number" step="0.1" defaultValue={info.lat.toFixed(1)} onBlur={(e) => send("sun", c.nightFrom, c.nightTo, Number(e.target.value), c.lon ?? info.lon)} /></label>
-                <label>Longitud<input className="field mono" type="number" step="0.1" defaultValue={info.lon.toFixed(1)} onBlur={(e) => send("sun", c.nightFrom, c.nightTo, c.lat ?? info.lat, Number(e.target.value))} /></label>
+                <label>{t("Latitud")}<input className="field mono" type="number" step="0.1" defaultValue={info.lat.toFixed(1)} onBlur={(e) => send("sun", c.nightFrom, c.nightTo, Number(e.target.value), c.lon ?? info.lon)} /></label>
+                <label>{t("Longitud")}<input className="field mono" type="number" step="0.1" defaultValue={info.lon.toFixed(1)} onBlur={(e) => send("sun", c.nightFrom, c.nightTo, c.lat ?? info.lat, Number(e.target.value))} /></label>
               </div>
             )}
           </motion.div>
         )}
         {c.nightSchedule === "custom" && (
           <motion.div key="custom" className="sched-row" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
-            <label>Desde<input className="field mono" type="time" value={hhmm(c.nightFrom)} onChange={(e) => send("custom", fromHhmm(e.target.value), c.nightTo)} /></label>
-            <label>Hasta<input className="field mono" type="time" value={hhmm(c.nightTo)} onChange={(e) => send("custom", c.nightFrom, fromHhmm(e.target.value))} /></label>
+            <label>{t("Desde")}<input className="field mono" type="time" value={hhmm(c.nightFrom)} onChange={(e) => send("custom", fromHhmm(e.target.value), c.nightTo)} /></label>
+            <label>{t("Hasta")}<input className="field mono" type="time" value={hhmm(c.nightTo)} onChange={(e) => send("custom", c.nightFrom, fromHhmm(e.target.value))} /></label>
           </motion.div>
         )}
       </AnimatePresence>
@@ -663,43 +655,42 @@ export function GamesPage() {
   };
   const add = () => {
     const name = exe.trim().replace(/\.exe$/i, "");
-    if (!name) return toast("Escribí el nombre del juego o elegí su .exe", "warn");
+    if (!name) return toast(t("Escribí el nombre del juego o elegí su .exe"), "warn");
     save(c.profilesEnabled, [...c.profiles.filter((p) => p.processName.toLowerCase() !== name.toLowerCase()), { processName: name, presetName: preset }]);
     setExe("");
     toast(`${name}.exe → ${preset}`);
   };
   const browse = async () => {
-    const f = await open({ title: "Elegí el .exe del juego", filters: [{ name: "Ejecutables", extensions: ["exe"] }] });
+    const f = await open({ title: t("Elegí el .exe del juego"), filters: [{ name: t("Ejecutables"), extensions: ["exe"] }] });
     if (typeof f === "string") setExe(f.split(/[\\/]/).pop()!.replace(/\.exe$/i, ""));
   };
 
   return (
     <div className="column">
       <motion.header className="col-head" {...stagger(0)}>
-        <h1>Juegos</h1>
-        <p>Cuando el juego pasa a primer plano se aplica su preset. Al salir o con Alt+Tab, vuelve lo de siempre.</p>
+        <h1>{t("Juegos")}</h1>
+        <p>{t("Cuando el juego pasa a primer plano se aplica su preset. Al salir o con Alt+Tab, vuelve lo de siempre.")}</p>
       </motion.header>
 
       <motion.div {...stagger(1)}>
-        <Toggle on={c.profilesEnabled} onChange={(v) => save(v, c.profiles)} title="Cambio automático" desc="Detecta el juego que tenés abierto" />
+        <Toggle on={c.profilesEnabled} onChange={(v) => save(v, c.profiles)} title={t("Cambio automático")} desc={t("Detecta el juego que tenés abierto")} />
       </motion.div>
 
       <motion.div className="table" {...stagger(2)}>
-        <Label aside={<span className="count">{c.profiles.length}</span>}>Juegos</Label>
+        <Label aside={<span className="count">{c.profiles.length}</span>}>{t("Juegos")}</Label>
         <form className="add-row" onSubmit={(e) => { e.preventDefault(); add(); }}>
           <div className="field grow">
-            <input placeholder="Nombre del .exe, ej: cs2" value={exe} onChange={(e) => setExe(e.target.value)} />
-            <button type="button" className="field-btn" onClick={() => void browse()} title="Buscar el .exe">
+            <input placeholder={t("Nombre del .exe, ej: cs2")} value={exe} onChange={(e) => setExe(e.target.value)} />
+            <button type="button" className="field-btn" onClick={() => void browse()} title={t("Buscar el .exe")}>
               <Icon d={ICONS.folder} size={14} />
             </button>
           </div>
           <Select value={preset} options={presetOpts} onChange={setPreset} />
           <motion.button type="submit" className="btn btn-primary" whileTap={{ scale: 0.96 }}>
-            Agregar
-          </motion.button>
+            {t("Agregar")}</motion.button>
         </form>
 
-        {c.profiles.length === 0 && <p className="empty-note">Todavía no agregaste ningún juego.</p>}
+        {c.profiles.length === 0 && <p className="empty-note">{t("Todavía no agregaste ningún juego.")}</p>}
         <div className="rows">
           <AnimatePresence initial={false}>
             {c.profiles.map((p) => {
@@ -719,13 +710,12 @@ export function GamesPage() {
                   <div className="row-in">
                     <span className="row-name">
                       {p.processName}
-                      <small>.exe</small>
+                      <small>{t(".exe")}</small>
                     </span>
                     <AnimatePresence>
                       {live && (
                         <motion.span className="row-live" initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
-                          <i className="live-dot" data-game /> en juego
-                        </motion.span>
+                          <i className="live-dot" data-game /> {t("en juego")}</motion.span>
                       )}
                     </AnimatePresence>
                     <span className="row-swatch" style={{ background: ps ? rampGradient(ps.settings, null, 0, 10) : undefined }} />
@@ -734,7 +724,7 @@ export function GamesPage() {
                       options={presetOpts}
                       onChange={(v) => save(c.profilesEnabled, c.profiles.map((x) => (x === p ? { ...x, presetName: v } : x)))}
                     />
-                    <button className="row-x" aria-label="Quitar" onClick={() => save(c.profilesEnabled, c.profiles.filter((x) => x !== p))}>
+                    <button className="row-x" aria-label={t("Quitar")} onClick={() => save(c.profilesEnabled, c.profiles.filter((x) => x !== p))}>
                       <Icon d={ICONS.close} size={12} />
                     </button>
                   </div>
@@ -785,7 +775,7 @@ function KeyCapture({ value, onChange }: { value: string | null; onChange: (g: s
       <AnimatePresence mode="popLayout" initial={false}>
         {parts.length === 0 ? (
           <motion.span key="ph" className="capture-ph" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            {focus ? "Presioná teclas o un botón del mouse…" : "Clic acá y presioná las teclas"}
+            {focus ? t("Presioná teclas o un botón del mouse…") : t("Clic acá y presioná las teclas")}
           </motion.span>
         ) : (
           parts.map((k, i) => (
@@ -804,9 +794,9 @@ function KeysSection() {
   const c = snap.config;
   const [gesture, setGesture] = useState<string | null>(null);
   const actions = [
-    ...c.presets.map((p) => ({ value: "preset:" + p.name, label: "Preset: " + p.name })),
-    { value: "night", label: "Alternar luz azul" },
-    { value: "reset", label: "Restablecer colores" },
+    ...c.presets.map((p) => ({ value: "preset:" + p.name, label: t("Preset: ") + t(p.name) })),
+    { value: "night", label: t("Alternar luz azul") },
+    { value: "reset", label: t("Restablecer colores") },
   ];
   const [action, setAction] = useState(actions[0].value);
 
@@ -814,18 +804,18 @@ function KeysSection() {
     setSnap({ ...snap, config: { ...c, hotkeys: list } });
     const s = await api.setHotkeys(list);
     setSnap(s);
-    if (s.hotkeyFailures.length) toast("Algún atajo ya lo usa otro programa", "warn");
+    if (s.hotkeyFailures.length) toast(t("Algún atajo ya lo usa otro programa"), "warn");
   };
 
   return (
     <>
       <motion.header className="col-head col-head-sub" {...stagger(3)}>
-        <h1>Atajos</h1>
-        <p>Funcionan en cualquier lado, también dentro del juego.</p>
+        <h1>{t("Atajos")}</h1>
+        <p>{t("Funcionan en cualquier lado, también dentro del juego.")}</p>
       </motion.header>
 
       <motion.div className="table" {...stagger(4)}>
-        <Label aside={<span className="count">{c.hotkeys.length}</span>}>Atajos</Label>
+        <Label aside={<span className="count">{c.hotkeys.length}</span>}>{t("Atajos")}</Label>
         <div className="add-row">
           <KeyCapture value={gesture} onChange={setGesture} />
           <Select value={action} options={actions} onChange={setAction} />
@@ -839,11 +829,10 @@ function KeysSection() {
               setGesture(null);
             }}
           >
-            Agregar
-          </motion.button>
+            {t("Agregar")}</motion.button>
         </div>
 
-        {c.hotkeys.length === 0 && <p className="empty-note">No tenés atajos todavía.</p>}
+        {c.hotkeys.length === 0 && <p className="empty-note">{t("No tenés atajos todavía.")}</p>}
         <div className="rows">
           <AnimatePresence initial={false}>
             {c.hotkeys.map((h) => {
@@ -862,8 +851,8 @@ function KeysSection() {
                   <div className="row-in">
                     <span className="keys">{gestureParts(h.gesture).map((k, i) => <Kbd key={i} k={k} />)}</span>
                     <span className="row-action">{actionLabel(h.action)}</span>
-                    {failed && <span className="row-warn" title="Otro programa ya usa esta combinación">en uso</span>}
-                    <button className="row-x" aria-label="Quitar" onClick={() => void save(c.hotkeys.filter((x) => x !== h))}>
+                    {failed && <span className="row-warn" title={t("Otro programa ya usa esta combinación")}>{t("en uso")}</span>}
+                    <button className="row-x" aria-label={t("Quitar")} onClick={() => void save(c.hotkeys.filter((x) => x !== h))}>
                       <Icon d={ICONS.close} size={12} />
                     </button>
                   </div>
@@ -891,17 +880,16 @@ function UnlockButton({ small }: { small?: boolean }) {
         setBusy(true);
         const ok = await api.unlock();
         setBusy(false);
-        toast(ok ? "Listo. Reiniciá la PC para que tenga efecto" : "Se canceló el permiso de administrador", ok ? "info" : "warn");
+        toast(ok ? t("Listo. Reiniciá la PC para que tenga efecto") : t("Se canceló el permiso de administrador"), ok ? "info" : "warn");
       }}
     >
       {busy ? <span className="spinner" /> : <Icon d={ICONS.lock} size={13} />}
-      Desbloquear
-    </motion.button>
+      {t("Desbloquear")}</motion.button>
   );
 }
 
 
-const HW_LABEL: Record<HwFeature, string> = { brightness: "Brillo del monitor", contrast: "Contraste del monitor", sharpness: "Nitidez" };
+const HW_LABEL: Record<HwFeature, string> = { brightness: t("Brillo del monitor"), contrast: t("Contraste del monitor"), sharpness: t("Nitidez") };
 
 /** Brillo, contraste y nitidez reales del monitor (DDC/CI), no de la imagen. */
 function MonitorHardware() {
@@ -918,17 +906,17 @@ function MonitorHardware() {
     window.clearTimeout(timers.current[key]);
     // el monitor tarda en responder: se manda al soltar o cada tanto
     timers.current[key] = window.setTimeout(() => {
-      void api.monitorHwSet(dev, f, Math.round(v)).then((ok) => !ok && toast("El monitor no aceptó el cambio", "warn"));
+      void api.monitorHwSet(dev, f, Math.round(v)).then((ok) => !ok && toast(t("El monitor no aceptó el cambio"), "warn"));
     }, 120);
   };
 
   return (
     <motion.div className="group" {...stagger(2)}>
-      <Label>Monitor (ajustes reales del equipo)</Label>
+      <Label>{t("Monitor (ajustes reales del equipo)")}</Label>
       {list == null ? (
-        <p className="tip">Preguntándole a tus monitores…</p>
+        <p className="tip">{t("Preguntándole a tus monitores…")}</p>
       ) : list.every((m) => !m.brightness && !m.contrast && !m.sharpness) ? (
-        <p className="tip">Tus monitores no responden por DDC/CI. Algunos lo tienen apagado en su menú (buscá "DDC/CI" en los ajustes del monitor).</p>
+        <p className="tip">{t("Tus monitores no responden por DDC/CI. Algunos lo tienen apagado en su menú (buscá \"DDC/CI\" en los ajustes del monitor).")}</p>
       ) : (
         list.map((m, i) => (
           <div key={m.device} className="hw">
@@ -968,11 +956,11 @@ function CloudSync() {
     <motion.div className="list" {...stagger(3)}>
       <div className="setting">
         <div>
-          <b>Nube</b>
+          <b>{t("Nube")}</b>
           <span>
             {account
-              ? <>Guardá tus presets, perfiles de juego y atajos en tu cuenta ({account.name}) y recuperalos en otra PC.{saved && <> Último guardado: {when(saved)}.</>}</>
-              : "Entrá con Discord para guardar tus presets, perfiles y atajos en la nube."}
+              ? <>{t("Guardá tus presets, perfiles de juego y atajos en tu cuenta (")}{account.name}{t(") y recuperalos en otra PC.")}{saved && <> {t("Último guardado:")}{" "}{when(saved)}.</>}</>
+              : t("Entrá con Discord para guardar tus presets, perfiles y atajos en la nube.")}
           </span>
         </div>
         {account ? (
@@ -980,26 +968,23 @@ function CloudSync() {
             <motion.button className="btn" whileTap={{ scale: 0.96 }} disabled={!!busy} onClick={() => void run("up", async () => {
               const at = await cloudSave({ presets: snap.config.presets, profiles: snap.config.profiles, hotkeys: snap.config.hotkeys });
               setSaved(at);
-              toast("Guardado en la nube");
+              toast(t("Guardado en la nube"));
             })}>
               {busy === "up" ? <span className="spinner" /> : <Icon d={ICONS.upload} size={13} />}
-              Guardar
-            </motion.button>
+              {t("Guardar")}</motion.button>
             <motion.button className="btn" whileTap={{ scale: 0.96 }} disabled={!!busy} onClick={() => void run("down", async () => {
               const d = await cloudLoad();
-              if (!d) return toast("Todavía no guardaste nada en la nube");
+              if (!d) return toast(t("Todavía no guardaste nada en la nube"));
               setSnap(await api.importConfig(d.presets as Preset[], d.profiles as GameProfile[], d.hotkeys as Hotkey[]));
-              toast(`Traído de la nube (guardado el ${when(d.savedAt)})`);
+              toast(t("Traído de la nube (guardado el {date})", { date: when(d.savedAt) }));
             })}>
               {busy === "down" ? <span className="spinner" /> : <Icon d={ICONS.download} size={13} />}
-              Traer
-            </motion.button>
+              {t("Traer")}</motion.button>
           </div>
         ) : (
           <motion.button className="btn discord" whileTap={{ scale: 0.96 }} disabled={!!busy} onClick={() => void run("login", signInWithDiscord)}>
             {busy === "login" ? <span className="spinner" /> : <Icon d={ICONS.discord} size={13} />}
-            Entrar con Discord
-          </motion.button>
+            {t("Entrar con Discord")}</motion.button>
         )}
       </div>
     </motion.div>
@@ -1011,25 +996,35 @@ export function SettingsPage() {
   return (
     <div className="column">
       <motion.header className="col-head" {...stagger(0)}>
-        <h1>Ajustes</h1>
+        <h1>{t("Ajustes")}</h1>
       </motion.header>
 
       <motion.div className="list" {...stagger(1)}>
+        <div className="setting">
+          <div>
+            <b>{t("Idioma")}</b>
+            <span>{t("Automático usa el idioma de Windows.")}</span>
+          </div>
+          <Select
+            value={langSetting()}
+            options={[{ value: "auto", label: t("Automático") }, ...LANGS.map((l) => ({ value: l.code, label: l.name }))]}
+            onChange={(v) => setLang(v as Lang | "auto")}
+          />
+        </div>
         <Toggle
           on={snap.startup}
-          onChange={(v) => void api.setStartup(v).then(setSnap).catch((e) => toast("No se pudo cambiar: " + e, "warn"))}
-          title="Iniciar con Windows"
-          desc="Arranca escondido en la bandeja y aplica tus colores"
+          onChange={(v) => void api.setStartup(v).then(setSnap).catch((e) => toast(t("No se pudo cambiar: ") + e, "warn"))}
+          title={t("Iniciar con Windows")}
+          desc={t("Arranca escondido en la bandeja y aplica tus colores")}
         />
         <div className="setting">
           <div>
-            <b>Rango completo</b>
-            <span>Windows limita cuánto se puede mover la gamma. Esto saca el límite. Pide permiso de administrador y reiniciar una vez.</span>
+            <b>{t("Rango completo")}</b>
+            <span>{t("Windows limita cuánto se puede mover la gamma. Esto saca el límite. Pide permiso de administrador y reiniciar una vez.")}</span>
           </div>
           {snap.unlocked ? (
             <span className="pill-ok">
-              <Icon d={ICONS.check} size={12} /> Activado
-            </span>
+              <Icon d={ICONS.check} size={12} /> {t("Activado")}</span>
           ) : (
             <UnlockButton />
           )}
@@ -1044,8 +1039,8 @@ export function SettingsPage() {
       <motion.div className="list" {...stagger(3)}>
         <div className="setting">
           <div>
-            <b>Stream Deck</b>
-            <span>Instalá el plugin de OpenGamma (carpeta <code>streamdeck</code>) para cambiar presets, el modo noche y mover gamma, brillo o vibrance con teclas y perillas.</span>
+            <b>{t("Stream Deck")}</b>
+            <span>{t("Instalá el plugin de OpenGamma (carpeta")}{" "}<code>{t("streamdeck")}</code>{t(") para cambiar presets, el modo noche y mover gamma, brillo o vibrance con teclas y perillas.")}</span>
           </div>
           <span className="pill-ok mono">127.0.0.1:54330</span>
         </div>
@@ -1054,13 +1049,12 @@ export function SettingsPage() {
       <motion.div className="about" {...stagger(4)}>
         <img src="/logo.svg" alt="" />
         <div>
-          <b>OpenGamma 2.0</b>
-          <span>Gratis, sin funciones bloqueadas y sin inyectarse en los juegos. Usa la rampa de gamma de Windows, así que anda con cualquier placa de video.</span>
+          <b>{t("OpenGamma 2.0")}</b>
+          <span>{t("Gratis, sin funciones bloqueadas y sin inyectarse en los juegos. Usa la rampa de gamma de Windows, así que anda con cualquier placa de video.")}</span>
         </div>
         <motion.button className="btn" whileTap={{ scale: 0.96 }} onClick={() => void api.donate()}>
           <Icon d={ICONS.heart} size={13} />
-          Donar
-        </motion.button>
+          {t("Donar")}</motion.button>
       </motion.div>
     </div>
   );

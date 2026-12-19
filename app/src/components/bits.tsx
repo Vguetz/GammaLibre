@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -107,7 +108,7 @@ export function Slider(p: SliderProps) {
           {!atDefault && (
             <motion.button
               className="sl-reset"
-              title="Volver al valor normal"
+              title={t("Volver al valor normal")}
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.6 }}
@@ -230,7 +231,7 @@ export function Select({ value, options, onChange, placeholder }: {
   return (
     <div className="select" ref={box} data-open={open}>
       <button className="select-btn" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open}>
-        <span>{current?.label ?? placeholder ?? "Elegir"}</span>
+        <span>{current?.label ?? placeholder ?? t("Elegir")}</span>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={spring} className="select-chev">
           <Icon d={ICONS.chevron} size={14} />
         </motion.span>

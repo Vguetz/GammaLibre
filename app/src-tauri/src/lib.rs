@@ -113,6 +113,10 @@ fn sync(app: &AppHandle, core: &Core) {
     refresh_tray(app, core);
 }
 
+fn html_escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 fn notice(app: &AppHandle, text: impl Into<String>) {
     let _ = app.emit("notice", text.into());
 }
@@ -272,8 +276,27 @@ fn hold_original(state: State<Shared>, on: bool) {
 
 /// Login con Discord: abre el navegador y espera a que Supabase vuelva a http://127.0.0.1:54329/callback.
 /// Devuelve el código (PKCE) para que el frontend lo cambie por una sesión.
+/// Idioma de Windows (ej. "es-AR"). El WebView2 a veces informa inglés aunque Windows esté en otro idioma.
 #[tauri::command]
-async fn oauth_signin(app: AppHandle, url: String) -> Result<String, String> {
+fn system_lang() -> String {
+    use windows_sys::Win32::Globalization::GetUserDefaultLocaleName;
+    let mut buf = [0u16; 85];
+    let n = unsafe { GetUserDefaultLocaleName(buf.as_mut_ptr(), buf.len() as i32) };
+    if n > 1 { String::from_utf16_lossy(&buf[..(n as usize - 1)]) } else { String::new() }
+}
+
+#[tauri::command]
+fn set_labels(app: AppHandle, state: State<Shared>, labels: std::collections::HashMap<String, String>) {
+    let mut core = state.lock().unwrap();
+    if core.cfg.labels != labels {
+        core.cfg.labels = labels;
+        core.dirty = true;
+    }
+    refresh_tray(&app, &core);
+}
+
+#[tauri::command]
+async fn oauth_signin(app: AppHandle, url: String, texts: Option<Vec<String>>) -> Result<String, String> {
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::time::{Duration, Instant};
@@ -321,9 +344,10 @@ async fn oauth_signin(app: AppHandle, url: String) -> Result<String, String> {
                 (None, Some(err)) => Err(err),
                 _ => Err("Discord no devolvió un código".into()),
             };
+            let tx = |i: usize, d: &str| texts.as_ref().and_then(|v| v.get(i)).map(|s| html_escape(s)).unwrap_or_else(|| d.to_string());
             let (title, msg) = match &result {
-                Ok(_) => ("Listo", "Ya podés volver a OpenGamma."),
-                Err(_) => ("No se pudo iniciar sesión", "Volvé a OpenGamma y probá de nuevo."),
+                Ok(_) => (tx(0, "Listo"), tx(1, "Ya podés volver a OpenGamma.")),
+                Err(_) => (tx(2, "No se pudo iniciar sesión"), tx(3, "Volvé a OpenGamma y probá de nuevo.")),
             };
             let html = format!(
                 "<!doctype html><meta charset=utf-8><title>OpenGamma</title><body style=\"margin:0;height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#ededee;font:15px system-ui\"><div style=\"text-align:center\"><h1 style=\"font-weight:600;letter-spacing:-.02em\">{title}</h1><p style=\"color:#8a8a90\">{msg}</p></div><script>setTimeout(()=>window.close(),1500)</script>"
@@ -594,16 +618,17 @@ fn exit_app(app: &AppHandle) {
 }
 
 fn tray_menu(app: &AppHandle, core: &Core) -> tauri::Result<Menu<Wry>> {
-    let open = MenuItem::with_id(app, "open", "Abrir OpenGamma", true, None::<&str>)?;
-    let presets = Submenu::with_id(app, "presets", "Presets", true)?;
+    let l = |k: &str| core.cfg.labels.get(k).cloned().unwrap_or_else(|| k.to_string());
+    let open = MenuItem::with_id(app, "open", l("Abrir OpenGamma"), true, None::<&str>)?;
+    let presets = Submenu::with_id(app, "presets", l("Presets"), true)?;
     for p in &core.cfg.presets {
-        presets.append(&MenuItem::with_id(app, format!("preset:{}", p.name), &p.name, true, None::<&str>)?)?;
+        presets.append(&MenuItem::with_id(app, format!("preset:{}", p.name), l(&p.name), true, None::<&str>)?)?;
     }
-    let night = CheckMenuItem::with_id(app, "night", "Luz azul", true, core.cfg.night_mode, None::<&str>)?;
-    let reset = MenuItem::with_id(app, "reset", "Restablecer colores", true, None::<&str>)?;
+    let night = CheckMenuItem::with_id(app, "night", l("Luz azul"), true, core.cfg.night_mode, None::<&str>)?;
+    let reset = MenuItem::with_id(app, "reset", l("Restablecer colores"), true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let donate = MenuItem::with_id(app, "donate", "♥ Donar", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Salir", true, None::<&str>)?;
+    let donate = MenuItem::with_id(app, "donate", l("♥ Donar"), true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", l("Salir"), true, None::<&str>)?;
     Menu::with_items(app, &[&open, &presets, &night, &reset, &sep, &donate, &quit])
 }
 
@@ -737,7 +762,7 @@ pub fn run() {
         .manage(StartHidden(start_hidden))
         .invoke_handler(tauri::generate_handler![
             get_state, ready, set_settings, action, set_eye, set_monitor, save_preset, delete_preset,
-            set_profiles, set_hotkeys, set_startup, unlock_range, hold_original, open_donate, oauth_signin, quit,
+            set_profiles, set_hotkeys, set_startup, unlock_range, hold_original, open_donate, oauth_signin, set_labels, system_lang, quit,
             export_cube, import_cube, monitor_hw, monitor_hw_set, capture_shots, set_schedule, schedule_info, import_config
         ])
         .setup(|app| {

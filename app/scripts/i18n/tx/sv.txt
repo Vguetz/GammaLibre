@@ -1,0 +1,273 @@
+Mushjul
+Mus bakåt
+Mus framåt
+Återställ färger
+Nattläge
+Färg
+Community
+Spel
+1 community-preset för {game}
+{n} community-presets för {game}
+Visa
+{text}. Öppna OpenGamma → Community för att testa dem.
+En ny version finns: {v}
+Uppdatera
+Laddar ner uppdateringen…
+Inställningar
+OpenGamma är gratis. Om du har nytta av det kan du stödja det.
+Donera
+Minimera
+Maximera
+Stäng till aktivitetsfältet
+Körs vidare i aktivitetsfältet
+Din skärm
+Anpassad
+Blått ljus {p} %
+Fullt omfång
+Windows-omfång
+Populära
+Nya
+Mest använda
+”{name}” finns nu bland dina presets
+Kunde inte rösta:
+Sök på spel, namn eller skapare
+Alla
+Kunde inte ladda communityn
+Försök igen
+Inga träffar
+Inga presets här än
+Du kan bli först med att publicera en.
+på din skärm
+Allmänt
+”{name}” publicerad
+Preset borttagen
+Tack, vi tittar på det
+Testa innan du sparar
+Tryck på valfri preset så används den direkt på skärmen. Gillar du den sparar du den; annars går du tillbaka till din med ett klick.
+Publicera en preset
+Ta bort röst
+Rösta
+officiell
+gamma
+kontrast
+ljusstyrka
+svärta
+temp
+K
+vibrance
+exponering
+filter
+Spara i mina presets
+Tillbaka till min
+Testa igen
+Kopiera delningskod
+Kod kopierad
+Ta bort din preset?
+Anmäl den här presetten?
+Nej
+Ja
+Ta bort
+Anmäl
+Logga ut
+Inloggad
+Väntar på Discord…
+Logga in med Discord
+Det jag har nu
+Ge den ett namn
+Kunde inte publicera:
+Publicera
+Avbryt
+Vilken preset
+Namn
+T.ex.: Se fiender på Dust
+Spel
+Spelprocess
+för att föreslå den när spelet öppnas
+T.ex.: cs2 (.exe-filen, utan filändelse)
+Bild före / efter
+valfritt
+Före
+Efter
+Ta bort
+Byt till spelet… {s}
+Ta skärmbild
+Fönstret göms några sekunder: lägg spelet överst. Din huvudskärm fångas och vi räknar ut hur den ser ut med presetten.
+Beskrivning
+Vad den är till för, vilken skärm du testade på…
+Publicera som
+Logga in med Discord ovan för att publicera. Då har varje preset en skapare och spam bromsas.
+Med presetten
+Original
+Kunde inte skapa sessionen
+Logga in med Discord för att ladda upp bilder
+Kunde inte ladda upp bilden:
+Du
+Kunde inte starta inloggningen
+Klart
+Du kan gå tillbaka till OpenGamma nu.
+Kunde inte logga in
+Gå tillbaka till OpenGamma och försök igen.
+Logga in med Discord för att spara i molnet
+Logga in med Discord
+Aktiv profil: {game} → {preset}
+Preset:
+Öppna OpenGamma
+♥ Donera
+Normal
+Se i mörkret
+Tävling
+Hög kontrast
+Varm
+Kall
+Nattläsning
+Kontrast
+Färger återställda
+Blått ljus på
+Blått ljus av
+Blått ljus på (schema)
+Blått ljus av (schema)
+Normala färger återställda
+Inget
+Svartvitt: hela skärmen i gråskala.
+Protan
+För dig som blandar ihop rött (protanopi): skiljer röda från gröna.
+Deutan
+För dig som blandar ihop grönt (deuteranopi, den vanligaste): skiljer gröna från röda.
+Tritan
+För dig som blandar ihop blått och gult (tritanopi).
+Kurva
+Jämför
+Blanksteg
+in
+ut
+Visar originalfärgerna
+Rak kurva
+Alla raka
+Klick: lägg till punkt · dra: flytta · dubbelklick: ta bort
+Ut
+Windows godtog inte så extrema värden.
+Windows blockerar så starka värden.
+HDR är på.
+Med HDR ignorerar Windows gamman: exponering, ljusstyrka, kontrast, färg, mättnad och filter används. Gamma, skuggor, högdagrar och kurvor gör det inte.
+Återställ
+Ljus
+Exponering
+ EV
+Gamma
+Ljusstyrka
+Skuggor
+Högdagrar
+Lyft svärtan
+Temperatur
+Ton
+Röd
+Grön
+Blå
+Valfritt grafikkort
+Mättnad
+Vibrance
+Filter
+Intensitet
+Dubbelklicka på ett reglage för att återställa det.
+Preset
+.cube-LUT
+Likhet med original-LUT:en: {p} %
+Kod kopierad: klistra in den på Discord, Reddit eller var du vill
+Preset-kod
+Klistra in en OG1-…-kod
+Klistra in kod
+Importera en LUT från DaVinci Resolve, Adobe m.fl.
+Importera .cube
+För LUT-filtret i OBS: streamen ser ut som din skärm
+Exportera .cube
+Presets
+OG1-…
+Testa
+Du ser den redan på skärmen
+Släng
+Spara
+Spara nuvarande
+”{name}” använder nu de aktuella värdena
+Uppdatera med nuvarande
+Exportera .cube (OBS)
+Blått ljus
+Varmt filter för att vila ögonen
+Skärm
+Dämpa
+Automatiskt blått ljus
+Manuellt
+Solnedgång
+Schema
+I dag slås det på kl.
+och av kl.
+Det blir ingen solnedgång där du är i dag.
+Byt plats
+Latitud
+Longitud
+Från
+Till
+Skriv spelets namn eller välj dess .exe
+Välj spelets .exe
+Program
+När spelet hamnar i förgrunden används dess preset. När du lämnar eller trycker Alt+Tab kommer ditt vanliga tillbaka.
+Automatiskt byte
+Känner av spelet du har öppet
+Namnet på .exe, t.ex.: cs2
+Bläddra efter .exe
+Lägg till
+Du har inte lagt till några spel än.
+.exe
+i spel
+Tryck på tangenter eller en musknapp…
+Klicka här och tryck på tangenterna
+Växla blått ljus
+Ett kortkommando används redan av ett annat program
+Kortkommandon
+Fungerar överallt, även i spelet.
+Du har inga kortkommandon än.
+Ett annat program använder redan den här kombinationen
+upptagen
+Klart. Starta om datorn för att det ska gälla
+Administratörsbehörigheten avbröts
+Lås upp
+Skärmens ljusstyrka
+Skärmens kontrast
+Skärpa
+Skärmen godtog inte ändringen
+Skärm (enhetens riktiga inställningar)
+Frågar dina skärmar…
+Dina skärmar svarar inte via DDC/CI. Vissa har det avstängt i menyn (leta efter ”DDC/CI” i skärmens inställningar).
+Moln
+Spara dina presets, spelprofiler och kortkommandon på ditt konto (
+) och hämta dem på en annan dator.
+Senast sparad:
+Logga in med Discord för att spara dina presets, profiler och kortkommandon i molnet.
+Sparat i molnet
+Du har inte sparat något i molnet än
+Hämtat från molnet (sparat {date})
+Hämta
+Språk
+Automatiskt använder Windows språk.
+Automatiskt
+Kunde inte ändra:
+Starta med Windows
+Startar dolt i aktivitetsfältet och använder dina färger
+Windows begränsar hur mycket gamman kan ändras. Det här tar bort gränsen. Kräver administratörsbehörighet och en omstart.
+På
+Stream Deck
+Installera OpenGamma-pluginet (mappen
+streamdeck
+) för att byta presets, nattläge och ändra gamma, ljusstyrka eller vibrance med knappar och vred.
+OpenGamma 2.0
+Gratis, inget låst och ingen injicering i spel. Använder Windows gammaramp, så det fungerar med alla grafikkort.
+Koden måste börja med OG1-
+Koden är ofullständig eller felkopierad
+Delad preset
+Tillbaka till normalvärdet
+Välj
+Tydligare färger utan att röra ljusstyrkan.
+Ett gulare vitt, skönt för långa pass.
+Ett blåare, skarpare vitt.
+Varm och lite mörkare för läsning på natten.
+Lyfter skuggorna så att du ser fiender i mörka områden utan att resten blir urblekt.
+Mer gamma och kontrast, med ett lite kallare vitt så att allt blir lättare att läsa.

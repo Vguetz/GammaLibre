@@ -1,0 +1,273 @@
+Roda
+Mouse voltar
+Mouse avançar
+Restaurar cores
+Modo noturno
+Cor
+Comunidade
+Jogos
+1 preset da comunidade para {game}
+{n} presets da comunidade para {game}
+Ver
+{text}. Abra o OpenGamma → Comunidade para testá-los.
+Há uma nova versão: {v}
+Atualizar
+Baixando a atualização…
+Configurações
+O OpenGamma é grátis. Se ele te ajuda, você pode apoiá-lo.
+Doar
+Minimizar
+Maximizar
+Fechar para a bandeja
+Continua funcionando na bandeja
+Seu monitor
+Personalizado
+Luz azul {p}%
+Faixa completa
+Faixa do Windows
+Populares
+Novos
+Mais usados
+"{name}" está nos seus presets
+Não foi possível votar:
+Buscar por jogo, nome ou autor
+Todos
+Não foi possível carregar a comunidade
+Tentar de novo
+Nada com essa busca
+Ainda não há presets aqui
+Você pode ser o primeiro a publicar um.
+na sua tela
+Geral
+"{name}" publicado
+Preset apagado
+Obrigado, vamos analisar
+Teste antes de salvar
+Toque em qualquer preset e ele é aplicado na sua tela na hora. Se gostar, salve; se não, volte ao seu com um clique.
+Publicar um preset
+Remover voto
+Votar
+oficial
+gama
+contraste
+brilho
+pretos
+temp
+K
+vibrance
+exposição
+filtro
+Salvar nos meus presets
+Voltar ao meu
+Testar de novo
+Copiar código para compartilhar
+Código copiado
+Apagar seu preset?
+Denunciar este preset?
+Não
+Sim
+Apagar
+Denunciar
+Sair
+Sessão iniciada
+Aguardando o Discord…
+Entrar com Discord
+O que tenho agora
+Dê um nome
+Não foi possível publicar:
+Publicar
+Cancelar
+Qual preset
+Nome
+Ex.: Ver inimigos na Dust
+Jogo
+Processo do jogo
+para sugerir quando abrirem o jogo
+Ex.: cs2 (o .exe, sem a extensão)
+Captura antes / depois
+opcional
+Antes
+Depois
+Remover
+Vá para o jogo… {s}
+Capturar tela
+A janela se esconde por alguns segundos: deixe o jogo na frente. Seu monitor principal é capturado e calculamos como fica com o preset.
+Descrição
+Para que serve, em qual monitor você testou…
+Publicar como
+Para publicar, entre com o Discord acima. Assim cada preset tem autor e o spam é contido.
+Com o preset
+Original
+Não foi possível criar a sessão
+Entre com o Discord para enviar capturas
+Não foi possível enviar a captura:
+Você
+Não foi possível iniciar o login
+Pronto
+Já pode voltar ao OpenGamma.
+Não foi possível entrar
+Volte ao OpenGamma e tente de novo.
+Entre com o Discord para salvar na nuvem
+Entre com o Discord
+Perfil ativo: {game} → {preset}
+Preset:
+Abrir o OpenGamma
+♥ Doar
+Normal
+Ver no escuro
+Competitivo
+Alto contraste
+Quente
+Frio
+Leitura noturna
+Contraste
+Cores restauradas
+Luz azul ativada
+Luz azul desativada
+Luz azul ativada (horário)
+Luz azul desativada (horário)
+Cores normais restauradas
+Nenhum
+Preto e branco: a tela inteira em tons de cinza.
+Protan
+Para quem confunde o vermelho (protanopia): separa vermelhos de verdes.
+Deutan
+Para quem confunde o verde (deuteranopia, a mais comum): separa verdes de vermelhos.
+Tritan
+Para quem confunde azul e amarelo (tritanopia).
+Curva
+Comparar
+Espaço
+entrada
+saída
+Vendo as cores originais
+Curva reta
+Todas retas
+Clique: adicionar ponto · arrastar: mover · clique duplo: apagar
+Saída
+O Windows não aceitou valores tão extremos.
+O Windows bloqueia valores tão fortes.
+HDR ativado.
+Com HDR, o Windows ignora a gama: aplicam-se exposição, brilho, contraste, cor, saturação e filtros. Gama, sombras, realces e curvas não.
+Restaurar
+Luz
+Exposição
+ EV
+Gama
+Brilho
+Sombras
+Realces
+Levantar pretos
+Temperatura
+Matiz
+Vermelho
+Verde
+Azul
+Qualquer placa
+Saturação
+Vibrance
+Filtros
+Intensidade
+Clique duplo em um controle o volta ao valor normal.
+Preset
+LUT .cube
+Semelhança com a LUT original: {p}%
+Código copiado: cole no Discord, Reddit ou onde quiser
+Código de preset
+Colar um código OG1-…
+Colar código
+Importar uma LUT do DaVinci Resolve, Adobe, etc.
+Importar .cube
+Para o filtro LUT do OBS: a live fica igual à sua tela
+Exportar .cube
+Presets
+OG1-…
+Testar
+Você já está vendo na sua tela
+Descartar
+Salvar
+Salvar atual
+"{name}" agora usa os valores atuais
+Atualizar com o atual
+Exportar .cube (OBS)
+Luz azul
+Filtro quente para descansar a vista
+Tela
+Escurecer
+Luz azul automática
+Manual
+Pôr do sol
+Horário
+Hoje liga às
+e desliga às
+Hoje não há pôr do sol na sua localização.
+Mudar localização
+Latitude
+Longitude
+De
+Até
+Digite o nome do jogo ou escolha o .exe
+Escolha o .exe do jogo
+Executáveis
+Quando o jogo vai para o primeiro plano, o preset dele é aplicado. Ao sair ou com Alt+Tab, volta o de sempre.
+Troca automática
+Detecta o jogo que você tem aberto
+Nome do .exe, ex.: cs2
+Procurar o .exe
+Adicionar
+Você ainda não adicionou nenhum jogo.
+.exe
+em jogo
+Pressione teclas ou um botão do mouse…
+Clique aqui e pressione as teclas
+Alternar luz azul
+Algum atalho já é usado por outro programa
+Atalhos
+Funcionam em qualquer lugar, inclusive dentro do jogo.
+Você ainda não tem atalhos.
+Outro programa já usa esta combinação
+em uso
+Pronto. Reinicie o PC para ter efeito
+A permissão de administrador foi cancelada
+Desbloquear
+Brilho do monitor
+Contraste do monitor
+Nitidez
+O monitor não aceitou a mudança
+Monitor (ajustes reais do aparelho)
+Perguntando aos seus monitores…
+Seus monitores não respondem por DDC/CI. Alguns deixam isso desligado no menu (procure "DDC/CI" nas configurações do monitor).
+Nuvem
+Salve seus presets, perfis de jogo e atalhos na sua conta (
+) e recupere em outro PC.
+Último salvamento:
+Entre com o Discord para salvar seus presets, perfis e atalhos na nuvem.
+Salvo na nuvem
+Você ainda não salvou nada na nuvem
+Trazido da nuvem (salvo em {date})
+Trazer
+Idioma
+Automático usa o idioma do Windows.
+Automático
+Não foi possível mudar:
+Iniciar com o Windows
+Inicia escondido na bandeja e aplica suas cores
+O Windows limita o quanto a gama pode mudar. Isto remove o limite. Pede permissão de administrador e uma reinicialização.
+Ativado
+Stream Deck
+Instale o plugin do OpenGamma (pasta
+streamdeck
+) para trocar presets, o modo noturno e mexer na gama, brilho ou vibrance com teclas e botões giratórios.
+OpenGamma 2.0
+Grátis, sem funções bloqueadas e sem se injetar nos jogos. Usa a rampa de gama do Windows, então funciona com qualquer placa de vídeo.
+O código precisa começar com OG1-
+O código está incompleto ou foi copiado errado
+Preset compartilhado
+Voltar ao valor normal
+Escolher
+Cores mais marcadas sem mexer no brilho.
+Um branco mais amarelado, confortável para sessões longas.
+Um branco mais azulado e nítido.
+Quente e um pouco mais escuro para ler à noite.
+Levanta as sombras para ver inimigos em áreas escuras sem lavar o resto.
+Mais gama e contraste, com um branco um pouco mais frio para que tudo fique mais legível.

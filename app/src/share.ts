@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Códigos para compartir presets: "OG1-" + JSON comprimido (deflate) en base64url. Sin servidor.
 import { DEFAULTS, withDefaults, type ColorSettings } from "./api";
 
@@ -42,9 +43,9 @@ export async function encodeShare(name: string, s: ColorSettings) {
 export async function decodeShare(code: string): Promise<{ name: string; settings: ColorSettings }> {
   const raw = code.trim().replace(/\s+/g, "");
   const at = raw.indexOf(PREFIX);
-  if (at < 0) throw new Error("El código tiene que empezar con OG1-");
+  if (at < 0) throw new Error(t("El código tiene que empezar con OG1-"));
   const bytes = await pipe(unb64url(raw.slice(at + PREFIX.length)), new DecompressionStream("deflate-raw")).catch(() => {
-    throw new Error("El código está incompleto o mal copiado");
+    throw new Error(t("El código está incompleto o mal copiado"));
   });
   const obj = JSON.parse(new TextDecoder().decode(bytes)) as { n?: string; s?: Partial<ColorSettings> };
   const s = withDefaults(obj.s ?? {});
@@ -62,5 +63,5 @@ export async function decodeShare(code: string): Promise<{ name: string; setting
     // una curva que deja todo casi negro no se acepta
     s[k] = pts.length >= 2 && Math.max(...pts.map((p) => p[1])) >= 0.3 ? pts : [];
   }
-  return { name: (obj.n ?? "Preset compartido").slice(0, 40), settings: s };
+  return { name: (obj.n ?? t("Preset compartido")).slice(0, 40), settings: s };
 }

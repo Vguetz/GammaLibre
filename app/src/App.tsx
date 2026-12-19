@@ -1,3 +1,4 @@
+import { t, tNotice, TRAY_KEYS } from "./i18n";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { listen } from "@tauri-apps/api/event";
@@ -31,9 +32,9 @@ const AppCtx = createContext<Ctx>(null!);
 export const useApp = () => useContext(AppCtx);
 
 const PAGES = [
-  { id: "color", label: "Color", icon: ICONS.color },
-  { id: "community", label: "Comunidad", icon: ICONS.community },
-  { id: "games", label: "Juegos", icon: ICONS.game },
+  { id: "color", label: t("Color"), icon: ICONS.color },
+  { id: "community", label: t("Comunidad"), icon: ICONS.community },
+  { id: "games", label: t("Juegos"), icon: ICONS.game },
 ] as const;
 type PageId = (typeof PAGES)[number]["id"] | "settings";
 
@@ -52,8 +53,8 @@ export function App() {
   const [galleryQuery, setGalleryQuery] = useState<string | null>(null);
   const toast = useCallback((text: string, tone: Tone = "info", action?: Action) => {
     const id = nextId.current++;
-    setToasts((t) => [...t.filter((x) => x.text !== text), { id, text, tone, action }].slice(-3));
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), action ? 9000 : tone === "warn" ? 6000 : 3200);
+    setToasts((ts) => [...ts.filter((x) => x.text !== text), { id, text, tone, action }].slice(-3));
+    setTimeout(() => setToasts((ts) => ts.filter((x) => x.id !== id)), action ? 9000 : tone === "warn" ? 6000 : 3200);
   }, []);
 
   const setSnap = useCallback((s: Snapshot) => {
@@ -86,7 +87,8 @@ export function App() {
       requestAnimationFrame(() => requestAnimationFrame(() => void api.ready()));
     });
     const un1 = listen<Snapshot>("sync", (e) => setSnap(e.payload));
-    const un2 = listen<string>("notice", (e) => toast(e.payload));
+    const un2 = listen<string>("notice", (e) => toast(tNotice(e.payload)));
+    void api.setLabels(Object.fromEntries(TRAY_KEYS.map((k) => [k, t(k)])));
     // Sugerencias: abrís un juego y hay presets de la comunidad para él
     const asked = new Set<string>();
     const un3 = listen<string>("foreground", async (e) => {
@@ -95,12 +97,12 @@ export function App() {
       asked.add(proc);
       const n = await countForProcess(proc);
       if (!n) return;
-      const text = `${n} ${n === 1 ? "preset" : "presets"} de la comunidad para ${e.payload}`;
-      toast(text, "info", { label: "Ver", run: () => { setGalleryQuery(proc); setPage("community"); void getCurrentWindow().show(); } });
+      const text = (n === 1 ? t("1 preset de la comunidad para {game}", { game: e.payload }) : t("{n} presets de la comunidad para {game}", { n, game: e.payload }));
+      toast(text, "info", { label: t("Ver"), run: () => { setGalleryQuery(proc); setPage("community"); void getCurrentWindow().show(); } });
       if (!(await getCurrentWindow().isVisible()) || !(await getCurrentWindow().isFocused())) {
         try {
           if (!(await isPermissionGranted())) await requestPermission();
-          sendNotification({ title: "OpenGamma", body: `${text}. Abrí OpenGamma → Comunidad para probarlos.` });
+          sendNotification({ title: "OpenGamma", body: t("{text}. Abrí OpenGamma → Comunidad para probarlos.", { text }) });
         } catch { /* sin notificaciones del sistema */ }
       }
     });
@@ -120,11 +122,11 @@ export function App() {
       try {
         const up = await check();
         if (!up) return;
-        toast(`Hay una versión nueva: ${up.version}`, "info", {
-          label: "Actualizar",
+        toast(t("Hay una versión nueva: {v}", { v: up.version }), "info", {
+          label: t("Actualizar"),
           run: async () => {
             asked = true;
-            toast("Descargando la actualización…");
+            toast(t("Descargando la actualización…"));
             await api.holdOriginal(true); // la pantalla vuelve a lo normal mientras se instala
             await up.downloadAndInstall();
             await relaunch();
@@ -132,9 +134,9 @@ export function App() {
         });
       } catch { /* sin internet o sin releases todavía */ }
     };
-    const t = setTimeout(() => void look(), 4000);
+    const tm = setTimeout(() => void look(), 4000);
     const iv = setInterval(() => void look(), 6 * 3600 * 1000);
-    return () => { clearTimeout(t); clearInterval(iv); };
+    return () => { clearTimeout(tm); clearInterval(iv); };
   }, [toast]);
 
   // Ctrl+1..5 cambia de página
@@ -180,7 +182,7 @@ export function App() {
             </AnimatePresence>
           </main>
           <StatusBar />
-          <Toasts toasts={toasts} dismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
+          <Toasts toasts={toasts} dismiss={(id) => setToasts((ts) => ts.filter((x) => x.id !== id))} />
         </div>
       </AppCtx.Provider>
     </MotionConfig>
@@ -209,23 +211,22 @@ function TitleBar({ page, setPage }: { page: PageId; setPage: (p: PageId) => voi
         })}
       </nav>
       <div className="tb-fill" data-tauri-drag-region />
-      <motion.button className="gear" data-on={page === "settings"} whileTap={{ scale: 0.92 }} onClick={() => setPage(page === "settings" ? "color" : "settings")} title="Ajustes" aria-label="Ajustes">
+      <motion.button className="gear" data-on={page === "settings"} whileTap={{ scale: 0.92 }} onClick={() => setPage(page === "settings" ? "color" : "settings")} title={t("Ajustes")} aria-label={t("Ajustes")}>
         <motion.span animate={{ rotate: page === "settings" ? 90 : 0 }} transition={spring} style={{ display: "flex" }}>
           <Icon d={ICONS.gear} size={15} />
         </motion.span>
       </motion.button>
-      <motion.button className="donate" whileTap={{ scale: 0.95 }} onClick={() => void api.donate()} title="OpenGamma es gratis. Si te sirve, podés apoyarlo.">
+      <motion.button className="donate" whileTap={{ scale: 0.95 }} onClick={() => void api.donate()} title={t("OpenGamma es gratis. Si te sirve, podés apoyarlo.")}>
         <Icon d={ICONS.heart} size={13} />
-        Donar
-      </motion.button>
+        {t("Donar")}</motion.button>
       <div className="winctl">
-        <button onClick={() => void win.minimize()} aria-label="Minimizar">
+        <button onClick={() => void win.minimize()} aria-label={t("Minimizar")}>
           <Icon d={ICONS.min} size={14} />
         </button>
-        <button onClick={() => void win.toggleMaximize()} aria-label="Maximizar">
+        <button onClick={() => void win.toggleMaximize()} aria-label={t("Maximizar")}>
           <Icon d={ICONS.max} size={12} />
         </button>
-        <button className="winctl-close" onClick={() => void win.close()} aria-label="Cerrar a la bandeja" title="Sigue funcionando en la bandeja">
+        <button className="winctl-close" onClick={() => void win.close()} aria-label={t("Cerrar a la bandeja")} title={t("Sigue funcionando en la bandeja")}>
           <Icon d={ICONS.close} size={14} />
         </button>
       </div>
@@ -239,10 +240,10 @@ function StatusBar() {
   const { snap, eff, nightK } = useApp();
   const monitorLabel = snap.config.monitor
     ? `Monitor ${Math.max(1, snap.monitors.findIndex((m) => m.device === snap.config.monitor) + 1)}`
-    : snap.monitors.length > 1 ? `${snap.monitors.length} monitores` : "Tu monitor";
-  const what = snap.selectedPreset ?? "Personalizado";
+    : snap.monitors.length > 1 ? `${snap.monitors.length} monitores` : t("Tu monitor");
+  const what = snap.selectedPreset ? t(snap.selectedPreset) : t("Personalizado");
   const bits = [
-    snap.config.nightMode && `Luz azul ${Math.round(((6500 - snap.config.nightTemperature) / 4600) * 100)}%`,
+    snap.config.nightMode && t("Luz azul {p}%", { p: Math.round(((6500 - snap.config.nightTemperature) / 4600) * 100) }),
     snap.config.dim > 0 && `Atenuado ${Math.round(snap.config.dim)}%`,
   ].filter(Boolean) as string[];
   return (
@@ -267,7 +268,7 @@ function StatusBar() {
       ))}
       <span className="status-fill" data-tauri-drag-region />
       <span className="status-mono">{monitorLabel}</span>
-      <span className="status-mono">{snap.unlocked ? "Rango completo" : "Rango de Windows"}</span>
+      <span className="status-mono">{snap.unlocked ? t("Rango completo") : t("Rango de Windows")}</span>
     </footer>
   );
 }

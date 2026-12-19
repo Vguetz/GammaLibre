@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 
 export type ColorSettings = {
@@ -82,6 +83,7 @@ export const api = {
   setEye: (nightMode: boolean, nightTemperature: number, dim: number) =>
     invoke<Snapshot>("set_eye", { nightMode, nightTemperature, dim }),
   setMonitor: (monitor: string | null) => invoke<Snapshot>("set_monitor", { monitor }),
+  setLabels: (labels: Record<string, string>) => invoke<void>("set_labels", { labels }),
   savePreset: (name: string) => invoke<Snapshot>("save_preset", { name }),
   deletePreset: (name: string) => invoke<Snapshot>("delete_preset", { name }),
   setProfiles: (enabled: boolean, profiles: GameProfile[]) => invoke<Snapshot>("set_profiles", { enabled, profiles }),
@@ -230,9 +232,9 @@ export function prettyKey(k: string) {
   if (/^Key[A-Z]$/.test(k)) return k.slice(3);
   if (/^Numpad\d$/.test(k)) return "Num " + k.slice(6);
   if (k === "Super") return "Win";
-  if (k === "Mouse3") return "Rueda";
-  if (k === "Mouse4") return "Mouse atrás";
-  if (k === "Mouse5") return "Mouse adelante";
+  if (k === "Mouse3") return t("Rueda");
+  if (k === "Mouse4") return t("Mouse atrás");
+  if (k === "Mouse5") return t("Mouse adelante");
   return k;
 }
 
@@ -253,8 +255,8 @@ export function gestureFromEvent(e: KeyLike): { mods: string[]; key: string | nu
 }
 
 export function actionLabel(a: string) {
-  if (a === "reset") return "Restablecer colores";
-  if (a === "night") return "Modo noche";
+  if (a === "reset") return t("Restablecer colores");
+  if (a === "night") return t("Modo noche");
   if (a.startsWith("preset:")) return a.slice(7);
   return a;
 }

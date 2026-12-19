@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 import type { User } from "@supabase/supabase-js";
 import { DEFAULTS, type ColorSettings } from "./api";
@@ -74,7 +75,7 @@ async function ensureSession(): Promise<User> {
   const { data } = await supabase.auth.getSession();
   if (data.session) return data.session.user;
   const { data: anon, error } = await supabase.auth.signInAnonymously();
-  if (error || !anon.user) throw new Error(error?.message ?? "No se pudo crear la sesión");
+  if (error || !anon.user) throw new Error(error?.message ?? t("No se pudo crear la sesión"));
   return anon.user;
 }
 
@@ -112,14 +113,14 @@ function b64ToBytes(b64: string) {
 async function uploadShots(shots: { before: string; after: string }) {
   const { data } = await supabase.auth.getUser();
   const uid = data.user?.id;
-  if (!uid) throw new Error("Iniciá sesión con Discord para subir capturas");
+  if (!uid) throw new Error(t("Iniciá sesión con Discord para subir capturas"));
   const stamp = Date.now().toString(36);
   const paths = { before: `${uid}/${stamp}-antes.jpg`, after: `${uid}/${stamp}-despues.jpg` };
   for (const k of ["before", "after"] as const) {
     const { error } = await supabase.storage
       .from("preset-shots")
       .upload(paths[k], b64ToBytes(shots[k]), { contentType: "image/jpeg", upsert: false });
-    if (error) throw new Error("No se pudo subir la captura: " + error.message);
+    if (error) throw new Error(t("No se pudo subir la captura: ") + error.message);
   }
   return paths;
 }
@@ -157,7 +158,7 @@ export function accountOf(user: User | null | undefined): Account {
   const m = user.user_metadata ?? {};
   return {
     id: user.id,
-    name: m.custom_claims?.global_name ?? m.full_name ?? m.name ?? m.user_name ?? "Vos",
+    name: m.custom_claims?.global_name ?? m.full_name ?? m.name ?? m.user_name ?? t("Vos"),
     avatar: m.avatar_url ?? null,
   };
 }
@@ -170,8 +171,11 @@ export async function signInWithDiscord() {
     provider: "discord",
     options: { redirectTo: REDIRECT, skipBrowserRedirect: true, scopes: "identify" },
   });
-  if (error || !data.url) throw new Error(error?.message ?? "No se pudo iniciar el login");
-  const code = await invoke<string>("oauth_signin", { url: data.url });
+  if (error || !data.url) throw new Error(error?.message ?? t("No se pudo iniciar el login"));
+  const code = await invoke<string>("oauth_signin", {
+    url: data.url,
+    texts: [t("Listo"), t("Ya podés volver a OpenGamma."), t("No se pudo iniciar sesión"), t("Volvé a OpenGamma y probá de nuevo.")],
+  });
   const { error: e2 } = await supabase.auth.exchangeCodeForSession(code);
   if (e2) throw new Error(e2.message);
 }
@@ -186,7 +190,7 @@ export type CloudData = { presets: unknown; profiles: unknown; hotkeys: unknown;
 
 export async function cloudSave(data: Omit<CloudData, "savedAt">) {
   const { data: u } = await supabase.auth.getUser();
-  if (!u.user || u.user.is_anonymous) throw new Error("Iniciá sesión con Discord para guardar en la nube");
+  if (!u.user || u.user.is_anonymous) throw new Error(t("Iniciá sesión con Discord para guardar en la nube"));
   const payload = { ...data, savedAt: new Date().toISOString() };
   const { error } = await supabase.from("user_configs").upsert({ user_id: u.user.id, data: payload });
   if (error) throw new Error(error.message);
@@ -195,7 +199,7 @@ export async function cloudSave(data: Omit<CloudData, "savedAt">) {
 
 export async function cloudLoad(): Promise<CloudData | null> {
   const { data: u } = await supabase.auth.getUser();
-  if (!u.user || u.user.is_anonymous) throw new Error("Iniciá sesión con Discord");
+  if (!u.user || u.user.is_anonymous) throw new Error(t("Iniciá sesión con Discord"));
   const { data, error } = await supabase.from("user_configs").select("data").eq("user_id", u.user.id).maybeSingle();
   if (error) throw new Error(error.message);
   return (data?.data as CloudData) ?? null;

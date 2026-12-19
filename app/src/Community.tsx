@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, rampGradient, sameSettings, withDefaults, type ColorSettings } from "./api";
@@ -12,9 +13,9 @@ import { ICONS, Icon, Seg, Select, spring } from "./components/bits";
 import { supabase } from "./supabase";
 
 const SORTS: { value: Sort; label: string }[] = [
-  { value: "top", label: "Populares" },
-  { value: "new", label: "Nuevos" },
-  { value: "downloads", label: "Más usados" },
+  { value: "top", label: t("Populares") },
+  { value: "new", label: t("Nuevos") },
+  { value: "downloads", label: t("Más usados") },
 ];
 
 const same = (a: ColorSettings, b: ColorSettings) => sameSettings(a, b);
@@ -104,7 +105,7 @@ export function CommunityPage() {
     await api.setSettings(p.settings);
     setSnap(await api.savePreset(name));
     original.current = null;
-    toast(`"${name}" quedó en tus presets`);
+    toast(t("\"{name}\" quedó en tus presets", { name }));
     void recordDownload(p.id).then(() =>
       setItems((list) => list?.map((x) => (x.id === p.id ? { ...x, downloads: x.downloads + 1 } : x)) ?? null),
     ).catch(() => {});
@@ -119,7 +120,7 @@ export function CommunityPage() {
     try {
       await vote(p.id, on);
     } catch (e) {
-      toast("No se pudo votar: " + (e as Error).message, "warn");
+      toast(t("No se pudo votar: ") + (e as Error).message, "warn");
       load();
       void myVotes().then(setVotes);
     }
@@ -131,14 +132,14 @@ export function CommunityPage() {
         <motion.div className="gal-top" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
           <div className="field search">
             <Icon d={ICONS.search} size={14} className="search-icon" />
-            <input placeholder="Buscar por juego, nombre o autor" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input placeholder={t("Buscar por juego, nombre o autor")} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <Seg small value={sort} options={SORTS} onChange={setSort} />
         </motion.div>
 
         {games.length > 0 && (
           <motion.div className="chips" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.04 }}>
-            {[{ k: null as string | null, label: "Todos" }, ...games.map(([k, v]) => ({ k, label: v.label }))].map((c) => (
+            {[{ k: null as string | null, label: t("Todos") }, ...games.map(([k, v]) => ({ k, label: v.label }))].map((c) => (
               <button key={c.k ?? "all"} className="chip" data-on={game === c.k} onClick={() => setGame(c.k)}>
                 {game === c.k && <motion.i layoutId="chip-pill" className="chip-pill" transition={spring} />}
                 <span>{c.label}</span>
@@ -149,9 +150,9 @@ export function CommunityPage() {
 
         {failed ? (
           <div className="gal-empty">
-            <b>No se pudo cargar la comunidad</b>
+            <b>{t("No se pudo cargar la comunidad")}</b>
             <span>{failed}</span>
-            <button className="btn btn-sm" onClick={load}>Reintentar</button>
+            <button className="btn btn-sm" onClick={load}>{t("Reintentar")}</button>
           </div>
         ) : items === null ? (
           <div className="cgrid">
@@ -159,8 +160,8 @@ export function CommunityPage() {
           </div>
         ) : shown.length === 0 ? (
           <div className="gal-empty">
-            <b>{search ? "Nada con esa búsqueda" : "Todavía no hay presets acá"}</b>
-            <span>Podés ser el primero en publicar uno.</span>
+            <b>{search ? t("Nada con esa búsqueda") : t("Todavía no hay presets acá")}</b>
+            <span>{t("Podés ser el primero en publicar uno.")}</span>
           </div>
         ) : (
           <div className="cgrid">
@@ -188,14 +189,13 @@ export function CommunityPage() {
                       <AnimatePresence>
                         {on && previewing && (
                           <motion.em initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
-                            en tu pantalla
-                          </motion.em>
+                            {t("en tu pantalla")}</motion.em>
                         )}
                       </AnimatePresence>
                     </span>
-                    <span className="ccard-name">{p.name}</span>
+                    <span className="ccard-name">{p.official ? t(p.name) : p.name}</span>
                     <span className="ccard-meta">
-                      <span>{p.game ?? "General"}</span>
+                      <span>{p.game ?? t("General")}</span>
                       <span className="ccard-stats">
                         <span data-on={votes.has(p.id) || undefined}>▲ {p.votes}</span>
                         <span>↓ {p.downloads}</span>
@@ -214,7 +214,7 @@ export function CommunityPage() {
         <AccountRow account={account} />
         <AnimatePresence mode="popLayout" initial={false}>
           {publishing ? (
-            <Publish key="pub" account={account} onDone={(p) => { setPublishing(false); if (p) { setItems((l) => [p, ...(l ?? [])]); toast(`"${p.name}" publicado`); } }} />
+            <Publish key="pub" account={account} onDone={(p) => { setPublishing(false); if (p) { setItems((l) => [p, ...(l ?? [])]); toast(t("\"{name}\" publicado", { name: p.name })); } }} />
           ) : current ? (
             <Detail
               key={current.id}
@@ -226,21 +226,20 @@ export function CommunityPage() {
               onSave={() => void save(current)}
               onRestore={restore}
               onRetry={() => setEff(current.settings)}
-              onRemoved={() => { setItems((l) => l?.filter((x) => x.id !== current.id) ?? null); restore(); toast("Preset borrado"); }}
-              onReported={() => toast("Gracias, lo vamos a revisar")}
+              onRemoved={() => { setItems((l) => l?.filter((x) => x.id !== current.id) ?? null); restore(); toast(t("Preset borrado")); }}
+              onReported={() => toast(t("Gracias, lo vamos a revisar"))}
             />
           ) : (
             <motion.div key="intro" className="gal-intro" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={spring}>
-              <b>Probá antes de guardar</b>
-              <p>Tocá cualquier preset y se aplica en tu pantalla al instante. Si te gusta lo guardás; si no, volvés a lo tuyo con un clic.</p>
+              <b>{t("Probá antes de guardar")}</b>
+              <p>{t("Tocá cualquier preset y se aplica en tu pantalla al instante. Si te gusta lo guardás; si no, volvés a lo tuyo con un clic.")}</p>
             </motion.div>
           )}
         </AnimatePresence>
         {!publishing && (
           <motion.button className="btn publish-btn" whileTap={{ scale: 0.97 }} onClick={() => setPublishing(true)}>
             <Icon d={ICONS.upload} size={14} />
-            Publicar un preset
-          </motion.button>
+            {t("Publicar un preset")}</motion.button>
         )}
       </aside>
     </div>
@@ -266,8 +265,8 @@ function Detail(p: {
         </div>
       )}
       <div className="detail-head">
-        <h2>{x.name}</h2>
-        <motion.button className="vote" data-on={p.voted} whileTap={{ scale: 0.88 }} onClick={p.onVote} title={p.voted ? "Sacar voto" : "Votar"}>
+        <h2>{x.official ? t(x.name) : x.name}</h2>
+        <motion.button className="vote" data-on={p.voted} whileTap={{ scale: 0.88 }} onClick={p.onVote} title={p.voted ? t("Sacar voto") : t("Votar")}>
           <motion.span key={String(p.voted)} initial={{ y: p.voted ? 6 : -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring}>▲</motion.span>
           <span className="vote-n">{x.votes}</span>
         </motion.button>
@@ -275,40 +274,39 @@ function Detail(p: {
       <div className="detail-meta">
         {x.author_avatar ? <img src={x.author_avatar} alt="" /> : <i className="avatar-ph">{x.author_name[0]}</i>}
         <span>{x.author_name}</span>
-        {x.official && <em className="tag">oficial</em>}
+        {x.official && <em className="tag">{t("oficial")}</em>}
         <span className="dot">·</span>
-        <span>{x.game ?? "General"}</span>
+        <span>{x.game ?? t("General")}</span>
       </div>
-      {x.description && <p className="detail-desc">{x.description}</p>}
+      {x.description && <p className="detail-desc">{x.official ? t(x.description) : x.description}</p>}
       <div className="detail-nums">
-        <span>gamma <b>{x.settings.gamma.toFixed(2)}</b></span>
-        <span>contraste <b>{x.settings.contrast > 0 ? "+" : ""}{Math.round(x.settings.contrast)}</b></span>
-        <span>brillo <b>{x.settings.brightness > 0 ? "+" : ""}{Math.round(x.settings.brightness)}</b></span>
-        <span>negros <b>{Math.round(x.settings.blackLift)}%</b></span>
-        <span>temp <b>{Math.round(x.settings.temperature)}K</b></span>
-        {Math.abs(x.settings.vibrance - 50) > 0.5 && <span>vibrance <b>{Math.round(x.settings.vibrance)}%</b></span>}
-        {Math.abs(x.settings.exposure) > 0.005 && <span>exposición <b>{x.settings.exposure.toFixed(2)}</b></span>}
-        {x.settings.filter !== "none" && <span>filtro <b>{x.settings.filter}</b></span>}
+        <span>{t("gamma")}{" "}<b>{x.settings.gamma.toFixed(2)}</b></span>
+        <span>{t("contraste")}{" "}<b>{x.settings.contrast > 0 ? "+" : ""}{Math.round(x.settings.contrast)}</b></span>
+        <span>{t("brillo")}{" "}<b>{x.settings.brightness > 0 ? "+" : ""}{Math.round(x.settings.brightness)}</b></span>
+        <span>{t("negros")}{" "}<b>{Math.round(x.settings.blackLift)}%</b></span>
+        <span>{t("temp")}{" "}<b>{Math.round(x.settings.temperature)}{t("K")}</b></span>
+        {Math.abs(x.settings.vibrance - 50) > 0.5 && <span>{t("vibrance")}{" "}<b>{Math.round(x.settings.vibrance)}%</b></span>}
+        {Math.abs(x.settings.exposure) > 0.005 && <span>{t("exposición")}{" "}<b>{x.settings.exposure.toFixed(2)}</b></span>}
+        {x.settings.filter !== "none" && <span>{t("filtro")}{" "}<b>{x.settings.filter}</b></span>}
         <span>↓ <b>{x.downloads}</b></span>
       </div>
 
       <div className="detail-actions">
         <motion.button className="btn btn-primary" whileTap={{ scale: 0.97 }} onClick={p.onSave}>
           <Icon d={ICONS.plus} size={14} />
-          Guardar en mis presets
-        </motion.button>
+          {t("Guardar en mis presets")}</motion.button>
         {p.previewing ? (
-          <motion.button className="btn" whileTap={{ scale: 0.97 }} onClick={p.onRestore}>Volver a lo mío</motion.button>
+          <motion.button className="btn" whileTap={{ scale: 0.97 }} onClick={p.onRestore}>{t("Volver a lo mío")}</motion.button>
         ) : (
-          <motion.button className="btn" whileTap={{ scale: 0.97 }} onClick={p.onRetry}>Probar de nuevo</motion.button>
+          <motion.button className="btn" whileTap={{ scale: 0.97 }} onClick={p.onRetry}>{t("Probar de nuevo")}</motion.button>
         )}
         <motion.button
           className="btn"
           whileTap={{ scale: 0.97 }}
-          title="Copiar código para compartir"
+          title={t("Copiar código para compartir")}
           onClick={async () => {
             await navigator.clipboard.writeText(await encodeShare(x.name, withDefaults(x.settings)));
-            toast("Código copiado");
+            toast(t("Código copiado"));
           }}
         >
           <Icon d={ICONS.paste} size={14} />
@@ -319,8 +317,8 @@ function Detail(p: {
         <AnimatePresence mode="popLayout" initial={false}>
           {confirm ? (
             <motion.div key="c" className="confirm" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={spring}>
-              <span>{confirm === "delete" ? "¿Borrar tu preset?" : "¿Reportar este preset?"}</span>
-              <button className="ghost-btn" onClick={() => setConfirm(null)}>No</button>
+              <span>{confirm === "delete" ? t("¿Borrar tu preset?") : t("¿Reportar este preset?")}</span>
+              <button className="ghost-btn" onClick={() => setConfirm(null)}>{t("No")}</button>
               <button
                 className="ghost-btn danger"
                 onClick={async () => {
@@ -333,17 +331,14 @@ function Detail(p: {
                   setConfirm(null);
                 }}
               >
-                Sí
-              </button>
+                {t("Sí")}</button>
             </motion.div>
           ) : p.own ? (
             <motion.button key="d" className="ghost-btn" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setConfirm("delete")}>
-              <Icon d={ICONS.trash} size={12} /> Borrar
-            </motion.button>
+              <Icon d={ICONS.trash} size={12} /> {t("Borrar")}</motion.button>
           ) : !x.official ? (
             <motion.button key="r" className="ghost-btn" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setConfirm("report")}>
-              <Icon d={ICONS.flag} size={12} /> Reportar
-            </motion.button>
+              <Icon d={ICONS.flag} size={12} /> {t("Reportar")}</motion.button>
           ) : null}
         </AnimatePresence>
       </div>
@@ -361,7 +356,7 @@ function AccountRow({ account }: { account: Account }) {
       <div className="acct">
         {account.avatar ? <img src={account.avatar} alt="" /> : <i className="avatar-ph">{account.name[0]}</i>}
         <span>{account.name}</span>
-        <button className="ghost-btn" onClick={() => void signOut()}>Salir</button>
+        <button className="ghost-btn" onClick={() => void signOut()}>{t("Salir")}</button>
       </div>
     );
   return (
@@ -373,7 +368,7 @@ function AccountRow({ account }: { account: Account }) {
         setBusy(true);
         try {
           await signInWithDiscord();
-          toast("Sesión iniciada");
+          toast(t("Sesión iniciada"));
         } catch (e) {
           toast(String((e as Error).message ?? e), "warn");
         }
@@ -381,7 +376,7 @@ function AccountRow({ account }: { account: Account }) {
       }}
     >
       {busy ? <span className="spinner" /> : <Icon d={ICONS.discord} size={15} />}
-      {busy ? "Esperando a Discord…" : "Entrar con Discord"}
+      {busy ? t("Esperando a Discord…") : t("Entrar con Discord")}
     </motion.button>
   );
 }
@@ -390,7 +385,7 @@ function AccountRow({ account }: { account: Account }) {
 
 function Publish({ account, onDone }: { account: Account; onDone: (p: CommunityPreset | null) => void }) {
   const { snap, eff, toast } = useApp();
-  const opts = [{ value: "__now", label: "Lo que tengo ahora" }, ...snap.config.presets.filter((p) => p.name !== "Normal").map((p) => ({ value: p.name, label: p.name }))];
+  const opts = [{ value: "__now", label: t("Lo que tengo ahora") }, ...snap.config.presets.filter((p) => p.name !== "Normal").map((p) => ({ value: p.name, label: p.name }))];
   const [src, setSrc] = useState(snap.selectedPreset && snap.selectedPreset !== "Normal" ? snap.selectedPreset : "__now");
   const [name, setName] = useState(src === "__now" ? "" : src);
   const [game, setGame] = useState(snap.activeProfile ?? "");
@@ -423,52 +418,52 @@ function Publish({ account, onDone }: { account: Account; onDone: (p: CommunityP
       transition={spring}
       onSubmit={async (e) => {
         e.preventDefault();
-        if (!name.trim()) return toast("Ponele un nombre", "warn");
+        if (!name.trim()) return toast(t("Ponele un nombre"), "warn");
         setBusy(true);
         try {
           onDone(await publish({ name, game, description: desc, settings, process: process.replace(/\.exe$/i, ""), shots }));
         } catch (err) {
-          toast("No se pudo publicar: " + (err as Error).message, "warn");
+          toast(t("No se pudo publicar: ") + (err as Error).message, "warn");
         }
         setBusy(false);
       }}
     >
       <div className="pub-head">
-        <b>Publicar</b>
-        <button type="button" className="ghost-btn" onClick={() => onDone(null)}>Cancelar</button>
+        <b>{t("Publicar")}</b>
+        <button type="button" className="ghost-btn" onClick={() => onDone(null)}>{t("Cancelar")}</button>
       </div>
       <span className="pub-swatch" style={{ background: rampGradient(settings, null, 0, 14) }} />
-      <label>Qué preset</label>
+      <label>{t("Qué preset")}</label>
       <Select value={src} options={opts} onChange={(v) => { setSrc(v); if (v !== "__now") setName(v); }} />
-      <label>Nombre</label>
-      <div className="field"><input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej: Ver enemigos en Dust" /></div>
-      <label>Juego</label>
+      <label>{t("Nombre")}</label>
+      <div className="field"><input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("Ej: Ver enemigos en Dust")} /></div>
+      <label>{t("Juego")}</label>
       <div className="field"><input maxLength={40} value={game} onChange={(e) => setGame(e.target.value)} placeholder="Ej: CS2 (vacío = general)" /></div>
-      <label>Proceso del juego <span className="opt">para sugerirlo cuando lo abran</span></label>
-      <div className="field"><input maxLength={60} value={process} onChange={(e) => setProcess(e.target.value)} placeholder="Ej: cs2 (el .exe, sin la extensión)" /></div>
-      <label>Captura antes / después <span className="opt">opcional</span></label>
+      <label>{t("Proceso del juego")}{" "}<span className="opt">{t("para sugerirlo cuando lo abran")}</span></label>
+      <div className="field"><input maxLength={60} value={process} onChange={(e) => setProcess(e.target.value)} placeholder={t("Ej: cs2 (el .exe, sin la extensión)")} /></div>
+      <label>{t("Captura antes / después")}{" "}<span className="opt">{t("opcional")}</span></label>
       {shots ? (
         <div className="pub-shots">
-          <img src={`data:image/jpeg;base64,${shots.before}`} alt="Antes" />
-          <img src={`data:image/jpeg;base64,${shots.after}`} alt="Después" />
-          <button type="button" className="ghost-btn" onClick={() => setShots(null)}>Quitar</button>
+          <img src={`data:image/jpeg;base64,${shots.before}`} alt={t("Antes")} />
+          <img src={`data:image/jpeg;base64,${shots.after}`} alt={t("Después")} />
+          <button type="button" className="ghost-btn" onClick={() => setShots(null)}>{t("Quitar")}</button>
         </div>
       ) : (
         <motion.button type="button" className="btn" whileTap={{ scale: 0.97 }} onClick={() => void capture()} disabled={capturing != null}>
           <Icon d={ICONS.camera} size={14} />
-          {capturing != null ? `Pasá al juego… ${capturing}` : "Capturar pantalla"}
+          {capturing != null ? t("Pasá al juego… {s}", { s: capturing }) : t("Capturar pantalla")}
         </motion.button>
       )}
-      <p className="pub-hint">La ventana se esconde unos segundos: poné el juego adelante. Se captura tu monitor principal y se calcula cómo se ve con el preset.</p>
-      <label>Descripción</label>
-      <div className="field area"><textarea maxLength={280} rows={3} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Para qué sirve, en qué monitor lo probaste…" /></div>
+      <p className="pub-hint">{t("La ventana se esconde unos segundos: poné el juego adelante. Se captura tu monitor principal y se calcula cómo se ve con el preset.")}</p>
+      <label>{t("Descripción")}</label>
+      <div className="field area"><textarea maxLength={280} rows={3} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t("Para qué sirve, en qué monitor lo probaste…")} /></div>
       {account ? (
         <motion.button type="submit" className="btn btn-primary" whileTap={{ scale: 0.97 }} disabled={busy}>
           {busy ? <span className="spinner dark" /> : <Icon d={ICONS.upload} size={14} />}
-          Publicar como {account.name}
+          {t("Publicar como")}{" "}{account.name}
         </motion.button>
       ) : (
-        <p className="pub-note">Para publicar, entrá con Discord arriba. Así cada preset tiene autor y se frena el spam.</p>
+        <p className="pub-note">{t("Para publicar, entrá con Discord arriba. Así cada preset tiene autor y se frena el spam.")}</p>
       )}
     </motion.form>
   );
@@ -489,11 +484,11 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
       onPointerDown={(e) => { (e.target as HTMLElement).setPointerCapture(e.pointerId); at(e.clientX); }}
       onPointerMove={(e) => e.buttons && at(e.clientX)}
     >
-      <img src={after} alt="Con el preset" draggable={false} />
-      <img src={before} alt="Original" draggable={false} style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+      <img src={after} alt={t("Con el preset")} draggable={false} />
+      <img src={before} alt={t("Original")} draggable={false} style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
       <i className="ba-line" style={{ left: `${pos}%` }} />
-      <span className="ba-tag l">Original</span>
-      <span className="ba-tag r">Con el preset</span>
+      <span className="ba-tag l">{t("Original")}</span>
+      <span className="ba-tag r">{t("Con el preset")}</span>
     </div>
   );
 }

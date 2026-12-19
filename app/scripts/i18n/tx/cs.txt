@@ -1,0 +1,273 @@
+Kolečko
+Myš zpět
+Myš vpřed
+Obnovit barvy
+Noční režim
+Barva
+Komunita
+Hry
+1 preset komunity pro {game}
+Presety komunity pro {game}: {n}
+Zobrazit
+{text}. Otevři OpenGamma → Komunita a vyzkoušej je.
+Je dostupná nová verze: {v}
+Aktualizovat
+Stahuji aktualizaci…
+Nastavení
+OpenGamma je zdarma. Pokud ti pomáhá, můžeš ji podpořit.
+Přispět
+Minimalizovat
+Maximalizovat
+Zavřít do oznamovací oblasti
+Dál běží v oznamovací oblasti
+Tvůj monitor
+Vlastní
+Modré světlo {p} %
+Plný rozsah
+Rozsah Windows
+Oblíbené
+Nové
+Nejpoužívanější
+„{name}“ je ve tvých presetech
+Hlasování se nepovedlo:
+Hledat podle hry, názvu nebo autora
+Vše
+Komunitu se nepodařilo načíst
+Zkusit znovu
+Nic nenalezeno
+Zatím tu nejsou žádné presety
+Můžeš být první, kdo nějaký zveřejní.
+na tvé obrazovce
+Obecné
+„{name}“ zveřejněn
+Preset smazán
+Díky, podíváme se na to
+Vyzkoušej před uložením
+Klepni na libovolný preset a hned se použije na obrazovce. Když se ti líbí, ulož ho; když ne, jedním klikem se vrátíš ke svému.
+Zveřejnit preset
+Zrušit hlas
+Hlasovat
+oficiální
+gama
+kontrast
+jas
+černá
+tepl
+K
+vibrance
+expozice
+filtr
+Uložit do mých presetů
+Zpět k mému
+Zkusit znovu
+Kopírovat kód ke sdílení
+Kód zkopírován
+Smazat tvůj preset?
+Nahlásit tento preset?
+Ne
+Ano
+Smazat
+Nahlásit
+Odhlásit
+Přihlášeno
+Čekám na Discord…
+Přihlásit přes Discord
+Co mám teď
+Pojmenuj ho
+Zveřejnění se nepovedlo:
+Zveřejnit
+Zrušit
+Který preset
+Název
+Např.: Vidět nepřátele na Dust
+Hra
+Proces hry
+aby se nabídl při spuštění hry
+Např.: cs2 (soubor .exe bez přípony)
+Snímek před / po
+volitelné
+Před
+Po
+Odebrat
+Přepni do hry… {s}
+Zachytit obrazovku
+Okno se na pár sekund schová: dej hru do popředí. Zachytí se hlavní monitor a spočítáme, jak vypadá s presetem.
+Popis
+K čemu je, na jakém monitoru jsi ho zkoušel…
+Zveřejnit jako
+Pro zveřejnění se nahoře přihlas přes Discord. Každý preset tak má autora a omezí se spam.
+S presetem
+Originál
+Relaci se nepodařilo vytvořit
+Přihlas se přes Discord, abys mohl nahrát snímky
+Snímek se nepodařilo nahrát:
+Ty
+Přihlášení se nepodařilo spustit
+Hotovo
+Můžeš se vrátit do OpenGamma.
+Přihlášení se nepovedlo
+Vrať se do OpenGamma a zkus to znovu.
+Přihlas se přes Discord pro ukládání do cloudu
+Přihlas se přes Discord
+Aktivní profil: {game} → {preset}
+Preset:
+Otevřít OpenGamma
+♥ Přispět
+Normální
+Vidět ve tmě
+Kompetitivní
+Vysoký kontrast
+Teplý
+Studený
+Noční čtení
+Kontrast
+Barvy obnoveny
+Modré světlo zapnuto
+Modré světlo vypnuto
+Modré světlo zapnuto (plán)
+Modré světlo vypnuto (plán)
+Normální barvy obnoveny
+Žádný
+Černobílý: celá obrazovka v odstínech šedi.
+Protan
+Pro ty, kdo si pletou červenou (protanopie): odděluje červené od zelených.
+Deutan
+Pro ty, kdo si pletou zelenou (deuteranopie, nejčastější): odděluje zelené od červených.
+Tritan
+Pro ty, kdo si pletou modrou a žlutou (tritanopie).
+Křivka
+Porovnat
+Mezerník
+vstup
+výstup
+Zobrazují se původní barvy
+Rovná křivka
+Všechny rovné
+Klik: přidat bod · tažení: posunout · dvojklik: smazat
+Výstup
+Windows nepřijal tak extrémní hodnoty.
+Windows blokuje tak silné hodnoty.
+HDR je zapnuté.
+S HDR Windows ignoruje gamu: použije se expozice, jas, kontrast, barva, sytost a filtry. Gama, stíny, světla a křivky ne.
+Obnovit
+Světlo
+Expozice
+ EV
+Gama
+Jas
+Stíny
+Světla
+Zvednout černou
+Teplota
+Nádech
+Červená
+Zelená
+Modrá
+Jakákoli karta
+Sytost
+Vibrance
+Filtry
+Intenzita
+Dvojklik na ovladač ho vrátí na normální hodnotu.
+Preset
+LUT .cube
+Podobnost s původní LUT: {p} %
+Kód zkopírován: vlož ho na Discord, Reddit nebo kamkoli
+Kód presetu
+Vložit kód OG1-…
+Vložit kód
+Importovat LUT z DaVinci Resolve, Adobe atd.
+Importovat .cube
+Pro LUT filtr v OBS: stream vypadá jako tvoje obrazovka
+Exportovat .cube
+Presety
+OG1-…
+Vyzkoušet
+Už to vidíš na obrazovce
+Zahodit
+Uložit
+Uložit aktuální
+„{name}“ teď používá aktuální hodnoty
+Aktualizovat aktuálním
+Exportovat .cube (OBS)
+Modré světlo
+Teplý filtr pro odpočinek očí
+Obrazovka
+Ztlumit
+Automatické modré světlo
+Ručně
+Západ slunce
+Plán
+Dnes se zapne v
+a vypne v
+Dnes na tvém místě slunce nezapadá.
+Změnit polohu
+Zeměpisná šířka
+Zeměpisná délka
+Od
+Do
+Napiš název hry nebo vyber její .exe
+Vyber .exe hry
+Spustitelné soubory
+Když se hra dostane do popředí, použije se její preset. Při odchodu nebo Alt+Tab se vrátí obvyklé nastavení.
+Automatické přepínání
+Rozpozná otevřenou hru
+Název .exe, např.: cs2
+Najít .exe
+Přidat
+Zatím jsi nepřidal žádnou hru.
+.exe
+ve hře
+Stiskni klávesy nebo tlačítko myši…
+Klikni sem a stiskni klávesy
+Přepnout modré světlo
+Některou zkratku už používá jiný program
+Zkratky
+Fungují všude, i ve hře.
+Zatím nemáš žádné zkratky.
+Tuto kombinaci už používá jiný program
+používá se
+Hotovo. Restartuj počítač, aby se to projevilo
+Oprávnění správce bylo zrušeno
+Odemknout
+Jas monitoru
+Kontrast monitoru
+Ostrost
+Monitor změnu nepřijal
+Monitor (skutečná nastavení zařízení)
+Ptám se monitorů…
+Tvé monitory neodpovídají přes DDC/CI. Některé to mají v menu vypnuté (hledej „DDC/CI“ v nastavení monitoru).
+Cloud
+Ulož si presety, herní profily a zkratky do účtu (
+) a obnov je na jiném počítači.
+Naposledy uloženo:
+Přihlas se přes Discord a ulož presety, profily a zkratky do cloudu.
+Uloženo v cloudu
+Do cloudu jsi zatím nic neuložil
+Obnoveno z cloudu (uloženo {date})
+Obnovit
+Jazyk
+Automaticky použije jazyk Windows.
+Automaticky
+Změna se nepovedla:
+Spouštět s Windows
+Spustí se skrytě v oznamovací oblasti a použije tvoje barvy
+Windows omezuje, jak moc lze gamu měnit. Tohle limit odstraní. Vyžaduje oprávnění správce a jeden restart.
+Zapnuto
+Stream Deck
+Nainstaluj plugin OpenGamma (složka
+streamdeck
+) a přepínej presety, noční režim a měň gamu, jas nebo vibrance tlačítky a otočnými ovladači.
+OpenGamma 2.0
+Zdarma, nic zamčeného a žádné vkládání do her. Používá gama rampu Windows, takže funguje s jakoukoli grafickou kartou.
+Kód musí začínat OG1-
+Kód je neúplný nebo špatně zkopírovaný
+Sdílený preset
+Vrátit na normální hodnotu
+Vybrat
+Výraznější barvy bez změny jasu.
+Žlutější bílá, příjemná na dlouhé hraní.
+Modřejší a čistší bílá.
+Teplý a trochu tmavší na čtení v noci.
+Zvedne stíny, abys viděl nepřátele v tmavých místech, aniž by se zbytek vybledl.
+Víc gamy a kontrastu s trochu studenější bílou, aby se vše lépe četlo.
