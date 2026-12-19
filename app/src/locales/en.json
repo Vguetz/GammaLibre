@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "A bluer, crisper white.",
  "Cálido y un poco más oscuro para leer de noche.": "Warm and a little darker for reading at night.",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "Lifts the shadows so you can spot enemies in dark areas without washing out the rest.",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "More gamma and contrast, with a slightly cooler white so everything reads better."
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "More gamma and contrast, with a slightly cooler white so everything reads better.",
+ "Buscar actualizaciones": "Check for updates",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "Checks GitHub for a new version when the app opens and every 6 hours.",
+ "Sugerencias por juego": "Per-game suggestions",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "When you open a game, checks the gallery for presets for that game (the .exe name is sent).",
+ "Privacidad": "Privacy",
+ "Qué datos usa la app y cuándo se conecta a internet.": "What data the app uses and when it connects to the internet."
 }

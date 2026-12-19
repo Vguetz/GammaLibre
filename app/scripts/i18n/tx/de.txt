@@ -271,3 +271,9 @@ Ein bläulicheres, klareres Weiß.
 Warm und etwas dunkler zum Lesen in der Nacht.
 Hebt die Schatten an, damit du Gegner in dunklen Bereichen siehst, ohne den Rest auszuwaschen.
 Mehr Gamma und Kontrast mit einem etwas kühleren Weiß, damit alles besser lesbar ist.
+Nach Updates suchen
+Prüft beim Start und alle 6 Stunden auf GitHub, ob es eine neue Version gibt.
+Vorschläge pro Spiel
+Wenn du ein Spiel öffnest, wird in der Galerie nach Presets dafür gesucht (der Name der .exe wird gesendet).
+Datenschutz
+Welche Daten die App nutzt und wann sie sich mit dem Internet verbindet.

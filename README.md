@@ -63,6 +63,11 @@ Hasta la versión 2.1.0 la app se llamaba **OpenGamma** y se publicó bajo licen
 
 No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.
 
+### Privacidad y firma de código
+
+- [Política de privacidad](PRIVACY.md): qué datos usa la app y cuándo se conecta a internet.
+- [Code signing policy](CODE_SIGNING.md): cómo se compilan y firman las versiones.
+
 ### Nombre y logo
 
 La licencia cubre el código, no la marca. El nombre "GammaLibre" y el logo identifican la versión oficial: si publicás una versión modificada, usá otro nombre y otro logo, y no la presentes como la oficial. Podés decir que está basada en GammaLibre.

@@ -9,6 +9,8 @@ import {
 import { decodeShare, encodeShare } from "./share";
 import { accountOf, cloudLoad, cloudSave, signInWithDiscord, type Account } from "./gallery";
 import { supabase } from "./supabase";
+import { online, setOnline, PRIVACY_URL } from "./prefs";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useApp } from "./App";
 import { Curve, CurveEditor } from "./components/Curve";
 import { ICONS, Icon, Kbd, Seg, Select, Slider, Toggle, pop, spring } from "./components/bits";
@@ -1011,6 +1013,7 @@ export function SettingsPage() {
             onChange={(v) => setLang(v as Lang | "auto")}
           />
         </div>
+        <OnlineSettings />
         <Toggle
           on={snap.startup}
           onChange={(v) => void api.setStartup(v).then(setSnap).catch((e) => toast(t("No se pudo cambiar: ") + e, "warn"))}
@@ -1057,5 +1060,34 @@ export function SettingsPage() {
           {t("Donar")}</motion.button>
       </motion.div>
     </div>
+  );
+}
+
+/** Lo que la app hace en internet sin que se lo pidan: se puede apagar. */
+function OnlineSettings() {
+  const [updates, setUpdates] = useState(() => online("updates"));
+  const [suggest, setSuggest] = useState(() => online("suggest"));
+  return (
+    <>
+      <Toggle
+        on={updates}
+        onChange={(v) => { setOnline("updates", v); setUpdates(v); }}
+        title={t("Buscar actualizaciones")}
+        desc={t("Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.")}
+      />
+      <Toggle
+        on={suggest}
+        onChange={(v) => { setOnline("suggest", v); setSuggest(v); }}
+        title={t("Sugerencias por juego")}
+        desc={t("Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).")}
+      />
+      <div className="setting">
+        <div>
+          <b>{t("Privacidad")}</b>
+          <span>{t("Qué datos usa la app y cuándo se conecta a internet.")}</span>
+        </div>
+        <button className="btn btn-sm" onClick={() => void openUrl(PRIVACY_URL)}>{t("Ver")}</button>
+      </div>
+    </>
   );
 }

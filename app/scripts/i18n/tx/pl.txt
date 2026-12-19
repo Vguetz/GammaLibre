@@ -271,3 +271,9 @@ Bardziej niebieska, czystsza biel.
 Ciepły i trochę ciemniejszy do czytania nocą.
 Podnosi cienie, żeby widzieć wrogów w ciemnych miejscach bez rozmywania reszty.
 Więcej gammy i kontrastu, z nieco chłodniejszą bielą, żeby wszystko było czytelniejsze.
+Sprawdzaj aktualizacje
+Sprawdza na GitHubie, czy jest nowa wersja, przy uruchomieniu i co 6 godzin.
+Sugestie dla gier
+Po uruchomieniu gry sprawdza w galerii, czy są dla niej presety (wysyłana jest nazwa pliku .exe).
+Prywatność
+Jakich danych używa aplikacja i kiedy łączy się z internetem.

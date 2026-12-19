@@ -271,3 +271,9 @@ Modřejší a čistší bílá.
 Teplý a trochu tmavší na čtení v noci.
 Zvedne stíny, abys viděl nepřátele v tmavých místech, aniž by se zbytek vybledl.
 Víc gamy a kontrastu s trochu studenější bílou, aby se vše lépe četlo.
+Hledat aktualizace
+Při spuštění a každých 6 hodin zkontroluje na GitHubu, jestli je nová verze.
+Návrhy pro hry
+Když otevřeš hru, podívá se do galerie, jestli pro ni existují presety (odešle se název .exe).
+Soukromí
+Jaká data aplikace používá a kdy se připojuje k internetu.

@@ -74,6 +74,8 @@ const T = {
     ],
     footDonate: "GammaLibre es gratis. Si te sirve, podés apoyarlo.",
     license: "Software libre bajo licencia GPL v3. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.",
+    privacy: "Privacidad",
+    signing: "Política de firma (Code signing policy)",
   },
   en: {
     title: "GammaLibre — gamma, brightness and vibrance for gaming",
@@ -123,6 +125,8 @@ const T = {
     ],
     footDonate: "GammaLibre is free. If it helps you, you can support it.",
     license: "Free software under the GPL v3 license. Not affiliated with NVIDIA, AMD, Valve or any game.",
+    privacy: "Privacy",
+    signing: "Code signing policy",
   },
 } as const;
 
@@ -404,6 +408,10 @@ function Landing() {
             <a className="btn btn-primary" href={dlUrl}>{t.dlLong}</a>
           </div>
           <p className="lp-legal">{t.license} · {t.credit}</p>
+          <p className="lp-legal lp-links">
+            <a href={`https://github.com/${REPO}/blob/main/PRIVACY.md`}>{t.privacy}</a>
+            <a href={`https://github.com/${REPO}/blob/main/CODE_SIGNING.md`}>{t.signing}</a>
+          </p>
         </footer>
       </div>
     </MotionConfig>

@@ -271,3 +271,9 @@ Ett blåare, skarpare vitt.
 Varm och lite mörkare för läsning på natten.
 Lyfter skuggorna så att du ser fiender i mörka områden utan att resten blir urblekt.
 Mer gamma och kontrast, med ett lite kallare vitt så att allt blir lättare att läsa.
+Sök efter uppdateringar
+Kollar på GitHub om det finns en ny version när appen öppnas och var 6:e timme.
+Förslag per spel
+När du öppnar ett spel kollar den i galleriet om det finns presets för spelet (.exe-namnet skickas).
+Integritet
+Vilka data appen använder och när den ansluter till internet.

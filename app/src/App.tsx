@@ -7,6 +7,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { isPermissionGranted, requestPermission, sendNotification } from "@tauri-apps/plugin-notification";
 import { countForProcess } from "./gallery";
+import { online } from "./prefs";
 import { api, latest, rampGradient, type ColorSettings, type Snapshot } from "./api";
 import { ICONS, Icon, spring } from "./components/bits";
 import { CommunityPage } from "./Community";
@@ -93,7 +94,7 @@ export function App() {
     const asked = new Set<string>();
     const un3 = listen<string>("foreground", async (e) => {
       const proc = e.payload.toLowerCase();
-      if (asked.has(proc) || IGNORE.has(proc)) return;
+      if (!online("suggest") || asked.has(proc) || IGNORE.has(proc)) return;
       asked.add(proc);
       const n = await countForProcess(proc);
       if (!n) return;
@@ -118,7 +119,7 @@ export function App() {
   useEffect(() => {
     let asked = false;
     const look = async () => {
-      if (asked || import.meta.env.DEV) return;
+      if (asked || import.meta.env.DEV || !online("updates")) return;
       try {
         const up = await check();
         if (!up) return;

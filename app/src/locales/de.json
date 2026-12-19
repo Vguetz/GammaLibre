@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "Ein bläulicheres, klareres Weiß.",
  "Cálido y un poco más oscuro para leer de noche.": "Warm und etwas dunkler zum Lesen in der Nacht.",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "Hebt die Schatten an, damit du Gegner in dunklen Bereichen siehst, ohne den Rest auszuwaschen.",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Mehr Gamma und Kontrast mit einem etwas kühleren Weiß, damit alles besser lesbar ist."
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Mehr Gamma und Kontrast mit einem etwas kühleren Weiß, damit alles besser lesbar ist.",
+ "Buscar actualizaciones": "Nach Updates suchen",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "Prüft beim Start und alle 6 Stunden auf GitHub, ob es eine neue Version gibt.",
+ "Sugerencias por juego": "Vorschläge pro Spiel",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Wenn du ein Spiel öffnest, wird in der Galerie nach Presets dafür gesucht (der Name der .exe wird gesendet).",
+ "Privacidad": "Datenschutz",
+ "Qué datos usa la app y cuándo se conecta a internet.": "Welche Daten die App nutzt und wann sie sich mit dem Internet verbindet."
 }

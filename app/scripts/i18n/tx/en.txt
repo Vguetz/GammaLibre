@@ -271,3 +271,9 @@ A bluer, crisper white.
 Warm and a little darker for reading at night.
 Lifts the shadows so you can spot enemies in dark areas without washing out the rest.
 More gamma and contrast, with a slightly cooler white so everything reads better.
+Check for updates
+Checks GitHub for a new version when the app opens and every 6 hours.
+Per-game suggestions
+When you open a game, checks the gallery for presets for that game (the .exe name is sent).
+Privacy
+What data the app uses and when it connects to the internet.

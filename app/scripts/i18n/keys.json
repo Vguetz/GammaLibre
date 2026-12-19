@@ -271,5 +271,11 @@
 "Un blanco más azulado y nítido.",
 "Cálido y un poco más oscuro para leer de noche.",
 "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.",
-"Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor."
+"Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.",
+"Buscar actualizaciones",
+"Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.",
+"Sugerencias por juego",
+"Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).",
+"Privacidad",
+"Qué datos usa la app y cuándo se conecta a internet."
 ]

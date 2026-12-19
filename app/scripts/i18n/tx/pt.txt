@@ -271,3 +271,9 @@ Um branco mais azulado e nítido.
 Quente e um pouco mais escuro para ler à noite.
 Levanta as sombras para ver inimigos em áreas escuras sem lavar o resto.
 Mais gama e contraste, com um branco um pouco mais frio para que tudo fique mais legível.
+Procurar atualizações
+Verifica no GitHub se há uma nova versão ao abrir o app e a cada 6 horas.
+Sugestões por jogo
+Ao abrir um jogo, consulta na galeria se há presets para ele (o nome do .exe é enviado).
+Privacidade
+Quais dados o app usa e quando se conecta à internet.

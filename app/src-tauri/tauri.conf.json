@@ -51,7 +51,8 @@
       "nsis": {
         "installMode": "currentUser"
       }
-    }
+    },
+    "licenseFile": "installer/notice.txt"
   },
   "plugins": {
     "updater": {

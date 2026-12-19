@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "Een blauwer, scherper wit.",
  "Cálido y un poco más oscuro para leer de noche.": "Warm en iets donkerder om 's nachts te lezen.",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "Tilt de schaduwen op zodat je vijanden in donkere hoeken ziet zonder de rest te vervagen.",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Meer gamma en contrast, met een iets koeler wit zodat alles beter leesbaar is."
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Meer gamma en contrast, met een iets koeler wit zodat alles beter leesbaar is.",
+ "Buscar actualizaciones": "Naar updates zoeken",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "Kijkt bij het openen en elke 6 uur op GitHub of er een nieuwe versie is.",
+ "Sugerencias por juego": "Suggesties per game",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Als je een game opent, zoekt hij in de galerij naar presets voor die game (de naam van de .exe wordt verstuurd).",
+ "Privacidad": "Privacy",
+ "Qué datos usa la app y cuándo se conecta a internet.": "Welke gegevens de app gebruikt en wanneer hij verbinding maakt met internet."
 }

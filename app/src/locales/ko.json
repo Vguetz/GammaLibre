@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "더 푸르고 또렷한 흰색.",
  "Cálido y un poco más oscuro para leer de noche.": "밤에 읽기 좋게 따뜻하고 조금 더 어둡게.",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "그림자를 끌어올려 어두운 곳의 적을 보이게 하되 나머지는 바래지 않게 합니다.",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "감마와 대비를 높이고 흰색을 살짝 차갑게 해서 모든 것이 더 잘 보이게."
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "감마와 대비를 높이고 흰색을 살짝 차갑게 해서 모든 것이 더 잘 보이게.",
+ "Buscar actualizaciones": "업데이트 확인",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "앱을 열 때와 6시간마다 GitHub에서 새 버전이 있는지 확인합니다.",
+ "Sugerencias por juego": "게임별 추천",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "게임을 열면 갤러리에 그 게임용 프리셋이 있는지 확인합니다 (.exe 이름이 전송됩니다).",
+ "Privacidad": "개인정보",
+ "Qué datos usa la app y cuándo se conecta a internet.": "앱이 사용하는 데이터와 인터넷에 연결하는 시점."
 }

@@ -271,3 +271,9 @@ Un blanc plus bleuté et net.
 Chaud et un peu plus sombre pour lire la nuit.
 Relève les ombres pour voir les ennemis dans les zones sombres sans délaver le reste.
 Plus de gamma et de contraste, avec un blanc un peu plus froid pour que tout soit plus lisible.
+Rechercher les mises à jour
+Vérifie sur GitHub s'il existe une nouvelle version à l'ouverture de l'app et toutes les 6 heures.
+Suggestions par jeu
+Quand vous ouvrez un jeu, cherche dans la galerie des presets pour ce jeu (le nom du .exe est envoyé).
+Confidentialité
+Quelles données l'app utilise et quand elle se connecte à Internet.

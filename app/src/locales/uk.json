@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "Блакитніший і чіткіший білий.",
  "Cálido y un poco más oscuro para leer de noche.": "Теплий і трохи темніший для читання вночі.",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "Піднімає тіні, щоб бачити ворогів у темних місцях, не засвічуючи решту.",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Більше гами й контрасту та трохи холодніший білий, щоб усе читалося краще."
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "Більше гами й контрасту та трохи холодніший білий, щоб усе читалося краще.",
+ "Buscar actualizaciones": "Перевіряти оновлення",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "Перевіряє на GitHub наявність нової версії під час запуску й кожні 6 годин.",
+ "Sugerencias por juego": "Підказки для ігор",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Коли ви відкриваєте гру, шукає в галереї пресети для неї (надсилається ім'я .exe).",
+ "Privacidad": "Конфіденційність",
+ "Qué datos usa la app y cuándo se conecta a internet.": "Які дані використовує застосунок і коли він підключається до інтернету."
 }

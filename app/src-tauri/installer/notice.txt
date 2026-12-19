@@ -1,0 +1,23 @@
+﻿GammaLibre - Copyright (C) 2026 Vguetz
+
+LICENSE
+GammaLibre is free software under the GNU General Public License v3 (or any later version). You may use, study, modify and share it. Any copy or modified version you distribute must also be GPL v3, with its full source code. It comes WITH NO WARRANTY. Full text: https://www.gnu.org/licenses/gpl-3.0.html
+
+PRIVACY
+GammaLibre has no ads, no analytics and no telemetry. It connects to the internet on its own only to:
+- check GitHub for updates (when it opens and every 6 hours), and
+- ask the community gallery how many presets exist for the game you open (it sends the game's .exe name).
+Both can be turned off in Settings. The community gallery, Discord sign-in and cloud backup are used only when you choose to.
+Full privacy policy: https://github.com/Vguetz/GammaLibre/blob/main/PRIVACY.md
+
+------------------------------------------------------------
+
+LICENCIA
+GammaLibre es software libre bajo la GNU General Public License v3 (o cualquier versión posterior). Podés usarlo, estudiarlo, modificarlo y compartirlo. Toda copia o versión modificada que distribuyas tiene que ser también GPL v3, con su código completo. Se entrega SIN GARANTÍA.
+
+PRIVACIDAD
+GammaLibre no tiene publicidad, ni estadísticas, ni telemetría. Por su cuenta sólo se conecta a internet para:
+- buscar actualizaciones en GitHub (al abrirse y cada 6 horas), y
+- preguntarle a la galería de la comunidad cuántos presets hay para el juego que abrís (envía el nombre del .exe).
+Las dos cosas se pueden apagar en Ajustes. La galería, el login con Discord y la copia en la nube sólo se usan si vos lo elegís.
+Política de privacidad completa: https://github.com/Vguetz/GammaLibre/blob/main/PRIVACY.md

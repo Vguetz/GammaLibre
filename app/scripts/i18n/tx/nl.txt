@@ -271,3 +271,9 @@ Een blauwer, scherper wit.
 Warm en iets donkerder om 's nachts te lezen.
 Tilt de schaduwen op zodat je vijanden in donkere hoeken ziet zonder de rest te vervagen.
 Meer gamma en contrast, met een iets koeler wit zodat alles beter leesbaar is.
+Naar updates zoeken
+Kijkt bij het openen en elke 6 uur op GitHub of er een nieuwe versie is.
+Suggesties per game
+Als je een game opent, zoekt hij in de galerij naar presets voor die game (de naam van de .exe wordt verstuurd).
+Privacy
+Welke gegevens de app gebruikt en wanneer hij verbinding maakt met internet.

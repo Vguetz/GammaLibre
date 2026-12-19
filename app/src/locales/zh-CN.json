@@ -271,5 +271,11 @@
  "Un blanco más azulado y nítido.": "更偏蓝、更清爽的白色。",
  "Cálido y un poco más oscuro para leer de noche.": "温暖且稍暗，适合夜间阅读。",
  "Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.": "提亮阴影，看清暗处的敌人，同时不让其他部分发白。",
- "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "更高的伽马和对比度，白色稍冷一些，让一切更清晰易读。"
+ "Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.": "更高的伽马和对比度，白色稍冷一些，让一切更清晰易读。",
+ "Buscar actualizaciones": "检查更新",
+ "Se fija en GitHub si hay una versión nueva al abrir la app y cada 6 horas.": "在打开应用时以及每 6 小时在 GitHub 上检查是否有新版本。",
+ "Sugerencias por juego": "按游戏推荐",
+ "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "打开游戏时，会在图库中查找该游戏的预设（会发送 .exe 名称）。",
+ "Privacidad": "隐私",
+ "Qué datos usa la app y cuándo se conecta a internet.": "应用使用哪些数据，以及何时连接互联网。"
 }

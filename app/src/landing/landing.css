@@ -87,3 +87,6 @@ html { scrollbar-color: #2a2a2e var(--bg); }
 .lp-foot .about { margin-top: 0; padding-top: 0; flex-wrap: wrap; }
 .lp-legal { margin-top: 18px; font: 450 11.5px var(--mono); color: var(--faint); }
 .lp-sliders .label { margin-bottom: 6px; }
+.lp-links { display: flex; gap: 18px; margin-top: 8px; }
+.lp-links a { text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
+.lp-links a:hover { color: var(--text); }

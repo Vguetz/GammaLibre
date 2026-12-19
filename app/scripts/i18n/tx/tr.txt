@@ -271,3 +271,9 @@ Daha mavimsi ve net bir beyaz.
 Gece okumak için sıcak ve biraz daha koyu.
 Gölgeleri kaldırır, karanlık bölgelerde düşmanları görürsün ama geri kalanı soluklaşmaz.
 Daha fazla gama ve kontrast, her şey daha iyi okunsun diye biraz daha soğuk bir beyazla.
+Güncellemeleri denetle
+Uygulama açıldığında ve 6 saatte bir GitHub'da yeni sürüm olup olmadığına bakar.
+Oyuna göre öneriler
+Bir oyun açtığında galeride o oyun için preset olup olmadığına bakar (.exe adı gönderilir).
+Gizlilik
+Uygulamanın hangi verileri kullandığı ve ne zaman internete bağlandığı.

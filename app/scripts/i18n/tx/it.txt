@@ -271,3 +271,9 @@ Un bianco più azzurro e nitido.
 Caldo e un po' più scuro per leggere di notte.
 Alza le ombre per vedere i nemici nelle zone buie senza slavare il resto.
 Più gamma e contrasto, con un bianco un po' più freddo perché tutto si legga meglio.
+Cerca aggiornamenti
+Controlla su GitHub se c'è una nuova versione all'avvio e ogni 6 ore.
+Suggerimenti per gioco
+Quando apri un gioco, cerca nella galleria preset per quel gioco (viene inviato il nome dell'.exe).
+Privacy
+Quali dati usa l'app e quando si connette a internet.
