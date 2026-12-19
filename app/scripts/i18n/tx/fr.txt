@@ -277,3 +277,16 @@ Suggestions par jeu
 Quand vous ouvrez un jeu, cherche dans la galerie des presets pour ce jeu (le nom du .exe est envoyé).
 Confidentialité
 Quelles données l'app utilise et quand elle se connecte à Internet.
+Ouvrir ou fermer le panneau en jeu
+Définissez un raccourci de comparaison dans Jeux → Raccourcis.
+Capture
+Capturer le jeu
+Fermer
+Avec vos réglages
+En jeu :
+Maintenir pour comparer
+Maintenez pour voir l'original
+Nouvelle capture
+Panneau en jeu
+Passez au jeu : la capture sera prise dans 3 secondes.
+Faites une capture du jeu pour comparer l'original avec vos réglages

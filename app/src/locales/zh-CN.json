@@ -277,5 +277,18 @@
  "Sugerencias por juego": "按游戏推荐",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "打开游戏时，会在图库中查找该游戏的预设（会发送 .exe 名称）。",
  "Privacidad": "隐私",
- "Qué datos usa la app y cuándo se conecta a internet.": "应用使用哪些数据，以及何时连接互联网。"
+ "Qué datos usa la app y cuándo se conecta a internet.": "应用使用哪些数据，以及何时连接互联网。",
+ "Abrir o cerrar el panel en el juego": "打开或关闭游戏内面板",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "在“游戏 → 快捷键”中设置对比快捷键。",
+ "Captura": "截图",
+ "Capturar juego": "截取游戏",
+ "Cerrar": "关闭",
+ "Con tus ajustes": "使用你的设置",
+ "En el juego:": "游戏中：",
+ "Mantener para comparar": "按住对比",
+ "Mantené para ver el original": "按住查看原图",
+ "Nueva captura": "新截图",
+ "Panel en el juego": "游戏内面板",
+ "Pasá al juego: la captura se saca en 3 segundos.": "切换到游戏：3 秒后截图。",
+ "Saca una captura del juego para comparar el original con tus ajustes": "截取游戏画面，对比原图与你的设置"
 }

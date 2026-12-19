@@ -277,5 +277,18 @@
  "Sugerencias por juego": "게임별 추천",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "게임을 열면 갤러리에 그 게임용 프리셋이 있는지 확인합니다 (.exe 이름이 전송됩니다).",
  "Privacidad": "개인정보",
- "Qué datos usa la app y cuándo se conecta a internet.": "앱이 사용하는 데이터와 인터넷에 연결하는 시점."
+ "Qué datos usa la app y cuándo se conecta a internet.": "앱이 사용하는 데이터와 인터넷에 연결하는 시점.",
+ "Abrir o cerrar el panel en el juego": "게임 내 패널 열기/닫기",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "게임 → 단축키에서 비교 단축키를 지정하세요.",
+ "Captura": "캡처",
+ "Capturar juego": "게임 캡처",
+ "Cerrar": "닫기",
+ "Con tus ajustes": "내 설정 적용",
+ "En el juego:": "게임 중:",
+ "Mantener para comparar": "눌러서 비교",
+ "Mantené para ver el original": "누르고 있으면 원본 표시",
+ "Nueva captura": "새 캡처",
+ "Panel en el juego": "게임 내 패널",
+ "Pasá al juego: la captura se saca en 3 segundos.": "게임으로 전환하세요. 3초 후 캡처됩니다.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "게임을 캡처해 원본과 내 설정을 비교합니다"
 }

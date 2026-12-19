@@ -277,3 +277,16 @@ Vorschläge pro Spiel
 Wenn du ein Spiel öffnest, wird in der Galerie nach Presets dafür gesucht (der Name der .exe wird gesendet).
 Datenschutz
 Welche Daten die App nutzt und wann sie sich mit dem Internet verbindet.
+In-Game-Panel öffnen oder schließen
+Lege unter Spiele → Tastenkürzel ein Kürzel zum Vergleichen fest.
+Aufnahme
+Spiel aufnehmen
+Schließen
+Mit deinen Einstellungen
+Im Spiel:
+Halten zum Vergleichen
+Halten, um das Original zu sehen
+Neue Aufnahme
+In-Game-Panel
+Wechsle ins Spiel: Die Aufnahme erfolgt in 3 Sekunden.
+Nimm einen Screenshot vom Spiel auf, um das Original mit deinen Einstellungen zu vergleichen

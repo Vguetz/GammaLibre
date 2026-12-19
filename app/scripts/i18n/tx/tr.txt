@@ -277,3 +277,16 @@ Oyuna göre öneriler
 Bir oyun açtığında galeride o oyun için preset olup olmadığına bakar (.exe adı gönderilir).
 Gizlilik
 Uygulamanın hangi verileri kullandığı ve ne zaman internete bağlandığı.
+Oyun içi paneli aç veya kapat
+Oyunlar → Kısayollar bölümünden karşılaştırma kısayolu ata.
+Görüntü
+Oyunu yakala
+Kapat
+Ayarlarınla
+Oyunda:
+Karşılaştırmak için basılı tut
+Orijinali görmek için basılı tut
+Yeni görüntü
+Oyun içi panel
+Oyuna geç: görüntü 3 saniye içinde alınacak.
+Orijinali ayarlarınla karşılaştırmak için oyundan görüntü al

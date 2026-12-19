@@ -75,3 +75,49 @@ pub fn shots(s: &ColorSettings) -> Result<(Vec<u8>, Vec<u8>), String> {
     };
     Ok((enc(&before)?, enc(&after)?))
 }
+
+/// Captura del monitor principal como JPEG (a lo sumo `max_w` px de ancho), sin procesar.
+pub fn grab_jpeg(max_w: usize) -> Result<Vec<u8>, String> {
+    let (w, h, bgra) = grab_primary().ok_or("No pude capturar la pantalla")?;
+    let scale = (max_w as f64 / w as f64).min(1.0);
+    let (ow, oh) = (((w as f64) * scale) as usize, ((h as f64) * scale) as usize);
+    let mut rgb = vec![0u8; ow * oh * 3];
+    for y in 0..oh {
+        let sy = ((y as f64 / scale) as usize).min(h - 1);
+        for x in 0..ow {
+            let sx = ((x as f64 / scale) as usize).min(w - 1);
+            let i = (sy * w + sx) * 4;
+            let o = (y * ow + x) * 3;
+            rgb[o] = bgra[i + 2];
+            rgb[o + 1] = bgra[i + 1];
+            rgb[o + 2] = bgra[i];
+        }
+    }
+    let mut out = Vec::new();
+    jpeg_encoder::Encoder::new(&mut out, 88)
+        .encode(&rgb, ow as u16, oh as u16, jpeg_encoder::ColorType::Rgb)
+        .map_err(|e| e.to_string())?;
+    Ok(out)
+}
+
+/// Lado de la tabla de color que se manda a la interfaz (LUT_N³ entradas RGB).
+pub const LUT_N: usize = 33;
+
+/// Tabla de color de los ajustes (orden r + g·N + b·N², 3 bytes por entrada) para recalcular capturas en vivo.
+pub fn lut_bytes(s: &ColorSettings) -> Vec<u8> {
+    let f = crate::cube::pipeline_pub(s);
+    let n = LUT_N;
+    let mut out = Vec::with_capacity(n * n * n * 3);
+    for b in 0..n {
+        for g in 0..n {
+            for r in 0..n {
+                let k = |v: usize| v as f64 / (n - 1) as f64;
+                let c = f([k(r), k(g), k(b)]);
+                for ch in c {
+                    out.push((ch.clamp(0.0, 1.0) * 255.0).round() as u8);
+                }
+            }
+        }
+    }
+    out
+}

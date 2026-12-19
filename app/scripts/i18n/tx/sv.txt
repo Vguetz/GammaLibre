@@ -277,3 +277,16 @@ Förslag per spel
 När du öppnar ett spel kollar den i galleriet om det finns presets för spelet (.exe-namnet skickas).
 Integritet
 Vilka data appen använder och när den ansluter till internet.
+Öppna eller stäng panelen i spelet
+Ställ in ett kortkommando för att jämföra under Spel → Kortkommandon.
+Skärmbild
+Fånga spelet
+Stäng
+Med dina inställningar
+I spelet:
+Håll för att jämföra
+Håll för att se originalet
+Ny skärmbild
+Panel i spelet
+Byt till spelet: bilden tas om 3 sekunder.
+Ta en skärmbild av spelet för att jämföra originalet med dina inställningar

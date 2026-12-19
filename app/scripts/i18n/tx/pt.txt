@@ -277,3 +277,16 @@ Sugestões por jogo
 Ao abrir um jogo, consulta na galeria se há presets para ele (o nome do .exe é enviado).
 Privacidade
 Quais dados o app usa e quando se conecta à internet.
+Abrir ou fechar o painel no jogo
+Defina um atalho para comparar em Jogos → Atalhos.
+Captura
+Capturar jogo
+Fechar
+Com seus ajustes
+No jogo:
+Segurar para comparar
+Segure para ver o original
+Nova captura
+Painel no jogo
+Vá para o jogo: a captura é feita em 3 segundos.
+Faça uma captura do jogo para comparar o original com seus ajustes

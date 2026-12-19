@@ -91,6 +91,9 @@ export const api = {
   setStartup: (on: boolean) => invoke<Snapshot>("set_startup", { on }),
   unlock: () => invoke<boolean>("unlock_range"),
   holdOriginal: (on: boolean) => invoke("hold_original", { on }),
+  captureScreen: (delay: number) => invoke<string>("capture_screen", { delay }),
+  colorLut: (settings: ColorSettings) => invoke<ArrayBuffer>("color_lut", { settings }),
+  togglePanel: () => invoke("toggle_panel"),
   donate: () => invoke("open_donate"),
   exportCube: (settings: ColorSettings, name: string, path: string) => invoke("export_cube", { settings, name, path }),
   importCube: (path: string) => invoke<{ settings: ColorSettings; score: number; title: string | null }>("import_cube", { path }),
@@ -257,6 +260,8 @@ export function gestureFromEvent(e: KeyLike): { mods: string[]; key: string | nu
 export function actionLabel(a: string) {
   if (a === "reset") return t("Restablecer colores");
   if (a === "night") return t("Modo noche");
+  if (a === "compare") return t("Mantener para comparar");
+  if (a === "panel") return t("Abrir o cerrar el panel en el juego");
   if (a.startsWith("preset:")) return a.slice(7);
   return a;
 }

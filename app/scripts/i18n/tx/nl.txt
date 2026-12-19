@@ -277,3 +277,16 @@ Suggesties per game
 Als je een game opent, zoekt hij in de galerij naar presets voor die game (de naam van de .exe wordt verstuurd).
 Privacy
 Welke gegevens de app gebruikt en wanneer hij verbinding maakt met internet.
+Paneel in de game openen of sluiten
+Stel een sneltoets voor vergelijken in bij Games → Sneltoetsen.
+Opname
+Game vastleggen
+Sluiten
+Met jouw instellingen
+In de game:
+Ingedrukt houden om te vergelijken
+Houd ingedrukt om het origineel te zien
+Nieuwe opname
+Paneel in de game
+Ga naar je game: de opname wordt over 3 seconden gemaakt.
+Maak een opname van de game om het origineel met je instellingen te vergelijken

@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Suggesties per game",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Als je een game opent, zoekt hij in de galerij naar presets voor die game (de naam van de .exe wordt verstuurd).",
  "Privacidad": "Privacy",
- "Qué datos usa la app y cuándo se conecta a internet.": "Welke gegevens de app gebruikt en wanneer hij verbinding maakt met internet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Welke gegevens de app gebruikt en wanneer hij verbinding maakt met internet.",
+ "Abrir o cerrar el panel en el juego": "Paneel in de game openen of sluiten",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Stel een sneltoets voor vergelijken in bij Games → Sneltoetsen.",
+ "Captura": "Opname",
+ "Capturar juego": "Game vastleggen",
+ "Cerrar": "Sluiten",
+ "Con tus ajustes": "Met jouw instellingen",
+ "En el juego:": "In de game:",
+ "Mantener para comparar": "Ingedrukt houden om te vergelijken",
+ "Mantené para ver el original": "Houd ingedrukt om het origineel te zien",
+ "Nueva captura": "Nieuwe opname",
+ "Panel en el juego": "Paneel in de game",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Ga naar je game: de opname wordt over 3 seconden gemaakt.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Maak een opname van de game om het origineel met je instellingen te vergelijken"
 }

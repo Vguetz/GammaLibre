@@ -277,3 +277,16 @@ Návrhy pro hry
 Když otevřeš hru, podívá se do galerie, jestli pro ni existují presety (odešle se název .exe).
 Soukromí
 Jaká data aplikace používá a kdy se připojuje k internetu.
+Otevřít nebo zavřít panel ve hře
+Nastavte zkratku pro porovnání v Hry → Zkratky.
+Snímek
+Zachytit hru
+Zavřít
+S vaším nastavením
+Ve hře:
+Podržet pro porovnání
+Podržte pro zobrazení originálu
+Nový snímek
+Panel ve hře
+Přepněte do hry: snímek se pořídí za 3 sekundy.
+Pořiďte snímek hry a porovnejte originál se svým nastavením

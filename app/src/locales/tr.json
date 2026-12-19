@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Oyuna göre öneriler",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Bir oyun açtığında galeride o oyun için preset olup olmadığına bakar (.exe adı gönderilir).",
  "Privacidad": "Gizlilik",
- "Qué datos usa la app y cuándo se conecta a internet.": "Uygulamanın hangi verileri kullandığı ve ne zaman internete bağlandığı."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Uygulamanın hangi verileri kullandığı ve ne zaman internete bağlandığı.",
+ "Abrir o cerrar el panel en el juego": "Oyun içi paneli aç veya kapat",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Oyunlar → Kısayollar bölümünden karşılaştırma kısayolu ata.",
+ "Captura": "Görüntü",
+ "Capturar juego": "Oyunu yakala",
+ "Cerrar": "Kapat",
+ "Con tus ajustes": "Ayarlarınla",
+ "En el juego:": "Oyunda:",
+ "Mantener para comparar": "Karşılaştırmak için basılı tut",
+ "Mantené para ver el original": "Orijinali görmek için basılı tut",
+ "Nueva captura": "Yeni görüntü",
+ "Panel en el juego": "Oyun içi panel",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Oyuna geç: görüntü 3 saniye içinde alınacak.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Orijinali ayarlarınla karşılaştırmak için oyundan görüntü al"
 }

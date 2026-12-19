@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Suggestions par jeu",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Quand vous ouvrez un jeu, cherche dans la galerie des presets pour ce jeu (le nom du .exe est envoyé).",
  "Privacidad": "Confidentialité",
- "Qué datos usa la app y cuándo se conecta a internet.": "Quelles données l'app utilise et quand elle se connecte à Internet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Quelles données l'app utilise et quand elle se connecte à Internet.",
+ "Abrir o cerrar el panel en el juego": "Ouvrir ou fermer le panneau en jeu",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Définissez un raccourci de comparaison dans Jeux → Raccourcis.",
+ "Captura": "Capture",
+ "Capturar juego": "Capturer le jeu",
+ "Cerrar": "Fermer",
+ "Con tus ajustes": "Avec vos réglages",
+ "En el juego:": "En jeu :",
+ "Mantener para comparar": "Maintenir pour comparer",
+ "Mantené para ver el original": "Maintenez pour voir l'original",
+ "Nueva captura": "Nouvelle capture",
+ "Panel en el juego": "Panneau en jeu",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Passez au jeu : la capture sera prise dans 3 secondes.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Faites une capture du jeu pour comparer l'original avec vos réglages"
 }

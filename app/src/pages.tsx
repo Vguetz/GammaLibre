@@ -13,6 +13,10 @@ import { online, setOnline, PRIVACY_URL } from "./prefs";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useApp } from "./App";
 import { Curve, CurveEditor } from "./components/Curve";
+import { ShotCompare } from "./components/ShotCompare";
+
+/** Última captura del juego: sobrevive a cambiar de pestaña. */
+let lastShot: string | null = null;
 import { ICONS, Icon, Kbd, Seg, Select, Slider, Toggle, pop, spring } from "./components/bits";
 
 const signed = (v: number) => (Math.round(v) > 0 ? "+" : "") + Math.round(v);
@@ -54,6 +58,25 @@ export function ColorPage() {
   const holdRef = useRef(false);
   const set = (k: keyof ColorSettings) => (v: number) => setEff({ ...eff, [k]: v });
   const [editing, setEditing] = useState<CurveKey | null>(null);
+  const [shot, setShot] = useState<string | null>(lastShot);
+  const [view, setView] = useState<"curve" | "shot">(lastShot ? "shot" : "curve");
+  const [capturing, setCapturing] = useState(false);
+  const capture = async () => {
+    setCapturing(true);
+    toast(t("Pasá al juego: la captura se saca en 3 segundos."));
+    try {
+      const b64 = await api.captureScreen(3);
+      lastShot = b64;
+      setShot(b64);
+      setView("shot");
+      setEditing(null);
+    } catch (e) {
+      toast(String(e), "warn");
+    } finally {
+      setCapturing(false);
+    }
+  };
+  const showShot = view === "shot" && shot != null;
   const hdrOn = snap.hdr.length > 0 && (snap.config.monitor == null || snap.hdr.includes(snap.config.monitor));
 
   const hold = (on: boolean) => {
@@ -105,7 +128,7 @@ export function ColorPage() {
           ) : (
             <span />
           )}
-          <Seg
+          {showShot ? <span /> : <Seg
             small
             value={editing}
             options={[
@@ -116,7 +139,29 @@ export function ColorPage() {
               { value: "curveB" as CurveKey | null, label: "B" },
             ]}
             onChange={setEditing}
-          />
+          />}
+          <div className="visor-actions">
+            {shot && (
+              <Seg
+                small
+                value={view}
+                options={[
+                  { value: "curve" as const, label: t("Curva") },
+                  { value: "shot" as const, label: t("Captura") },
+                ]}
+                onChange={(v) => { setView(v); if (v === "shot") setEditing(null); }}
+              />
+            )}
+            <motion.button
+              className="ghost-btn"
+              whileTap={{ scale: 0.94 }}
+              disabled={capturing}
+              onClick={() => void capture()}
+              title={t("Saca una captura del juego para comparar el original con tus ajustes")}
+            >
+              {capturing ? <span className="spinner" /> : <Icon d={ICONS.camera} size={13} />}
+              {shot ? t("Nueva captura") : t("Capturar juego")}
+            </motion.button>
           <motion.button
             className="hold"
             data-on={holding}
@@ -129,15 +174,18 @@ export function ColorPage() {
             <span>{holding ? t("Original") : t("Comparar")}</span>
             <kbd>{t("Espacio")}</kbd>
           </motion.button>
+          </div>
         </motion.div>
 
-        <motion.div className="curve-box" data-holding={holding || undefined} {...stagger(1)}>
+        <motion.div className="curve-box" data-holding={holding || undefined} data-shot={showShot || undefined} {...stagger(1)}>
+          {showShot ? <ShotCompare src={shot} s={eff} holding={holding} /> : <>
           <Curve s={shown} nightK={holding ? null : nightK} dim={holding ? 0 : snap.config.dim} />
           {editing && !holding && (
             <CurveEditor which={editing} points={eff[editing] as Pt[]} onChange={(p) => setEff({ ...eff, [editing]: p })} />
           )}
           <div className="axis axis-x"><span>0</span><span>{t("entrada")}</span><span>255</span></div>
           <div className="axis axis-y"><span>{t("salida")}</span></div>
+          </>}
           <AnimatePresence>
             {holding && (
               <motion.div className="curve-flag" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={spring}>
@@ -799,6 +847,8 @@ function KeysSection() {
     ...c.presets.map((p) => ({ value: "preset:" + p.name, label: t("Preset: ") + t(p.name) })),
     { value: "night", label: t("Alternar luz azul") },
     { value: "reset", label: t("Restablecer colores") },
+    { value: "compare", label: t("Mantener para comparar") },
+    { value: "panel", label: t("Abrir o cerrar el panel en el juego") },
   ];
   const [action, setAction] = useState(actions[0].value);
 

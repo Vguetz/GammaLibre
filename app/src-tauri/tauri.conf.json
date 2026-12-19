@@ -27,6 +27,21 @@
             "acrylic"
           ]
         }
+      },
+      {
+        "label": "mini",
+        "title": "GammaLibre",
+        "url": "index.html",
+        "width": 380,
+        "height": 430,
+        "resizable": false,
+        "visible": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "shadow": false
       }
     ],
     "security": {

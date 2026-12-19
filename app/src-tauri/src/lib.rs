@@ -141,6 +141,22 @@ fn run_action(app: &AppHandle, action: &str) {
             core.apply();
             if core.cfg.night_mode { "Luz azul activada" } else { "Luz azul desactivada" }.to_string()
         }
+        "compare" => {
+            // desde el mouse o el Stream Deck alterna; desde el teclado es "mantener" (ver el manejador de atajos)
+            core.bypass = !core.bypass;
+            core.apply();
+            return;
+        }
+        "panel" => {
+            drop(core);
+            toggle_mini(app);
+            return;
+        }
+        "open" => {
+            drop(core);
+            show_main(app);
+            return;
+        }
         a if a.starts_with("preset:") => {
             let Some(p) = core.find_preset(&a["preset:".len()..]).cloned() else { return };
             core.set_effective(p.settings, Some(p.name.clone()));
@@ -167,11 +183,15 @@ fn ready(app: AppHandle, hidden: State<StartHidden>) {
 }
 
 #[tauri::command]
-fn set_settings(app: AppHandle, state: State<Shared>, settings: ColorSettings) -> Snapshot {
+fn set_settings(app: AppHandle, window: tauri::WebviewWindow, state: State<Shared>, settings: ColorSettings) -> Snapshot {
     let mut core = state.lock().unwrap();
     core.set_effective(settings, None);
     refresh_tray(&app, &core);
-    core.snapshot()
+    let snap = core.snapshot();
+    // la ventana que movió el control ya lo sabe; la otra (app o panel) se actualiza
+    let other = if window.label() == "mini" { "main" } else { "mini" };
+    let _ = app.emit_to(other, "sync", snap.clone());
+    snap
 }
 
 #[tauri::command]
@@ -455,6 +475,66 @@ async fn capture_shots(app: AppHandle, settings: ColorSettings, delay: u64) -> R
     Ok(Shots { before: enc.encode(b), after: enc.encode(a) })
 }
 
+/// Captura del juego para comparar en la app: la pantalla vuelve a sus colores de fábrica
+/// mientras se saca, así el "antes" es lo que manda el juego.
+#[tauri::command]
+async fn capture_screen(app: AppHandle, delay: u64) -> Result<String, String> {
+    use base64::Engine;
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.hide();
+    }
+    let h = app.clone();
+    let res = tauri::async_runtime::spawn_blocking(move || {
+        std::thread::sleep(Duration::from_millis(delay.min(10) * 1000 + 300));
+        set_bypass(&h, true);
+        std::thread::sleep(Duration::from_millis(200));
+        let r = capture::grab_jpeg(1600);
+        set_bypass(&h, false);
+        r
+    })
+    .await
+    .map_err(|e| e.to_string())?;
+    show_main(&app);
+    Ok(base64::engine::general_purpose::STANDARD.encode(res?))
+}
+
+/// Tabla de color de unos ajustes, en bytes crudos (ver capture::lut_bytes).
+#[tauri::command]
+fn color_lut(settings: ColorSettings) -> tauri::ipc::Response {
+    tauri::ipc::Response::new(capture::lut_bytes(&settings))
+}
+
+#[tauri::command]
+fn toggle_panel(app: AppHandle) {
+    toggle_mini(&app);
+}
+
+/// Colores de fábrica mientras está activo (comparar), sin tocar lo guardado.
+fn set_bypass(app: &AppHandle, on: bool) {
+    let state = app.state::<Shared>();
+    let mut core = state.lock().unwrap();
+    if core.bypass != on {
+        core.bypass = on;
+        core.apply();
+    }
+}
+
+/// Panel flotante para usar dentro del juego: arriba al centro del monitor principal.
+fn toggle_mini(app: &AppHandle) {
+    let Some(w) = app.get_webview_window("mini") else { return };
+    if w.is_visible().unwrap_or(false) {
+        let _ = w.hide();
+        return;
+    }
+    if let (Ok(Some(m)), Ok(size)) = (w.primary_monitor(), w.outer_size()) {
+        let pos = m.position();
+        let x = pos.x + (m.size().width as i32 - size.width as i32) / 2;
+        let _ = w.set_position(tauri::PhysicalPosition::new(x, pos.y + 8));
+    }
+    let _ = w.show();
+    let _ = w.set_always_on_top(true);
+}
+
 /// Trae presets, perfiles y atajos guardados en la nube (reemplaza los locales).
 #[tauri::command]
 fn import_config(app: AppHandle, state: State<Shared>, presets: Vec<Preset>, profiles: Vec<GameProfile>, hotkeys: Vec<HotkeyBinding>) -> Snapshot {
@@ -626,10 +706,11 @@ fn tray_menu(app: &AppHandle, core: &Core) -> tauri::Result<Menu<Wry>> {
     }
     let night = CheckMenuItem::with_id(app, "night", l("Luz azul"), true, core.cfg.night_mode, None::<&str>)?;
     let reset = MenuItem::with_id(app, "reset", l("Restablecer colores"), true, None::<&str>)?;
+    let panel = MenuItem::with_id(app, "panel", l("Panel en el juego"), true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let donate = MenuItem::with_id(app, "donate", l("♥ Donar"), true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", l("Salir"), true, None::<&str>)?;
-    Menu::with_items(app, &[&open, &presets, &night, &reset, &sep, &donate, &quit])
+    Menu::with_items(app, &[&open, &panel, &presets, &night, &reset, &sep, &donate, &quit])
 }
 
 fn refresh_tray(app: &AppHandle, core: &Core) {
@@ -729,7 +810,14 @@ pub fn run() {
     win::migrate_startup();
 
     let app = tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_main(app)))
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            // `gammalibre.exe --panel` abre o cierra el panel en el juego (accesos directos, Stream Deck).
+            if args.iter().any(|a| a == "--panel") {
+                toggle_mini(app);
+            } else {
+                show_main(app);
+            }
+        }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
@@ -738,11 +826,14 @@ pub fn run() {
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, shortcut, event| {
-                    if event.state() != ShortcutState::Pressed {
+                    let action = app.state::<HotkeyMap>().0.lock().unwrap().get(&shortcut.id()).cloned();
+                    let Some(a) = action else { return };
+                    if a == "compare" {
+                        // mantener apretado = colores originales; al soltar vuelven tus ajustes
+                        set_bypass(app, event.state() == ShortcutState::Pressed);
                         return;
                     }
-                    let action = app.state::<HotkeyMap>().0.lock().unwrap().get(&shortcut.id()).cloned();
-                    if let Some(a) = action {
+                    if event.state() == ShortcutState::Pressed {
                         run_action(app, &a);
                     }
                 })
@@ -763,7 +854,7 @@ pub fn run() {
         .manage(StartHidden(start_hidden))
         .invoke_handler(tauri::generate_handler![
             get_state, ready, set_settings, action, set_eye, set_monitor, save_preset, delete_preset,
-            set_profiles, set_hotkeys, set_startup, unlock_range, hold_original, open_donate, oauth_signin, set_labels, system_lang, quit,
+            set_profiles, set_hotkeys, set_startup, unlock_range, hold_original, open_donate, oauth_signin, set_labels, system_lang, capture_screen, color_lut, toggle_panel, quit,
             export_cube, import_cube, monitor_hw, monitor_hw_set, capture_shots, set_schedule, schedule_info, import_config
         ])
         .setup(|app| {
@@ -783,6 +874,7 @@ pub fn run() {
                     .show_menu_on_left_click(false)
                     .on_menu_event(|app, event| match event.id().as_ref() {
                         "open" => show_main(app),
+                        "panel" => toggle_mini(app),
                         "donate" => {
                             let _ = app.opener().open_url(DONATE_URL, None::<&str>);
                         }
@@ -798,7 +890,8 @@ pub fn run() {
             }
 
             // Cerrar la ventana no apaga la app: sigue aplicando los colores desde la bandeja.
-            if let Some(w) = app.get_webview_window("main") {
+            for label in ["main", "mini"] {
+            if let Some(w) = app.get_webview_window(label) {
                 let w2 = w.clone();
                 w.on_window_event(move |e| {
                     if let WindowEvent::CloseRequested { api, .. } = e {
@@ -806,6 +899,7 @@ pub fn run() {
                         let _ = w2.hide();
                     }
                 });
+            }
             }
 
             let h2 = handle.clone();

@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Per-game suggestions",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "When you open a game, checks the gallery for presets for that game (the .exe name is sent).",
  "Privacidad": "Privacy",
- "Qué datos usa la app y cuándo se conecta a internet.": "What data the app uses and when it connects to the internet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "What data the app uses and when it connects to the internet.",
+ "Abrir o cerrar el panel en el juego": "Open or close the in-game panel",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Set a compare shortcut in Games → Shortcuts.",
+ "Captura": "Capture",
+ "Capturar juego": "Capture game",
+ "Cerrar": "Close",
+ "Con tus ajustes": "With your settings",
+ "En el juego:": "In game:",
+ "Mantener para comparar": "Hold to compare",
+ "Mantené para ver el original": "Hold to see the original",
+ "Nueva captura": "New capture",
+ "Panel en el juego": "In-game panel",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Switch to your game: the capture is taken in 3 seconds.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Take a game capture to compare the original with your settings"
 }

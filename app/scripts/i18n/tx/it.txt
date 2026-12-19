@@ -277,3 +277,16 @@ Suggerimenti per gioco
 Quando apri un gioco, cerca nella galleria preset per quel gioco (viene inviato il nome dell'.exe).
 Privacy
 Quali dati usa l'app e quando si connette a internet.
+Apri o chiudi il pannello in gioco
+Imposta una scorciatoia per confrontare in Giochi → Scorciatoie.
+Cattura
+Cattura gioco
+Chiudi
+Con le tue impostazioni
+In gioco:
+Tieni premuto per confrontare
+Tieni premuto per vedere l'originale
+Nuova cattura
+Pannello in gioco
+Passa al gioco: la cattura viene fatta tra 3 secondi.
+Fai una cattura del gioco per confrontare l'originale con le tue impostazioni

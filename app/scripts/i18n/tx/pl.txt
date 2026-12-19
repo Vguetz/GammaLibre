@@ -277,3 +277,16 @@ Sugestie dla gier
 Po uruchomieniu gry sprawdza w galerii, czy są dla niej presety (wysyłana jest nazwa pliku .exe).
 Prywatność
 Jakich danych używa aplikacja i kiedy łączy się z internetem.
+Otwórz lub zamknij panel w grze
+Ustaw skrót porównania w Gry → Skróty.
+Zrzut
+Zrób zrzut gry
+Zamknij
+Z twoimi ustawieniami
+W grze:
+Przytrzymaj, aby porównać
+Przytrzymaj, aby zobaczyć oryginał
+Nowy zrzut
+Panel w grze
+Przejdź do gry: zrzut zostanie zrobiony za 3 sekundy.
+Zrób zrzut gry, aby porównać oryginał z twoimi ustawieniami

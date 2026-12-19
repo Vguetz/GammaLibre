@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Suggerimenti per gioco",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Quando apri un gioco, cerca nella galleria preset per quel gioco (viene inviato il nome dell'.exe).",
  "Privacidad": "Privacy",
- "Qué datos usa la app y cuándo se conecta a internet.": "Quali dati usa l'app e quando si connette a internet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Quali dati usa l'app e quando si connette a internet.",
+ "Abrir o cerrar el panel en el juego": "Apri o chiudi il pannello in gioco",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Imposta una scorciatoia per confrontare in Giochi → Scorciatoie.",
+ "Captura": "Cattura",
+ "Capturar juego": "Cattura gioco",
+ "Cerrar": "Chiudi",
+ "Con tus ajustes": "Con le tue impostazioni",
+ "En el juego:": "In gioco:",
+ "Mantener para comparar": "Tieni premuto per confrontare",
+ "Mantené para ver el original": "Tieni premuto per vedere l'originale",
+ "Nueva captura": "Nuova cattura",
+ "Panel en el juego": "Pannello in gioco",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Passa al gioco: la cattura viene fatta tra 3 secondi.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Fai una cattura del gioco per confrontare l'originale con le tue impostazioni"
 }

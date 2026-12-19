@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Förslag per spel",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "När du öppnar ett spel kollar den i galleriet om det finns presets för spelet (.exe-namnet skickas).",
  "Privacidad": "Integritet",
- "Qué datos usa la app y cuándo se conecta a internet.": "Vilka data appen använder och när den ansluter till internet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Vilka data appen använder och när den ansluter till internet.",
+ "Abrir o cerrar el panel en el juego": "Öppna eller stäng panelen i spelet",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Ställ in ett kortkommando för att jämföra under Spel → Kortkommandon.",
+ "Captura": "Skärmbild",
+ "Capturar juego": "Fånga spelet",
+ "Cerrar": "Stäng",
+ "Con tus ajustes": "Med dina inställningar",
+ "En el juego:": "I spelet:",
+ "Mantener para comparar": "Håll för att jämföra",
+ "Mantené para ver el original": "Håll för att se originalet",
+ "Nueva captura": "Ny skärmbild",
+ "Panel en el juego": "Panel i spelet",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Byt till spelet: bilden tas om 3 sekunder.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Ta en skärmbild av spelet för att jämföra originalet med dina inställningar"
 }

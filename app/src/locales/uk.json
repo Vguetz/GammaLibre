@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Підказки для ігор",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Коли ви відкриваєте гру, шукає в галереї пресети для неї (надсилається ім'я .exe).",
  "Privacidad": "Конфіденційність",
- "Qué datos usa la app y cuándo se conecta a internet.": "Які дані використовує застосунок і коли він підключається до інтернету."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Які дані використовує застосунок і коли він підключається до інтернету.",
+ "Abrir o cerrar el panel en el juego": "Відкрити або закрити панель у грі",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Призначте поєднання для порівняння в Ігри → Гарячі клавіші.",
+ "Captura": "Знімок",
+ "Capturar juego": "Зняти гру",
+ "Cerrar": "Закрити",
+ "Con tus ajustes": "З вашими налаштуваннями",
+ "En el juego:": "У грі:",
+ "Mantener para comparar": "Утримувати для порівняння",
+ "Mantené para ver el original": "Утримуйте, щоб побачити оригінал",
+ "Nueva captura": "Новий знімок",
+ "Panel en el juego": "Панель у грі",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Перейдіть у гру: знімок буде зроблено через 3 секунди.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Зробіть знімок гри, щоб порівняти оригінал з вашими налаштуваннями"
 }

@@ -277,3 +277,16 @@ Per-game suggestions
 When you open a game, checks the gallery for presets for that game (the .exe name is sent).
 Privacy
 What data the app uses and when it connects to the internet.
+Open or close the in-game panel
+Set a compare shortcut in Games → Shortcuts.
+Capture
+Capture game
+Close
+With your settings
+In game:
+Hold to compare
+Hold to see the original
+New capture
+In-game panel
+Switch to your game: the capture is taken in 3 seconds.
+Take a game capture to compare the original with your settings

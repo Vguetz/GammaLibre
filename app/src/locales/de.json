@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Vorschläge pro Spiel",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Wenn du ein Spiel öffnest, wird in der Galerie nach Presets dafür gesucht (der Name der .exe wird gesendet).",
  "Privacidad": "Datenschutz",
- "Qué datos usa la app y cuándo se conecta a internet.": "Welche Daten die App nutzt und wann sie sich mit dem Internet verbindet."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Welche Daten die App nutzt und wann sie sich mit dem Internet verbindet.",
+ "Abrir o cerrar el panel en el juego": "In-Game-Panel öffnen oder schließen",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Lege unter Spiele → Tastenkürzel ein Kürzel zum Vergleichen fest.",
+ "Captura": "Aufnahme",
+ "Capturar juego": "Spiel aufnehmen",
+ "Cerrar": "Schließen",
+ "Con tus ajustes": "Mit deinen Einstellungen",
+ "En el juego:": "Im Spiel:",
+ "Mantener para comparar": "Halten zum Vergleichen",
+ "Mantené para ver el original": "Halten, um das Original zu sehen",
+ "Nueva captura": "Neue Aufnahme",
+ "Panel en el juego": "In-Game-Panel",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Wechsle ins Spiel: Die Aufnahme erfolgt in 3 Sekunden.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Nimm einen Screenshot vom Spiel auf, um das Original mit deinen Einstellungen zu vergleichen"
 }

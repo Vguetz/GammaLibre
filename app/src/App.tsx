@@ -212,6 +212,9 @@ function TitleBar({ page, setPage }: { page: PageId; setPage: (p: PageId) => voi
         })}
       </nav>
       <div className="tb-fill" data-tauri-drag-region />
+      <motion.button className="gear" whileTap={{ scale: 0.92 }} onClick={() => void api.togglePanel()} title={t("Panel en el juego")} aria-label={t("Panel en el juego")}>
+        <Icon d={ICONS.panel} size={15} />
+      </motion.button>
       <motion.button className="gear" data-on={page === "settings"} whileTap={{ scale: 0.92 }} onClick={() => setPage(page === "settings" ? "color" : "settings")} title={t("Ajustes")} aria-label={t("Ajustes")}>
         <motion.span animate={{ rotate: page === "settings" ? 90 : 0 }} transition={spring} style={{ display: "flex" }}>
           <Icon d={ICONS.gear} size={15} />

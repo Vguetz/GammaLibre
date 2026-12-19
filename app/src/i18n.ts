@@ -81,7 +81,7 @@ export function tNotice(text: string): string {
 
 /** Textos de la bandeja (los arma Rust; se los mandamos ya traducidos). */
 export const TRAY_KEYS = [
-  "Abrir GammaLibre", "Presets", "Luz azul", "Restablecer colores", "♥ Donar", "Salir",
+  "Abrir GammaLibre", "Presets", "Luz azul", "Restablecer colores", "♥ Donar", "Salir", "Panel en el juego",
   "Normal", "Ver en lo oscuro", "Competitivo", "Alto contraste", "Cálido", "Frío", "Lectura nocturna", "Contraste",
 ];
 // Para que el extractor los incluya en el catálogo:

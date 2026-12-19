@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Návrhy pro hry",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Když otevřeš hru, podívá se do galerie, jestli pro ni existují presety (odešle se název .exe).",
  "Privacidad": "Soukromí",
- "Qué datos usa la app y cuándo se conecta a internet.": "Jaká data aplikace používá a kdy se připojuje k internetu."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Jaká data aplikace používá a kdy se připojuje k internetu.",
+ "Abrir o cerrar el panel en el juego": "Otevřít nebo zavřít panel ve hře",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Nastavte zkratku pro porovnání v Hry → Zkratky.",
+ "Captura": "Snímek",
+ "Capturar juego": "Zachytit hru",
+ "Cerrar": "Zavřít",
+ "Con tus ajustes": "S vaším nastavením",
+ "En el juego:": "Ve hře:",
+ "Mantener para comparar": "Podržet pro porovnání",
+ "Mantené para ver el original": "Podržte pro zobrazení originálu",
+ "Nueva captura": "Nový snímek",
+ "Panel en el juego": "Panel ve hře",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Přepněte do hry: snímek se pořídí za 3 sekundy.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Pořiďte snímek hry a porovnejte originál se svým nastavením"
 }

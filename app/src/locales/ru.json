@@ -277,5 +277,18 @@
  "Sugerencias por juego": "Подсказки для игр",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "Когда вы открываете игру, ищет в галерее пресеты для неё (отправляется имя .exe).",
  "Privacidad": "Конфиденциальность",
- "Qué datos usa la app y cuándo se conecta a internet.": "Какие данные использует приложение и когда оно подключается к интернету."
+ "Qué datos usa la app y cuándo se conecta a internet.": "Какие данные использует приложение и когда оно подключается к интернету.",
+ "Abrir o cerrar el panel en el juego": "Открыть или закрыть панель в игре",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "Назначьте сочетание для сравнения в Игры → Горячие клавиши.",
+ "Captura": "Снимок",
+ "Capturar juego": "Снять игру",
+ "Cerrar": "Закрыть",
+ "Con tus ajustes": "С вашими настройками",
+ "En el juego:": "В игре:",
+ "Mantener para comparar": "Удерживать для сравнения",
+ "Mantené para ver el original": "Удерживайте, чтобы увидеть оригинал",
+ "Nueva captura": "Новый снимок",
+ "Panel en el juego": "Панель в игре",
+ "Pasá al juego: la captura se saca en 3 segundos.": "Переключитесь в игру: снимок будет сделан через 3 секунды.",
+ "Saca una captura del juego para comparar el original con tus ajustes": "Сделайте снимок игры, чтобы сравнить оригинал с вашими настройками"
 }

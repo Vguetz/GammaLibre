@@ -277,5 +277,18 @@
  "Sugerencias por juego": "ゲームごとのおすすめ",
  "Al abrir un juego, consulta en la galería si hay presets para ese juego (se envía el nombre del .exe).": "ゲームを開いたとき、そのゲーム用のプリセットがギャラリーにあるか確認します（.exe 名が送信されます）。",
  "Privacidad": "プライバシー",
- "Qué datos usa la app y cuándo se conecta a internet.": "アプリが使うデータと、インターネットに接続するタイミング。"
+ "Qué datos usa la app y cuándo se conecta a internet.": "アプリが使うデータと、インターネットに接続するタイミング。",
+ "Abrir o cerrar el panel en el juego": "ゲーム内パネルを開く/閉じる",
+ "Asigná un atajo para comparar en Juegos → Atajos.": "比較用のショートカットを「ゲーム → ショートカット」で設定してください。",
+ "Captura": "キャプチャ",
+ "Capturar juego": "ゲームをキャプチャ",
+ "Cerrar": "閉じる",
+ "Con tus ajustes": "あなたの設定",
+ "En el juego:": "ゲーム内:",
+ "Mantener para comparar": "押し続けて比較",
+ "Mantené para ver el original": "押し続けると元の表示",
+ "Nueva captura": "新しいキャプチャ",
+ "Panel en el juego": "ゲーム内パネル",
+ "Pasá al juego: la captura se saca en 3 segundos.": "ゲームに切り替えてください。3秒後にキャプチャします。",
+ "Saca una captura del juego para comparar el original con tus ajustes": "ゲームをキャプチャして、元の表示とあなたの設定を比較します"
 }
