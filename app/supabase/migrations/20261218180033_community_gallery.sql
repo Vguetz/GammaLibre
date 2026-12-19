@@ -1,4 +1,4 @@
--- Galería de la comunidad de GammaLibre.
+-- Galería de la comunidad de OpenGamma.
 --
 -- Quién puede hacer qué:
 --   * Cualquiera (incluso sin sesión) ve los presets publicados.
@@ -259,15 +259,15 @@ revoke execute on function public.og_count_reports() from public, anon, authenti
 -- ---------------------------------------------------------------- presets oficiales de arranque
 
 insert into public.presets (author_id, author_name, name, game, description, settings, official) values
-  (null, 'GammaLibre', 'Ver en lo oscuro', null, 'Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.',
+  (null, 'OpenGamma', 'Ver en lo oscuro', null, 'Levanta las sombras para ver enemigos en zonas oscuras sin lavar el resto.',
    '{"gamma":1.6,"brightness":4,"contrast":0,"blackLift":4,"temperature":6500,"red":100,"green":100,"blue":100}', true),
-  (null, 'GammaLibre', 'Competitivo', null, 'Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.',
+  (null, 'OpenGamma', 'Competitivo', null, 'Más gamma y contraste, con un blanco un poco más frío para que todo se lea mejor.',
    '{"gamma":1.45,"brightness":0,"contrast":12,"blackLift":2,"temperature":7200,"red":100,"green":100,"blue":100}', true),
-  (null, 'GammaLibre', 'Alto contraste', null, 'Colores más marcados sin tocar el brillo.',
+  (null, 'OpenGamma', 'Alto contraste', null, 'Colores más marcados sin tocar el brillo.',
    '{"gamma":1.1,"brightness":0,"contrast":20,"blackLift":0,"temperature":6500,"red":100,"green":100,"blue":100}', true),
-  (null, 'GammaLibre', 'Cálido', null, 'Un blanco más amarillo, cómodo para sesiones largas.',
+  (null, 'OpenGamma', 'Cálido', null, 'Un blanco más amarillo, cómodo para sesiones largas.',
    '{"gamma":1,"brightness":0,"contrast":0,"blackLift":0,"temperature":4800,"red":100,"green":100,"blue":100}', true),
-  (null, 'GammaLibre', 'Frío', null, 'Un blanco más azulado y nítido.',
+  (null, 'OpenGamma', 'Frío', null, 'Un blanco más azulado y nítido.',
    '{"gamma":1,"brightness":0,"contrast":0,"blackLift":0,"temperature":8000,"red":100,"green":100,"blue":100}', true),
-  (null, 'GammaLibre', 'Lectura nocturna', null, 'Cálido y un poco más oscuro para leer de noche.',
+  (null, 'OpenGamma', 'Lectura nocturna', null, 'Cálido y un poco más oscuro para leer de noche.',
    '{"gamma":1,"brightness":-10,"contrast":0,"blackLift":0,"temperature":3400,"red":100,"green":100,"blue":100}', true);
