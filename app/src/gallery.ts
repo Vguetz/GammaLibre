@@ -174,7 +174,7 @@ export async function signInWithDiscord() {
   if (error || !data.url) throw new Error(error?.message ?? t("No se pudo iniciar el login"));
   const code = await invoke<string>("oauth_signin", {
     url: data.url,
-    texts: [t("Listo"), t("Ya podés volver a OpenGamma."), t("No se pudo iniciar sesión"), t("Volvé a OpenGamma y probá de nuevo.")],
+    texts: [t("Listo"), t("Ya podés volver a GammaLibre."), t("No se pudo iniciar sesión"), t("Volvé a GammaLibre y probá de nuevo.")],
   });
   const { error: e2 } = await supabase.auth.exchangeCodeForSession(code);
   if (e2) throw new Error(e2.message);

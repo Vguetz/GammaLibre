@@ -44,20 +44,35 @@ pub fn foreground_process() -> Option<String> {
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 const ICM_KEY: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM";
 
+/// Nombre anterior de la app (hasta la 2.1.0) en la clave de inicio.
+const OLD_RUN_VALUE: &str = "OpenGamma";
+
 pub fn startup_enabled() -> bool {
     RegKey::predef(HKEY_CURRENT_USER)
         .open_subkey(RUN_KEY)
-        .and_then(|k| k.get_value::<String, _>("OpenGamma"))
+        .and_then(|k| k.get_value::<String, _>("GammaLibre"))
         .is_ok()
+}
+
+/// Si "Iniciar con Windows" estaba activo con el nombre viejo, lo pasa al nombre y ejecutable nuevos.
+pub fn migrate_startup() {
+    let old_on = RegKey::predef(HKEY_CURRENT_USER)
+        .open_subkey(RUN_KEY)
+        .and_then(|k| k.get_value::<String, _>(OLD_RUN_VALUE))
+        .is_ok();
+    if old_on {
+        let _ = set_startup(true);
+    }
 }
 
 pub fn set_startup(on: bool) -> std::io::Result<()> {
     let (key, _) = RegKey::predef(HKEY_CURRENT_USER).create_subkey(RUN_KEY)?;
+    let _ = key.delete_value(OLD_RUN_VALUE);
     if on {
         let exe = std::env::current_exe()?;
-        key.set_value("OpenGamma", &format!("\"{}\" --minimized", exe.display()))
+        key.set_value("GammaLibre", &format!("\"{}\" --minimized", exe.display()))
     } else {
-        match key.delete_value("OpenGamma") {
+        match key.delete_value("GammaLibre") {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
             _ => Ok(()),
         }

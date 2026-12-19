@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OpenGamma",
+  "productName": "GammaLibre",
   "version": "2.1.0",
   "identifier": "app.opengamma",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "OpenGamma",
+        "title": "GammaLibre",
         "width": 1120,
         "height": 760,
         "minWidth": 900,
@@ -45,7 +45,7 @@
       "icons/icon.ico"
     ],
     "createUpdaterArtifacts": true,
-    "publisher": "OpenGamma",
+    "publisher": "GammaLibre",
     "copyright": "Copyright © 2026 Vguetz. GPL-3.0-or-later.",
     "windows": {
       "nsis": {
@@ -57,7 +57,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVEOTA4MUU0RkUyRDM5MTkKUldRWk9TMys1SUdRWFNtNG9SaFc2eXR5dTNwZHhlRHNWRkdvWE8yaWtTZmhudGxialpGM2hIYisK",
       "endpoints": [
-        "https://github.com/Vguetz/OpenGamma/releases/latest/download/latest.json"
+        "https://github.com/Vguetz/GammaLibre/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

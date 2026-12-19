@@ -7,13 +7,13 @@ related_targets: []
 
 # Landing (site/index.html)
 
-Scope: public download landing for OpenGamma on GitHub Pages. Mode: Persuade. Bilingual ES/EN (auto by browser language, manual switch).
+Scope: public download landing for GammaLibre on GitHub Pages. Mode: Persuade. Bilingual ES/EN (auto by browser language, manual switch).
 Audience: competitive PC shooter players on Windows. Action: download the Windows installer (latest GitHub release). Proof: the gamma effect demonstrated live on a dark scene, open source, free.
 Constraints: no GammaBoost name/imagery; no invented download counts, testimonials or benchmarks; self-hosted fonts.
 
 ## Direction contract
 
-THESIS: OpenGamma as the photocopied flyer for a free tournament taped to the cibercafé door. Refuses the dark gaming landing (near-black, neon glow, cards, screenshot hero).
+THESIS: GammaLibre as the photocopied flyer for a free tournament taped to the cibercafé door. Refuses the dark gaming landing (near-black, neon glow, cards, screenshot hero).
 
 OWN-WORLD: drenched fluorescent-lime paper (#d8ff3a) over a dark painted door; toner black ink with xerox grain and slight misregistration; highlighter-pink marker for circles and handwritten notes; masking tape and one staple. Expanded/condensed heavy grotesk (Archivo) as the xeroxed headline, marker hand for notes, typed details. Controls are drawn: boxes ticked in marker, tape strips, tear-off tabs.
 

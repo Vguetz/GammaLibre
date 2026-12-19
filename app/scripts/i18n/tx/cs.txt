@@ -9,12 +9,12 @@ Hry
 1 preset komunity pro {game}
 Presety komunity pro {game}: {n}
 Zobrazit
-{text}. Otevři OpenGamma → Komunita a vyzkoušej je.
+{text}. Otevři GammaLibre → Komunita a vyzkoušej je.
 Je dostupná nová verze: {v}
 Aktualizovat
 Stahuji aktualizaci…
 Nastavení
-OpenGamma je zdarma. Pokud ti pomáhá, můžeš ji podpořit.
+GammaLibre je zdarma. Pokud ti pomáhá, můžeš ji podpořit.
 Přispět
 Minimalizovat
 Maximalizovat
@@ -104,14 +104,14 @@ Snímek se nepodařilo nahrát:
 Ty
 Přihlášení se nepodařilo spustit
 Hotovo
-Můžeš se vrátit do OpenGamma.
+Můžeš se vrátit do GammaLibre.
 Přihlášení se nepovedlo
-Vrať se do OpenGamma a zkus to znovu.
+Vrať se do GammaLibre a zkus to znovu.
 Přihlas se přes Discord pro ukládání do cloudu
 Přihlas se přes Discord
 Aktivní profil: {game} → {preset}
 Preset:
-Otevřít OpenGamma
+Otevřít GammaLibre
 ♥ Přispět
 Normální
 Vidět ve tmě
@@ -255,10 +255,10 @@ Spustí se skrytě v oznamovací oblasti a použije tvoje barvy
 Windows omezuje, jak moc lze gamu měnit. Tohle limit odstraní. Vyžaduje oprávnění správce a jeden restart.
 Zapnuto
 Stream Deck
-Nainstaluj plugin OpenGamma (složka
+Nainstaluj plugin GammaLibre (složka
 streamdeck
 ) a přepínej presety, noční režim a měň gamu, jas nebo vibrance tlačítky a otočnými ovladači.
-OpenGamma 2.0
+GammaLibre 2.0
 Zdarma, nic zamčeného a žádné vkládání do her. Používá gama rampu Windows, takže funguje s jakoukoli grafickou kartou.
 Kód musí začínat OG1-
 Kód je neúplný nebo špatně zkopírovaný

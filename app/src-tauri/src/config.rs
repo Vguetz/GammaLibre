@@ -1,4 +1,4 @@
-//! Configuración: mismo archivo que la versión anterior (%APPDATA%\OpenGamma\config.json).
+//! Configuración: mismo archivo que la versión anterior (%APPDATA%\GammaLibre\config.json).
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::path::PathBuf;
@@ -128,7 +128,24 @@ impl Default for AppConfig {
 
 pub fn path() -> PathBuf {
     let base = std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
-    base.join("OpenGamma").join("config.json")
+    let dir = base.join("GammaLibre");
+    // Hasta la 2.1.0 la app se llamaba OpenGamma: la primera vez, traemos su configuración.
+    static MIGRATE: std::sync::Once = std::sync::Once::new();
+    MIGRATE.call_once(|| {
+        let old = base.join("OpenGamma");
+        if !dir.exists() && old.is_dir() {
+            if std::fs::create_dir_all(&dir).is_ok() {
+                if let Ok(entries) = std::fs::read_dir(&old) {
+                    for e in entries.flatten() {
+                        if e.path().is_file() {
+                            let _ = std::fs::copy(e.path(), dir.join(e.file_name()));
+                        }
+                    }
+                }
+            }
+        }
+    });
+    dir.join("config.json")
 }
 
 /// La versión WPF guardaba las claves en PascalCase ("BlackLift"): las pasamos a camelCase.

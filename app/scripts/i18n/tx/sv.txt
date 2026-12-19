@@ -9,12 +9,12 @@ Spel
 1 community-preset för {game}
 {n} community-presets för {game}
 Visa
-{text}. Öppna OpenGamma → Community för att testa dem.
+{text}. Öppna GammaLibre → Community för att testa dem.
 En ny version finns: {v}
 Uppdatera
 Laddar ner uppdateringen…
 Inställningar
-OpenGamma är gratis. Om du har nytta av det kan du stödja det.
+GammaLibre är gratis. Om du har nytta av det kan du stödja det.
 Donera
 Minimera
 Maximera
@@ -104,14 +104,14 @@ Kunde inte ladda upp bilden:
 Du
 Kunde inte starta inloggningen
 Klart
-Du kan gå tillbaka till OpenGamma nu.
+Du kan gå tillbaka till GammaLibre nu.
 Kunde inte logga in
-Gå tillbaka till OpenGamma och försök igen.
+Gå tillbaka till GammaLibre och försök igen.
 Logga in med Discord för att spara i molnet
 Logga in med Discord
 Aktiv profil: {game} → {preset}
 Preset:
-Öppna OpenGamma
+Öppna GammaLibre
 ♥ Donera
 Normal
 Se i mörkret
@@ -255,10 +255,10 @@ Startar dolt i aktivitetsfältet och använder dina färger
 Windows begränsar hur mycket gamman kan ändras. Det här tar bort gränsen. Kräver administratörsbehörighet och en omstart.
 På
 Stream Deck
-Installera OpenGamma-pluginet (mappen
+Installera GammaLibre-pluginet (mappen
 streamdeck
 ) för att byta presets, nattläge och ändra gamma, ljusstyrka eller vibrance med knappar och vred.
-OpenGamma 2.0
+GammaLibre 2.0
 Gratis, inget låst och ingen injicering i spel. Använder Windows gammaramp, så det fungerar med alla grafikkort.
 Koden måste börja med OG1-
 Koden är ofullständig eller felkopierad

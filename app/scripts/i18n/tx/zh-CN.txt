@@ -9,12 +9,12 @@
 {game} 有 1 个社区预设
 {game} 有 {n} 个社区预设
 查看
-{text}。打开 OpenGamma → 社区 试试看。
+{text}。打开 GammaLibre → 社区 试试看。
 有新版本：{v}
 更新
 正在下载更新…
 设置
-OpenGamma 是免费的。如果对你有帮助，可以支持一下。
+GammaLibre 是免费的。如果对你有帮助，可以支持一下。
 捐助
 最小化
 最大化
@@ -104,14 +104,14 @@ vibrance
 你
 无法开始登录
 完成
-现在可以回到 OpenGamma 了。
+现在可以回到 GammaLibre 了。
 登录失败
-请回到 OpenGamma 再试一次。
+请回到 GammaLibre 再试一次。
 使用 Discord 登录后才能保存到云端
 请使用 Discord 登录
 当前配置：{game} → {preset}
 预设：
-打开 OpenGamma
+打开 GammaLibre
 ♥ 捐助
 普通
 暗处看清
@@ -255,10 +255,10 @@ OG1-…
 Windows 限制了伽马可调的范围。这会解除限制。需要管理员权限并重启一次。
 已开启
 Stream Deck
-安装 OpenGamma 插件（文件夹
+安装 GammaLibre 插件（文件夹
 streamdeck
 ），即可用按键和旋钮切换预设、夜间模式，并调节伽马、亮度或 vibrance。
-OpenGamma 2.0
+GammaLibre 2.0
 免费，没有锁定功能，也不注入游戏。使用 Windows 的伽马渐变，所以任何显卡都能用。
 代码必须以 OG1- 开头
 代码不完整或复制有误

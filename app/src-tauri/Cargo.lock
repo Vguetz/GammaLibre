@@ -1292,6 +1292,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "gammalibre"
+version = "2.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "jpeg-encoder",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "windows-sys 0.59.0",
+ "winreg",
+]
+
+[[package]]
 name = "gdk"
 version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2875,28 +2897,6 @@ dependencies = [
  "dunce",
  "is-wsl",
  "libc",
-]
-
-[[package]]
-name = "opengamma"
-version = "2.0.0"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "jpeg-encoder",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "windows-sys 0.59.0",
- "winreg",
 ]
 
 [[package]]

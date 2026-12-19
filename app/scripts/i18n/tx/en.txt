@@ -9,12 +9,12 @@ Games
 1 community preset for {game}
 {n} community presets for {game}
 View
-{text}. Open OpenGamma → Community to try them.
+{text}. Open GammaLibre → Community to try them.
 A new version is available: {v}
 Update
 Downloading the update…
 Settings
-OpenGamma is free. If it helps you, you can support it.
+GammaLibre is free. If it helps you, you can support it.
 Donate
 Minimize
 Maximize
@@ -104,14 +104,14 @@ Couldn't upload the capture:
 You
 Couldn't start the sign-in
 Done
-You can go back to OpenGamma now.
+You can go back to GammaLibre now.
 Couldn't sign in
-Go back to OpenGamma and try again.
+Go back to GammaLibre and try again.
 Sign in with Discord to save to the cloud
 Sign in with Discord
 Active profile: {game} → {preset}
 Preset:
-Open OpenGamma
+Open GammaLibre
 ♥ Donate
 Normal
 See in the dark
@@ -255,10 +255,10 @@ Starts hidden in the tray and applies your colors
 Windows limits how far gamma can move. This removes the limit. Asks for administrator permission and one restart.
 On
 Stream Deck
-Install the OpenGamma plugin (folder
+Install the GammaLibre plugin (folder
 streamdeck
 ) to switch presets, toggle night mode and move gamma, brightness or vibrance with keys and dials.
-OpenGamma 2.0
+GammaLibre 2.0
 Free, nothing locked and no injecting into games. It uses the Windows gamma ramp, so it works with any graphics card.
 The code has to start with OG1-
 The code is incomplete or was copied wrong

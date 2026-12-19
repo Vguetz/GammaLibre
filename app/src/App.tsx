@@ -102,7 +102,7 @@ export function App() {
       if (!(await getCurrentWindow().isVisible()) || !(await getCurrentWindow().isFocused())) {
         try {
           if (!(await isPermissionGranted())) await requestPermission();
-          sendNotification({ title: "OpenGamma", body: t("{text}. Abrí OpenGamma → Comunidad para probarlos.", { text }) });
+          sendNotification({ title: "GammaLibre", body: t("{text}. Abrí GammaLibre → Comunidad para probarlos.", { text }) });
         } catch { /* sin notificaciones del sistema */ }
       }
     });
@@ -197,7 +197,7 @@ function TitleBar({ page, setPage }: { page: PageId; setPage: (p: PageId) => voi
     <header className="titlebar" data-tauri-drag-region>
       <div className="wordmark" data-tauri-drag-region>
         <img src="/logo.svg" alt="" />
-        <span data-tauri-drag-region>OpenGamma</span>
+        <span data-tauri-drag-region>GammaLibre</span>
       </div>
       <nav className="tabs">
         {PAGES.map((p, i) => {
@@ -216,7 +216,7 @@ function TitleBar({ page, setPage }: { page: PageId; setPage: (p: PageId) => voi
           <Icon d={ICONS.gear} size={15} />
         </motion.span>
       </motion.button>
-      <motion.button className="donate" whileTap={{ scale: 0.95 }} onClick={() => void api.donate()} title={t("OpenGamma es gratis. Si te sirve, podés apoyarlo.")}>
+      <motion.button className="donate" whileTap={{ scale: 0.95 }} onClick={() => void api.donate()} title={t("GammaLibre es gratis. Si te sirve, podés apoyarlo.")}>
         <Icon d={ICONS.heart} size={13} />
         {t("Donar")}</motion.button>
       <div className="winctl">

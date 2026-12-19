@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8" />
 <script>
-// Plugin de Stream Deck para OpenGamma: habla con la app por http://127.0.0.1:54330 (sólo tu PC).
+// Plugin de Stream Deck para GammaLibre: habla con la app por http://127.0.0.1:54330 (sólo tu PC).
 const API = "http://127.0.0.1:54330";
 const STEP = { gamma: 0.05, brightness: 1, contrast: 1, exposure: 0.1, shadows: 5, vibrance: 2, temperature: 100 };
 const NORMAL = { gamma: 1, brightness: 0, contrast: 0, exposure: 0, shadows: 0, vibrance: 50, temperature: 6500 };
@@ -58,7 +58,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent) {
         ws.send(JSON.stringify({ event: "sendToPropertyInspector", context, action, payload: { presets: st.presets } }));
       }
     } catch {
-      fail(context); // OpenGamma no está abierta
+      fail(context); // GammaLibre no está abierta
     }
   };
 }

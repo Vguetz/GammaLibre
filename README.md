@@ -1,10 +1,10 @@
-# OpenGamma
+# GammaLibre
 
 **Gamma, brillo, contraste, vibrance y color de tu pantalla, ajustados mientras jugás. Gratis y de código abierto.**
 
-👉 **[Descargar para Windows](https://github.com/Vguetz/OpenGamma/releases/latest)** · [Página](https://vguetz.github.io/OpenGamma/) · [Donar](https://ko-fi.com/lucasgomez38167)
+👉 **[Descargar para Windows](https://github.com/Vguetz/GammaLibre/releases/latest)** · [Página](https://vguetz.github.io/GammaLibre/) · [Donar](https://ko-fi.com/lucasgomez38167)
 
-![OpenGamma](site/app.png)
+![GammaLibre](site/app.png)
 
 ## Qué hace
 
@@ -57,15 +57,15 @@ Las apps instaladas la detectan solas.
 
 Copyright © 2026 Vguetz.
 
-OpenGamma es software libre: podés usarlo, estudiarlo, modificarlo y redistribuirlo bajo los términos de la [GNU General Public License v3](LICENSE) (o, si preferís, cualquier versión posterior). Cualquier copia o versión modificada que se distribuya tiene que publicarse también bajo GPL v3, con su código fuente completo.
+GammaLibre es software libre: podés usarlo, estudiarlo, modificarlo y redistribuirlo bajo los términos de la [GNU General Public License v3](LICENSE) (o, si preferís, cualquier versión posterior). Cualquier copia o versión modificada que se distribuya tiene que publicarse también bajo GPL v3, con su código fuente completo.
 
-Las versiones 2.0.0 y 2.1.0 se publicaron bajo licencia MIT; desde la siguiente versión, el código es GPL v3.
+Hasta la versión 2.1.0 la app se llamaba **OpenGamma** y se publicó bajo licencia MIT; desde la 2.2.0 se llama GammaLibre y el código es GPL v3.
 
 No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.
 
 ### Nombre y logo
 
-La licencia cubre el código, no la marca. El nombre "OpenGamma" y el logo identifican la versión oficial: si publicás una versión modificada, usá otro nombre y otro logo, y no la presentes como la oficial. Podés decir que está basada en OpenGamma.
+La licencia cubre el código, no la marca. El nombre "GammaLibre" y el logo identifican la versión oficial: si publicás una versión modificada, usá otro nombre y otro logo, y no la presentes como la oficial. Podés decir que está basada en GammaLibre.
 
 ## Traducciones
 

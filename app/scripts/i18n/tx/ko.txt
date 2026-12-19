@@ -9,12 +9,12 @@
 {game}용 커뮤니티 프리셋 1개
 {game}용 커뮤니티 프리셋 {n}개
 보기
-{text}. OpenGamma → 커뮤니티에서 사용해 보세요.
+{text}. GammaLibre → 커뮤니티에서 사용해 보세요.
 새 버전이 있습니다: {v}
 업데이트
 업데이트 다운로드 중…
 설정
-OpenGamma는 무료입니다. 도움이 됐다면 후원할 수 있어요.
+GammaLibre는 무료입니다. 도움이 됐다면 후원할 수 있어요.
 후원
 최소화
 최대화
@@ -104,14 +104,14 @@ Discord로 로그인
 나
 로그인을 시작하지 못했습니다
 완료
-이제 OpenGamma로 돌아가도 됩니다.
+이제 GammaLibre로 돌아가도 됩니다.
 로그인하지 못했습니다
-OpenGamma로 돌아가 다시 시도하세요.
+GammaLibre로 돌아가 다시 시도하세요.
 클라우드에 저장하려면 Discord로 로그인하세요
 Discord로 로그인하세요
 활성 프로필: {game} → {preset}
 프리셋:
-OpenGamma 열기
+GammaLibre 열기
 ♥ 후원
 기본
 어두운 곳 보기
@@ -255,10 +255,10 @@ Windows 시작 시 실행
 Windows는 감마 조정 폭을 제한합니다. 이 옵션은 그 제한을 없앱니다. 관리자 권한과 한 번의 재시작이 필요합니다.
 켜짐
 Stream Deck
-OpenGamma 플러그인(폴더
+GammaLibre 플러그인(폴더
 streamdeck
 )을 설치하면 키와 다이얼로 프리셋과 야간 모드를 바꾸고 감마, 밝기, vibrance를 조절할 수 있습니다.
-OpenGamma 2.0
+GammaLibre 2.0
 무료, 잠긴 기능 없음, 게임에 인젝션하지 않음. Windows 감마 램프를 사용하므로 어떤 그래픽카드에서도 작동합니다.
 코드는 OG1-로 시작해야 합니다
 코드가 불완전하거나 잘못 복사되었습니다

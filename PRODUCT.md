@@ -12,7 +12,7 @@ Competitive PC gamers on Windows 10/11 who play shooters (CS2, Valorant, Tarkov 
 
 ## Product Purpose
 
-OpenGamma is a free, open-source Windows app that adjusts the screen's gamma, brightness, contrast, vibrance and color while gaming. Success: a player downloads it, applies a preset in one click and sees what they couldn't see before, without paying.
+GammaLibre is a free, open-source Windows app that adjusts the screen's gamma, brightness, contrast, vibrance and color while gaming. Success: a player downloads it, applies a preset in one click and sees what they couldn't see before, without paying.
 
 ## Positioning
 
@@ -20,7 +20,7 @@ Everything paid gamma tools offer, free, with no Pro version and with the source
 
 ## Operating Context
 
-- The player runs a game in the foreground; OpenGamma lives in the tray and switches preset when the game's .exe takes focus.
+- The player runs a game in the foreground; GammaLibre lives in the tray and switches preset when the game's .exe takes focus.
 - Hotkeys, mouse side buttons and a Stream Deck plugin change presets in-game.
 - Presets travel as `OG1-…` share codes on Discord/Reddit, and as `.cube` LUTs for OBS.
 - Distribution: GitHub Releases (NSIS installer), auto-update from the app. Landing on GitHub Pages.
@@ -36,7 +36,7 @@ Everything paid gamma tools offer, free, with no Pro version and with the source
 
 ## Brand Commitments
 
-- Name: OpenGamma. Monochrome logo in `app/public/logo.svg`.
+- Name: GammaLibre. Monochrome logo in `app/public/logo.svg`.
 - Must not use GammaBoost's name, logo, copy or imagery.
 - Voice: direct, rioplatense Spanish (voseo) in ES; plain, direct English in EN. No hype.
 - Donate link: https://ko-fi.com/lucasgomez38167

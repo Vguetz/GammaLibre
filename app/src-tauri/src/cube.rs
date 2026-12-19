@@ -35,7 +35,7 @@ fn pipeline(s: &ColorSettings) -> impl Fn([f64; 3]) -> [f64; 3] {
 pub fn export(s: &ColorSettings, title: &str) -> String {
     const N: usize = 33;
     let f = pipeline(s);
-    let mut out = format!("# Creado con OpenGamma\nTITLE \"{}\"\nLUT_3D_SIZE {N}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n", title.replace('"', "'"));
+    let mut out = format!("# Creado con GammaLibre\nTITLE \"{}\"\nLUT_3D_SIZE {N}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n", title.replace('"', "'"));
     for b in 0..N {
         for g in 0..N {
             for r in 0..N {

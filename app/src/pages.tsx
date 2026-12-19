@@ -355,7 +355,7 @@ function Presets({ onSaved }: { onSaved: (name: string) => void }) {
             <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void importCube()} title={t("Importar una LUT de DaVinci Resolve, Adobe, etc.")}>
               <Icon d={ICONS.upload} size={12} />
               {t("Importar .cube")}</motion.button>
-            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void exportCube(snap.selectedPreset ?? "OpenGamma", withDefaults(eff))} title={t("Para el filtro LUT de OBS: el stream se ve como tu pantalla")}>
+            <motion.button className="ghost-btn" whileTap={{ scale: 0.94 }} onClick={() => void exportCube(snap.selectedPreset ?? "GammaLibre", withDefaults(eff))} title={t("Para el filtro LUT de OBS: el stream se ve como tu pantalla")}>
               <Icon d={ICONS.download} size={12} />
               {t("Exportar .cube")}</motion.button>
           </div>
@@ -1040,7 +1040,7 @@ export function SettingsPage() {
         <div className="setting">
           <div>
             <b>{t("Stream Deck")}</b>
-            <span>{t("Instalá el plugin de OpenGamma (carpeta")}{" "}<code>{t("streamdeck")}</code>{t(") para cambiar presets, el modo noche y mover gamma, brillo o vibrance con teclas y perillas.")}</span>
+            <span>{t("Instalá el plugin de GammaLibre (carpeta")}{" "}<code>{t("streamdeck")}</code>{t(") para cambiar presets, el modo noche y mover gamma, brillo o vibrance con teclas y perillas.")}</span>
           </div>
           <span className="pill-ok mono">127.0.0.1:54330</span>
         </div>
@@ -1049,7 +1049,7 @@ export function SettingsPage() {
       <motion.div className="about" {...stagger(4)}>
         <img src="/logo.svg" alt="" />
         <div>
-          <b>{t("OpenGamma 2.0")}</b>
+          <b>{t("GammaLibre 2.0")}</b>
           <span>{t("Gratis, sin funciones bloqueadas y sin inyectarse en los juegos. Usa la rampa de gamma de Windows, así que anda con cualquier placa de video.")}</span>
         </div>
         <motion.button className="btn" whileTap={{ scale: 0.96 }} onClick={() => void api.donate()}>

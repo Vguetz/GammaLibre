@@ -9,12 +9,12 @@ Giochi
 1 preset della community per {game}
 {n} preset della community per {game}
 Vedi
-{text}. Apri OpenGamma → Community per provarli.
+{text}. Apri GammaLibre → Community per provarli.
 È disponibile una nuova versione: {v}
 Aggiorna
 Download dell'aggiornamento…
 Impostazioni
-OpenGamma è gratis. Se ti è utile, puoi sostenerlo.
+GammaLibre è gratis. Se ti è utile, puoi sostenerlo.
 Dona
 Riduci a icona
 Ingrandisci
@@ -104,14 +104,14 @@ Impossibile caricare la cattura:
 Tu
 Impossibile avviare l'accesso
 Fatto
-Ora puoi tornare a OpenGamma.
+Ora puoi tornare a GammaLibre.
 Accesso non riuscito
-Torna a OpenGamma e riprova.
+Torna a GammaLibre e riprova.
 Accedi con Discord per salvare nel cloud
 Accedi con Discord
 Profilo attivo: {game} → {preset}
 Preset:
-Apri OpenGamma
+Apri GammaLibre
 ♥ Dona
 Normale
 Vedere al buio
@@ -255,10 +255,10 @@ Parte nascosto nell'area di notifica e applica i tuoi colori
 Windows limita quanto si può spostare la gamma. Questo toglie il limite. Chiede il permesso di amministratore e un riavvio.
 Attivo
 Stream Deck
-Installa il plugin di OpenGamma (cartella
+Installa il plugin di GammaLibre (cartella
 streamdeck
 ) per cambiare preset, la modalità notte e regolare gamma, luminosità o vibrance con tasti e manopole.
-OpenGamma 2.0
+GammaLibre 2.0
 Gratis, senza funzioni bloccate e senza iniettarsi nei giochi. Usa la rampa gamma di Windows, quindi funziona con qualsiasi scheda video.
 Il codice deve iniziare con OG1-
 Il codice è incompleto o copiato male

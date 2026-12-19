@@ -9,12 +9,12 @@ Gry
 1 preset społeczności dla {game}
 Presety społeczności dla {game}: {n}
 Zobacz
-{text}. Otwórz OpenGamma → Społeczność, żeby je wypróbować.
+{text}. Otwórz GammaLibre → Społeczność, żeby je wypróbować.
 Dostępna jest nowa wersja: {v}
 Aktualizuj
 Pobieranie aktualizacji…
 Ustawienia
-OpenGamma jest darmowa. Jeśli ci pomaga, możesz ją wesprzeć.
+GammaLibre jest darmowa. Jeśli ci pomaga, możesz ją wesprzeć.
 Wesprzyj
 Minimalizuj
 Maksymalizuj
@@ -104,14 +104,14 @@ Nie udało się wysłać zrzutu:
 Ty
 Nie udało się rozpocząć logowania
 Gotowe
-Możesz wrócić do OpenGamma.
+Możesz wrócić do GammaLibre.
 Nie udało się zalogować
-Wróć do OpenGamma i spróbuj ponownie.
+Wróć do GammaLibre i spróbuj ponownie.
 Zaloguj się przez Discord, żeby zapisać w chmurze
 Zaloguj się przez Discord
 Aktywny profil: {game} → {preset}
 Preset:
-Otwórz OpenGamma
+Otwórz GammaLibre
 ♥ Wesprzyj
 Normalny
 Widzenie w ciemności
@@ -255,10 +255,10 @@ Startuje ukryty w zasobniku i stosuje twoje kolory
 Windows ogranicza zakres zmiany gammy. To usuwa limit. Wymaga uprawnień administratora i jednego restartu.
 Włączone
 Stream Deck
-Zainstaluj wtyczkę OpenGamma (folder
+Zainstaluj wtyczkę GammaLibre (folder
 streamdeck
 ), aby zmieniać presety, tryb nocny i regulować gammę, jasność lub vibrance przyciskami i pokrętłami.
-OpenGamma 2.0
+GammaLibre 2.0
 Za darmo, bez blokad i bez wstrzykiwania się do gier. Używa rampy gamma Windows, więc działa z każdą kartą graficzną.
 Kod musi zaczynać się od OG1-
 Kod jest niepełny albo źle skopiowany

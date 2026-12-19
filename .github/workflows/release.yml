@@ -88,9 +88,9 @@ jobs:
         with:
           projectPath: app
           tagName: ${{ env.TAG }}
-          releaseName: OpenGamma ${{ env.TAG }}
+          releaseName: GammaLibre ${{ env.TAG }}
           releaseBody: |
-            Descargá **OpenGamma_*_x64-setup.exe** e instalalo. Si ya lo tenés, la app te avisa sola y se actualiza.
+            Descargá **GammaLibre_*_x64-setup.exe** e instalalo. Si ya lo tenés, la app te avisa sola y se actualiza.
             Gratis y de código abierto. Si te sirve, podés apoyarlo: https://ko-fi.com/lucasgomez38167
           releaseDraft: false
           prerelease: false

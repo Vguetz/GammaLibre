@@ -9,12 +9,12 @@ Oyunlar
 {game} için 1 topluluk preseti
 {game} için {n} topluluk preseti
 Gör
-{text}. Denemek için OpenGamma → Topluluk'u aç.
+{text}. Denemek için GammaLibre → Topluluk'u aç.
 Yeni bir sürüm var: {v}
 Güncelle
 Güncelleme indiriliyor…
 Ayarlar
-OpenGamma ücretsiz. İşine yarıyorsa destek olabilirsin.
+GammaLibre ücretsiz. İşine yarıyorsa destek olabilirsin.
 Bağış yap
 Küçült
 Büyüt
@@ -104,14 +104,14 @@ Görüntü yüklenemedi:
 Sen
 Giriş başlatılamadı
 Tamam
-Artık OpenGamma'ya dönebilirsin.
+Artık GammaLibre'ya dönebilirsin.
 Giriş yapılamadı
-OpenGamma'ya dön ve tekrar dene.
+GammaLibre'ya dön ve tekrar dene.
 Buluta kaydetmek için Discord ile giriş yap
 Discord ile giriş yap
 Aktif profil: {game} → {preset}
 Preset:
-OpenGamma'yı aç
+GammaLibre'yı aç
 ♥ Bağış yap
 Normal
 Karanlıkta gör
@@ -255,10 +255,10 @@ Sistem tepsisinde gizli açılır ve renklerini uygular
 Windows gamanın ne kadar değişebileceğini sınırlar. Bu, sınırı kaldırır. Yönetici izni ve bir kez yeniden başlatma ister.
 Açık
 Stream Deck
-OpenGamma eklentisini kur (klasör
+GammaLibre eklentisini kur (klasör
 streamdeck
 ) ve tuşlar ile düğmelerle preset ve gece modunu değiştir, gama, parlaklık ya da vibrance ayarla.
-OpenGamma 2.0
+GammaLibre 2.0
 Ücretsiz, kilitli özellik yok ve oyunlara enjekte olmaz. Windows gama rampasını kullanır, yani her ekran kartıyla çalışır.
 Kod OG1- ile başlamalı
 Kod eksik ya da yanlış kopyalanmış

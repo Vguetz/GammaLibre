@@ -10,7 +10,7 @@ import { buildRamp, DEFAULTS, rampGradient, sameSettings, type ColorSettings } f
 import { Curve } from "../components/Curve";
 import { ICONS, Icon, Seg, Slider, spring } from "../components/bits";
 
-const REPO = "Vguetz/OpenGamma";
+const REPO = "Vguetz/GammaLibre";
 const DONATE = "https://ko-fi.com/lucasgomez38167";
 
 type Lang = "es" | "en";
@@ -27,13 +27,13 @@ const full = (s: Partial<ColorSettings>): ColorSettings => ({ ...DEFAULTS, ...s 
 
 const T = {
   es: {
-    title: "OpenGamma — gamma, brillo y vibrance para jugar",
+    title: "GammaLibre — gamma, brillo y vibrance para jugar",
     navTry: "Probala",
     navMore: "Qué más hace",
     donate: "Donar",
     download: "Descargar",
     h1: "Ajustá la gamma de tu pantalla para ver en lo oscuro.",
-    lead: "OpenGamma es gratis y de código abierto. Presets por juego, vibrance de NVIDIA y presets hechos por otros jugadores. Para Windows 10 y 11.",
+    lead: "GammaLibre es gratis y de código abierto. Presets por juego, vibrance de NVIDIA y presets hechos por otros jugadores. Para Windows 10 y 11.",
     dlLong: "Descargar para Windows",
     code: "Código en GitHub",
     smartscreen: "Si Windows muestra «Windows protegió su PC», tocá «Más información» y después «Ejecutar de todas formas». El instalador todavía no tiene firma paga.",
@@ -72,17 +72,17 @@ const T = {
       "No pide cuenta ni tiene versión paga.",
       "Al salir, la pantalla vuelve a como estaba.",
     ],
-    footDonate: "OpenGamma es gratis. Si te sirve, podés apoyarlo.",
+    footDonate: "GammaLibre es gratis. Si te sirve, podés apoyarlo.",
     license: "Software libre bajo licencia GPL v3. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.",
   },
   en: {
-    title: "OpenGamma — gamma, brightness and vibrance for gaming",
+    title: "GammaLibre — gamma, brightness and vibrance for gaming",
     navTry: "Try it",
     navMore: "What else it does",
     donate: "Donate",
     download: "Download",
     h1: "Tune your screen's gamma to see in the dark.",
-    lead: "OpenGamma is free and open source. Per-game presets, NVIDIA vibrance and presets made by other players. For Windows 10 and 11.",
+    lead: "GammaLibre is free and open source. Per-game presets, NVIDIA vibrance and presets made by other players. For Windows 10 and 11.",
     dlLong: "Download for Windows",
     code: "Code on GitHub",
     smartscreen: "If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. The installer isn't paid-signed yet.",
@@ -121,7 +121,7 @@ const T = {
       "No account, no paid version.",
       "When you quit, your screen goes back to how it was.",
     ],
-    footDonate: "OpenGamma is free. If it helps you, you can support it.",
+    footDonate: "GammaLibre is free. If it helps you, you can support it.",
     license: "Free software under the GPL v3 license. Not affiliated with NVIDIA, AMD, Valve or any game.",
   },
 } as const;
@@ -244,7 +244,7 @@ function Landing() {
         <header className="lp-top">
           <a className="wordmark" href="#">
             <img src="logo.svg" alt="" />
-            <span>OpenGamma</span>
+            <span>GammaLibre</span>
           </a>
           <nav className="lp-nav">
             <a href="#probala">{t.navTry}</a>
@@ -385,7 +385,7 @@ function Landing() {
               <ul className="lp-safe">
                 {t.safe.map((x) => <li key={x}>{x}</li>)}
               </ul>
-              <img className="lp-shot" src="app.png" alt="OpenGamma" loading="lazy" width={1136} height={769} />
+              <img className="lp-shot" src="app.png" alt="GammaLibre" loading="lazy" width={1136} height={769} />
             </div>
           </section>
         </main>
@@ -394,7 +394,7 @@ function Landing() {
           <div className="about">
             <img src="logo.svg" alt="" />
             <div>
-              <b>OpenGamma</b>
+              <b>GammaLibre</b>
               <span>{t.footDonate}</span>
             </div>
             <a className="btn" href={DONATE} target="_blank" rel="noopener">

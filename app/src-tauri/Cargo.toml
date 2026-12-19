@@ -1,11 +1,11 @@
 [package]
-name = "opengamma"
+name = "gammalibre"
 license = "GPL-3.0-or-later"
 version = "2.1.0"
 edition = "2021"
 
 [lib]
-name = "opengamma_lib"
+name = "gammalibre_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

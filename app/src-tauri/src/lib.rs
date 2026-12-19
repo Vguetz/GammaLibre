@@ -346,11 +346,11 @@ async fn oauth_signin(app: AppHandle, url: String, texts: Option<Vec<String>>) -
             };
             let tx = |i: usize, d: &str| texts.as_ref().and_then(|v| v.get(i)).map(|s| html_escape(s)).unwrap_or_else(|| d.to_string());
             let (title, msg) = match &result {
-                Ok(_) => (tx(0, "Listo"), tx(1, "Ya podés volver a OpenGamma.")),
-                Err(_) => (tx(2, "No se pudo iniciar sesión"), tx(3, "Volvé a OpenGamma y probá de nuevo.")),
+                Ok(_) => (tx(0, "Listo"), tx(1, "Ya podés volver a GammaLibre.")),
+                Err(_) => (tx(2, "No se pudo iniciar sesión"), tx(3, "Volvé a GammaLibre y probá de nuevo.")),
             };
             let html = format!(
-                "<!doctype html><meta charset=utf-8><title>OpenGamma</title><body style=\"margin:0;height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#ededee;font:15px system-ui\"><div style=\"text-align:center\"><h1 style=\"font-weight:600;letter-spacing:-.02em\">{title}</h1><p style=\"color:#8a8a90\">{msg}</p></div><script>setTimeout(()=>window.close(),1500)</script>"
+                "<!doctype html><meta charset=utf-8><title>GammaLibre</title><body style=\"margin:0;height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#ededee;font:15px system-ui\"><div style=\"text-align:center\"><h1 style=\"font-weight:600;letter-spacing:-.02em\">{title}</h1><p style=\"color:#8a8a90\">{msg}</p></div><script>setTimeout(()=>window.close(),1500)</script>"
             );
             let _ = write!(
                 stream,
@@ -619,7 +619,7 @@ fn exit_app(app: &AppHandle) {
 
 fn tray_menu(app: &AppHandle, core: &Core) -> tauri::Result<Menu<Wry>> {
     let l = |k: &str| core.cfg.labels.get(k).cloned().unwrap_or_else(|| k.to_string());
-    let open = MenuItem::with_id(app, "open", l("Abrir OpenGamma"), true, None::<&str>)?;
+    let open = MenuItem::with_id(app, "open", l("Abrir GammaLibre"), true, None::<&str>)?;
     let presets = Submenu::with_id(app, "presets", l("Presets"), true)?;
     for p in &core.cfg.presets {
         presets.append(&MenuItem::with_id(app, format!("preset:{}", p.name), l(&p.name), true, None::<&str>)?)?;
@@ -726,6 +726,7 @@ fn watcher(app: AppHandle) {
 pub fn run() {
     let start_hidden = std::env::args().any(|a| a == "--minimized");
     let cfg = AppConfig::load();
+    win::migrate_startup();
 
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_main(app)))
@@ -777,7 +778,7 @@ pub fn run() {
                 let menu = tray_menu(&handle, &core)?;
                 TrayIconBuilder::with_id("main")
                     .icon(app.default_window_icon().cloned().expect("icono"))
-                    .tooltip("OpenGamma")
+                    .tooltip("GammaLibre")
                     .menu(&menu)
                     .show_menu_on_left_click(false)
                     .on_menu_event(|app, event| match event.id().as_ref() {
@@ -825,7 +826,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("no se pudo iniciar OpenGamma");
+        .expect("no se pudo iniciar GammaLibre");
 
     app.run(|_app, event| {
         if let RunEvent::Exit = event {

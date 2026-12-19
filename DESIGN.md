@@ -1,5 +1,5 @@
 ---
-name: OpenGamma (landing)
+name: GammaLibre (landing)
 description: The photocopied tournament flyer taped to the cibercafé door; public download landing in site/.
 colors:
   fluoro-lime-paper: "#d8ff3a"
@@ -136,7 +136,7 @@ components:
     padding: "2px 6px"
 ---
 
-# Design System: OpenGamma (landing)
+# Design System: GammaLibre (landing)
 
 Scope: this file documents the public download landing only (`site/index.html`, `site/flyer.css`, `site/flyer.js`, self-hosted fonts in `site/fonts/`). The desktop Tauri app in `app/` runs a separate monochrome system and is not governed by this file.
 

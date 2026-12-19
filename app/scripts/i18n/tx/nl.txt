@@ -9,12 +9,12 @@ Games
 1 communitypreset voor {game}
 {n} communitypresets voor {game}
 Bekijken
-{text}. Open OpenGamma → Community om ze te proberen.
+{text}. Open GammaLibre → Community om ze te proberen.
 Er is een nieuwe versie: {v}
 Bijwerken
 Update downloaden…
 Instellingen
-OpenGamma is gratis. Heb je er iets aan, dan kun je het steunen.
+GammaLibre is gratis. Heb je er iets aan, dan kun je het steunen.
 Doneren
 Minimaliseren
 Maximaliseren
@@ -104,14 +104,14 @@ Kon de opname niet uploaden:
 Jij
 Kon het inloggen niet starten
 Klaar
-Je kunt terug naar OpenGamma.
+Je kunt terug naar GammaLibre.
 Inloggen mislukt
-Ga terug naar OpenGamma en probeer het opnieuw.
+Ga terug naar GammaLibre en probeer het opnieuw.
 Log in met Discord om in de cloud op te slaan
 Log in met Discord
 Actief profiel: {game} → {preset}
 Preset:
-OpenGamma openen
+GammaLibre openen
 ♥ Doneren
 Normaal
 Zien in het donker
@@ -255,10 +255,10 @@ Start verborgen in het systeemvak en past je kleuren toe
 Windows beperkt hoe ver de gamma kan gaan. Dit haalt die grens weg. Vraagt om beheerdersrechten en één herstart.
 Aan
 Stream Deck
-Installeer de OpenGamma-plug-in (map
+Installeer de GammaLibre-plug-in (map
 streamdeck
 ) om presets en de nachtmodus te wisselen en gamma, helderheid of vibrance met toetsen en draaiknoppen te regelen.
-OpenGamma 2.0
+GammaLibre 2.0
 Gratis, niets afgesloten en geen injectie in games. Gebruikt de gammaramp van Windows, dus werkt met elke videokaart.
 De code moet beginnen met OG1-
 De code is onvolledig of verkeerd gekopieerd

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-18T00:00:00Z",
-  "title": "Design System: OpenGamma (landing)",
+  "title": "Design System: GammaLibre (landing)",
   "extensions": {
     "scope": "Public download landing only (site/). The desktop Tauri app in app/ has its own monochrome system and is out of scope.",
     "colorMeta": {
@@ -106,7 +106,7 @@
       "kind": "custom",
       "refersTo": "tear-tab",
       "description": "Signature flyer fringe: vertical download tabs between dashed cuts; hover lifts the paper, click tears the tab away.",
-      "html": "<div class=\"ds-tabs\"><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>OpenGamma</b>Descargar</a></div>",
+      "html": "<div class=\"ds-tabs\"><a class=\"ds-tab\" href=\"#\"><b>GammaLibre</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>GammaLibre</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>GammaLibre</b>Descargar</a><a class=\"ds-tab\" href=\"#\"><b>GammaLibre</b>Descargar</a></div>",
       "css": ".ds-tabs { display: grid; grid-template-columns: repeat(4, 64px); border-top: 3px dashed var(--ink, #121310); background: var(--paper, #d8ff3a); } .ds-tab { display: flex; align-items: center; justify-content: center; min-height: 200px; padding: 18px 4px; border-right: 3px dashed var(--ink, #121310); background: var(--paper, #d8ff3a); color: var(--ink, #121310); text-decoration: none; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 14px 'Courier Prime', monospace; letter-spacing: 0.02em; white-space: nowrap; transition: background 0.2s, transform 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-tab b { font: 900 16px Archivo, system-ui, sans-serif; font-stretch: 85%; text-transform: uppercase; margin-bottom: 10px; } .ds-tab:hover { background: var(--paper-shade, #c6ec2a); transform: rotate(180deg) translateY(4px); } .ds-tab:focus-visible { outline: 3px solid var(--marker, #c4004e); outline-offset: -3px; }"
     },
     {
