@@ -12,6 +12,9 @@ GammaLibre's Windows releases are built and signed automatically from this repos
 3. Every signing request is approved manually by an approver before the installer is signed.
 4. The signed installer and its update manifest are published on the GitHub Releases page. The app only installs updates whose signature matches the project's update key.
 
+### Signing provider
+Windows releases are signed with a code signing certificate from the [SignPath Foundation](https://signpath.org), using [SignPath.io](https://about.signpath.io). The application is in progress: until it is approved, installers are not yet signed.
+
 ### Team and roles
 | Role | Members |
 |---|---|
@@ -40,6 +43,9 @@ Las versiones de GammaLibre para Windows se compilan y se firman automáticament
 2. Cada versión se inicia a mano desde GitHub Actions (`.github/workflows/release.yml`). El workflow pone el número de versión, etiqueta el commit y compila el instalador en una máquina Windows de GitHub.
 3. Cada pedido de firma lo aprueba a mano un aprobador antes de firmar el instalador.
 4. El instalador firmado y el archivo de actualización se publican en GitHub Releases. La app sólo instala actualizaciones cuya firma coincide con la clave de actualizaciones del proyecto.
+
+### Quién firma
+Las versiones para Windows se firman con un certificado de la [SignPath Foundation](https://signpath.org), usando [SignPath.io](https://about.signpath.io). La postulación está en trámite: hasta que la aprueben, los instaladores todavía no están firmados.
 
 ### Equipo y roles
 | Rol | Integrantes |

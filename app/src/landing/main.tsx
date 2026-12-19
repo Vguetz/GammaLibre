@@ -76,6 +76,7 @@ const T = {
     license: "Software libre bajo licencia GPL v3. No está afiliada a NVIDIA, AMD, Valve ni a ningún juego.",
     privacy: "Privacidad",
     signing: "Política de firma (Code signing policy)",
+    signpath: "Firma de código para Windows: SignPath Foundation (en trámite).",
   },
   en: {
     title: "GammaLibre — gamma, brightness and vibrance for gaming",
@@ -127,6 +128,7 @@ const T = {
     license: "Free software under the GPL v3 license. Not affiliated with NVIDIA, AMD, Valve or any game.",
     privacy: "Privacy",
     signing: "Code signing policy",
+    signpath: "Windows code signing: SignPath Foundation (application in progress).",
   },
 } as const;
 
@@ -411,6 +413,7 @@ function Landing() {
           <p className="lp-legal lp-links">
             <a href={`https://github.com/${REPO}/blob/main/PRIVACY.md`}>{t.privacy}</a>
             <a href={`https://github.com/${REPO}/blob/main/CODE_SIGNING.md`}>{t.signing}</a>
+            <a href="https://signpath.org">{t.signpath}</a>
           </p>
         </footer>
       </div>
